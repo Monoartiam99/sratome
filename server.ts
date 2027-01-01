@@ -8,7 +8,15 @@ const nginxPort = process.env.NGINX_PORT;
 const port =
   envPort && envPort !== nginxPort && Number(envPort) > 0 ? Number(envPort) : 3000;
 
-const app = next({dev, hostname, port});
+const app = next({
+  dev,
+  hostname,
+  port,
+  // Use Webpack instead of Turbopack in dev so chunk URLs never contain encoded brackets
+  // (%5Bturbopack%5D_...) that can fail to load behind the preview proxy.
+  turbopack: false,
+  webpack: true,
+});
 const handle = app.getRequestHandler();
 
 app
