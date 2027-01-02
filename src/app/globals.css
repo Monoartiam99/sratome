@@ -1,52 +1,71 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
 
-  /* Sratome 60-30-10 color rule */
-  --color-dominant: #fef4e4;      /* 60% — warm cream canvas */
-  --color-secondary: #0e1324;     /* 30% — ink navy structure & type */
-  --color-accent: #d9232e;        /* 10% — crimson CTAs, selections & focus */
+  /* ContriDeck-inspired editorial workspace palette */
+  --color-dominant: #faf6ec;      /* warm archival paper canvas */
+  --color-secondary: #141413;     /* deep editorial ink */
+  --color-accent: #ee5836;        /* coral primary accent */
 
-  /* Sratome unified brand palette */
-  --color-brand-cream: #fef4e4;
-  --color-brand-cream-soft: #fff9f0;
+  /* Unified palette tokens */
+  --color-paper: #faf6ec;
+  --color-paper-2: #f1ebdc;
+  --color-surface: #ffffff;
+  --color-ink: #141413;
+  --color-muted: #5d5b54;
+  --color-rule: #ddd6c5;
+  --color-coral: #ee5836;
+  --color-coral-dark: #d84726;
+  --color-cobalt: #2644ff;
+  --color-gold: #f2c94c;
+  --color-pink: #e86ca8;
+  --color-plum: #6c47ff;
+  --color-emerald: #128a5b;
+  --color-copper-bg: #11100f;
+  --color-copper-panel: #191614;
+  --color-copper: #f2a65a;
+
+  /* Legacy alias mappings so existing utility references harmonize cleanly */
+  --color-brand-cream: #faf6ec;
+  --color-brand-cream-soft: #f5efe2;
   --color-brand-white: #ffffff;
-  --color-brand-ink: #0e1324;
-  --color-brand-ink-soft: #1a2138;
-  --color-brand-muted: #555c6e;
-  --color-brand-red: #d9232e;
-  --color-brand-red-dark: #b81b24;
-  --color-brand-orange: #f95a2c;
-  --color-brand-gold: #f4b938;
-  --color-brand-border: #eadbc3;
+  --color-brand-ink: #141413;
+  --color-brand-ink-soft: #1f1e1c;
+  --color-brand-muted: #5d5b54;
+  --color-brand-red: #ee5836;
+  --color-brand-red-dark: #d84726;
+  --color-brand-orange: #f2a65a;
+  --color-brand-gold: #f2c94c;
+  --color-brand-border: #ddd6c5;
 
   /* 8-point spacing grid tokens */
-  --space-1: 0.5rem;   /*  8px */
-  --space-2: 1rem;     /* 16px */
-  --space-3: 1.5rem;   /* 24px */
-  --space-4: 2rem;     /* 32px */
-  --space-5: 2.5rem;   /* 40px */
-  --space-6: 3rem;     /* 48px */
-  --space-8: 4rem;     /* 64px */
-  --space-10: 5rem;    /* 80px */
-  --space-12: 6rem;    /* 96px */
-  --space-16: 8rem;    /* 128px */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 2.5rem;
+  --space-6: 3rem;
+  --space-8: 4rem;
+  --space-10: 5rem;
+  --space-12: 6rem;
+  --space-16: 8rem;
 
-  /* Modular type scale (Major Third 1.250 from 16px base) */
-  --text-xs: 0.75rem;                                /* 12px */
-  --text-sm: 0.875rem;                               /* 14px */
-  --text-base: 1rem;                                 /* 16px */
-  --text-lg: 1.25rem;                                /* 20px */
-  --text-xl: 1.563rem;                               /* 25px */
-  --text-2xl: 1.953rem;                              /* 31.25px */
-  --text-3xl: 2.441rem;                              /* 39px */
-  --text-4xl: 3.052rem;                              /* 48.8px */
-  --text-display: clamp(2.441rem, 4.5vw, 3.815rem);  /* 39px -> 61px */
+  /* Modular type scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.563rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-4xl: 3.052rem;
+  --text-display: clamp(2.5rem, 5.2vw, 4.75rem);
 
-  --leading-tight: 1.08;
-  --leading-snug: 1.25;
+  --leading-tight: 1.02;
+  --leading-snug: 1.22;
   --leading-body: 1.6;
 }
 
@@ -54,8 +73,8 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #fef4e4;
-    color: #0e1324;
+    background-color: #faf6ec;
+    color: #141413;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -71,7 +90,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #d9232e;
+    outline: 2px solid #2644ff;
     outline-offset: 2px;
   }
 
@@ -548,10 +567,66 @@
   bottom: -4px;
   width: 100%;
   height: 2px;
-  background-color: #d9232e;
+  background-color: #ee5836;
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tactile ContriDeck-style editorial deck helpers */
+.deck-sticker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(34px, 4.1vw, 52px);
+  height: clamp(34px, 4.1vw, 52px);
+  border-radius: 12px;
+  border: 2px solid #141413;
+  vertical-align: middle;
+  box-shadow: 0 4px 0 #141413;
+  transition: transform 280ms cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+.deck-sticker-coral {
+  background: #ee5836;
+  color: #ffffff;
+  transform: rotate(-7deg) translateY(-3px);
+}
+
+.deck-sticker-gold {
+  background: #f2c94c;
+  color: #141413;
+  transform: rotate(6deg) translateY(-3px);
+}
+
+.deck-sticker-cobalt {
+  background: #2644ff;
+  color: #ffffff;
+  transform: rotate(-5deg) translateY(-3px);
+}
+
+.group:hover .deck-sticker-coral {
+  transform: rotate(3deg) scale(1.07) translateY(-5px);
+}
+
+.group:hover .deck-sticker-gold {
+  transform: rotate(-4deg) scale(1.07) translateY(-5px);
+}
+
+.group:hover .deck-sticker-cobalt {
+  transform: rotate(5deg) scale(1.07) translateY(-5px);
+}
+
+.deck-copper-beam {
+  background:
+    radial-gradient(ellipse 65% 45% at 72% 85%, rgba(242, 166, 90, 0.24), transparent 70%),
+    linear-gradient(180deg, transparent 55%, rgba(242, 166, 90, 0.14) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-sticker {
+    transition: none !important;
+  }
 }
 
 .nav-link-underline:hover::after,

@@ -2124,11 +2124,22 @@ export function IncursionEasterEgg({ onComplete }: IncursionEasterEggProps) {
     let viewH = window.innerHeight;
     let isMobile = viewW < 768;
 
+    let lastViewW = 0;
+    let lastViewH = 0;
+    let lastDpr = 0;
+    let resizeRafId = 0;
+
     const resize = () => {
-      viewW = Math.max(1, window.innerWidth);
-      viewH = Math.max(1, window.innerHeight);
-      isMobile = viewW < 768;
+      const nextW = Math.max(1, window.innerWidth);
+      const nextH = Math.max(1, window.innerHeight);
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (nextW === lastViewW && nextH === lastViewH && dpr === lastDpr) return;
+      lastViewW = nextW;
+      lastViewH = nextH;
+      lastDpr = dpr;
+      viewW = nextW;
+      viewH = nextH;
+      isMobile = viewW < 768;
       const bufferW = Math.max(1, Math.round(viewW * dpr));
       const bufferH = Math.max(1, Math.round(viewH * dpr));
 
@@ -2157,14 +2168,22 @@ export function IncursionEasterEgg({ onComplete }: IncursionEasterEggProps) {
         fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
     };
+
+    const scheduleResize = () => {
+      if (resizeRafId) return;
+      resizeRafId = window.requestAnimationFrame(() => {
+        resizeRafId = 0;
+        resize();
+      });
+    };
     resize();
 
     let resizeObserver: ResizeObserver | null = null;
     if (typeof ResizeObserver !== 'undefined') {
-      resizeObserver = new ResizeObserver(resize);
+      resizeObserver = new ResizeObserver(scheduleResize);
       resizeObserver.observe(document.documentElement);
     }
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', scheduleResize);
 
     // Debris & remnant particle pools
     const rng = mulberry32(202701);
@@ -2579,7 +2598,8 @@ export function IncursionEasterEgg({ onComplete }: IncursionEasterEggProps) {
       window.removeEventListener('pointermove', onPointerMove);
       document.removeEventListener('pointerleave', onPointerLeave);
       window.removeEventListener('blur', onPointerLeave);
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', scheduleResize);
+      if (resizeRafId) window.cancelAnimationFrame(resizeRafId);
       if (resizeObserver) resizeObserver.disconnect();
       if (rafRef.current !== null) {
         window.cancelAnimationFrame(rafRef.current);

@@ -50,21 +50,21 @@ const APPROACH_STEPS = [
 
 export function AboutPage() {
   return (
-    <div className="bg-[#FEF4E4]">
+    <div className="bg-[#FAF6EC]">
       {/* Header featuring the Main Title */}
-      <section className="border-b border-[#0E1324]/10 py-16 md:py-24 bg-[#FEF4E4]">
+      <section className="border-b border-[#141413]/10 py-16 md:py-24 bg-[#FAF6EC]">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
             <div className="lg:col-span-8 space-y-5">
               <div className="flex items-center">
                 <SratoLogo variant="full" tone="light" drawOnMount waveFlag className="w-[210px] h-auto" />
               </div>
-              <h1 className="font-display text-[clamp(2.4rem,4.6vw,3.9rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#0E1324]">
+              <h1 className="font-display text-[clamp(2.4rem,4.6vw,3.9rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#141413]">
                 Technology, creativity and growth built as one discipline.
               </h1>
             </div>
             <div className="lg:col-span-4">
-              <p className="text-[15.5px] leading-[1.7] text-[#555C6E]">
+              <p className="text-[15.5px] leading-[1.7] text-[#5D5B54]">
                 We help startups, growing businesses, e-commerce brands, and established
                 organizations establish, manage, and grow their digital presence worldwide.
               </p>
@@ -74,7 +74,7 @@ export function AboutPage() {
       </section>
 
       {/* Our Story */}
-      <section className="py-20 md:py-28 border-b border-[#0E1324]/8 bg-white overflow-x-clip">
+      <section className="py-20 md:py-28 border-b border-[#141413]/8 bg-white overflow-x-clip">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
             <div className="lg:col-span-6 min-w-0">
@@ -82,18 +82,18 @@ export function AboutPage() {
                 src="/images/portfolio_showcase_arch_1798630566506.jpg"
                 alt="Minimalist architectural studio interior representing the calm, intentional aesthetic of Sratome"
                 aspectClass="aspect-[4/3]"
-                className="w-full border border-[#0E1324]/10 rounded-[12px] overflow-hidden"
+                className="w-full border border-[#141413]/10 rounded-[12px] overflow-hidden"
               />
             </div>
             <div className="lg:col-span-6 min-w-0 flex flex-col justify-center space-y-6">
               <Reveal>
-                <p className="font-display text-[12px] font-semibold text-[#D9232E]">
+                <p className="font-display text-[12px] font-semibold text-[#EE5836]">
                   Our Story
                 </p>
-                <h2 className="font-display text-[clamp(1.85rem,3vw,2.6rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[#0E1324] mt-3 mb-5">
+                <h2 className="font-display text-[clamp(1.85rem,3vw,2.6rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[#141413] mt-3 mb-5">
                   Created to replace disconnected digital execution.
                 </h2>
-                <div className="space-y-4 text-[15.5px] leading-[1.75] text-[#555C6E]">
+                <div className="space-y-4 text-[15.5px] leading-[1.75] text-[#5D5B54]">
                   <p>
                     Ambitious businesses frequently juggle separate vendors: one team builds the
                     website, another produces creative assets, and a third manages advertising or
@@ -105,7 +105,7 @@ export function AboutPage() {
                     mobile applications, AI-assisted creative workflows, performance marketing,
                     social management, and creative production into one unified agency partner.
                   </p>
-                  <p className="text-[13.5px] text-[#555C6E]/90 pt-2 border-t border-[#0E1324]/10">
+                  <p className="text-[13.5px] text-[#5D5B54]/90 pt-2 border-t border-[#141413]/10">
                     Company history note: Founding timeline, regional registration details, and
                     verified milestones are kept editable until supplied by your team.
                   </p>
@@ -117,18 +117,18 @@ export function AboutPage() {
       </section>
 
       {/* Mission & Vision */}
-      <section className="py-20 md:py-24 border-b border-[#0E1324]/10 bg-white">
+      <section className="py-20 md:py-24 border-b border-[#141413]/10 bg-white">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
             <Reveal>
-              <div className="bg-[#FEF4E4] border border-[#0E1324]/10 rounded-[8px] p-9 md:p-11 h-full">
-                <p className="font-display text-[12px] font-semibold text-[#D9232E] mb-4">
+              <div className="bg-[#FAF6EC] border-2 border-[#141413] rounded-[16px] shadow-[0_6px_0_#EE5836] p-9 md:p-11 h-full">
+                <p className="font-mono text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#EE5836] mb-4">
                   Our Mission
                 </p>
-                <h2 className="font-display text-[26px] md:text-[30px] font-semibold leading-[1.18] tracking-[-0.02em] text-[#0E1324] mb-4">
+                <h2 className="font-display text-[26px] md:text-[30px] font-bold leading-[1.14] tracking-[-0.03em] text-[#141413] mb-4">
                   Build digital foundations that genuinely serve business ambition.
                 </h2>
-                <p className="text-[15.5px] leading-[1.7] text-[#555C6E]">
+                <p className="text-[15.5px] leading-[1.7] text-[#5D5B54]">
                   To help founders and organizations turn ideas into durable digital products,
                   disciplined brand communication, and steady online growth through thoughtful
                   engineering and creative precision.
@@ -136,8 +136,8 @@ export function AboutPage() {
               </div>
             </Reveal>
             <Reveal delayMs={70}>
-              <div className="bg-[#0E1324] text-white border border-[#0E1324] rounded-[8px] p-9 md:p-11 h-full">
-                <p className="font-display text-[12px] font-semibold text-[#F4B938] mb-4">
+              <div className="bg-[#141413] text-white border-2 border-[#141413] rounded-[16px] shadow-[0_6px_0_#F2C94C] p-9 md:p-11 h-full">
+                <p className="font-mono text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#F2C94C] mb-4">
                   Our Vision
                 </p>
                 <h2 className="font-display text-[26px] md:text-[30px] font-semibold leading-[1.18] tracking-[-0.02em] text-white mb-4">
@@ -155,26 +155,26 @@ export function AboutPage() {
       </section>
 
       {/* Our Approach */}
-      <section className="py-20 md:py-28 border-b border-[#0E1324]/10 bg-[#FEF4E4]">
+      <section className="py-20 md:py-28 border-b border-[#141413]/10 bg-[#FAF6EC]">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-8">
               <Reveal>
-                <p className="font-display text-[12px] font-semibold text-[#D9232E] mb-3">
+                <p className="font-display text-[12px] font-semibold text-[#EE5836] mb-3">
                   Our Approach
                 </p>
-                <h2 className="font-display text-[clamp(1.85rem,3.2vw,2.7rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[#0E1324]">
+                <h2 className="font-display text-[clamp(1.85rem,3.2vw,2.7rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[#141413]">
                   Practical collaboration from strategy through stewardship.
                 </h2>
               </Reveal>
-              <div className="divide-y divide-[#0E1324]/10 border-y border-[#0E1324]/10">
+              <div className="divide-y divide-[#141413]/10 border-y border-[#141413]/10">
                 {APPROACH_STEPS.map((item, idx) => (
                   <Reveal key={item.title} delayMs={idx * 60}>
                     <div className="py-6">
-                      <h3 className="font-display text-[19px] font-semibold text-[#0E1324] mb-2">
+                      <h3 className="font-display text-[19px] font-semibold text-[#141413] mb-2">
                         {item.title}
                       </h3>
-                      <p className="text-[15px] leading-[1.65] text-[#555C6E]">
+                      <p className="text-[15px] leading-[1.65] text-[#5D5B54]">
                         {item.detail}
                       </p>
                     </div>
@@ -192,33 +192,33 @@ export function AboutPage() {
       </section>
 
       {/* Our Values */}
-      <section className="py-20 md:py-24 border-b border-[#0E1324]/10 bg-white">
+      <section className="py-20 md:py-24 border-b border-[#141413]/10 bg-white">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <Reveal>
             <div className="max-w-xl mb-14">
-              <p className="font-display text-[12px] font-semibold text-[#D9232E] mb-3">
+              <p className="font-display text-[12px] font-semibold text-[#EE5836] mb-3">
                 Our Values
               </p>
-              <h2 className="font-display text-[clamp(1.85rem,3.2vw,2.7rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[#0E1324]">
+              <h2 className="font-display text-[clamp(1.85rem,3.2vw,2.7rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[#141413]">
                 Standards that guide every engagement.
               </h2>
             </div>
           </Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-[#0E1324]/10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-[#141413]/10">
             {VALUES.map((val, idx) => (
               <Reveal key={val.number} delayMs={idx * 50}>
                 <div
                   className={`py-8 h-full ${
-                    idx > 0 ? 'border-t lg:border-t-0 lg:border-l border-[#0E1324]/10 lg:pl-7' : ''
+                    idx > 0 ? 'border-t lg:border-t-0 lg:border-l border-[#141413]/10 lg:pl-7' : ''
                   } ${idx < 3 ? 'lg:pr-7' : ''}`}
                 >
-                  <span className="font-display text-[13px] font-medium text-[#D9232E] tabular-nums block mb-4">
+                  <span className="font-display text-[13px] font-medium text-[#EE5836] tabular-nums block mb-4">
                     {val.number}.
                   </span>
-                  <h3 className="font-display text-[19px] font-semibold text-[#0E1324] mb-2.5 leading-snug">
+                  <h3 className="font-display text-[19px] font-semibold text-[#141413] mb-2.5 leading-snug">
                     {val.title}
                   </h3>
-                  <p className="text-[14.5px] leading-[1.65] text-[#555C6E]">
+                  <p className="text-[14.5px] leading-[1.65] text-[#5D5B54]">
                     {val.description}
                   </p>
                 </div>
@@ -229,19 +229,19 @@ export function AboutPage() {
       </section>
 
       {/* Team */}
-      <section className="py-20 md:py-28 border-b border-[#0E1324]/10 bg-[#FEF4E4]">
+      <section className="py-20 md:py-28 border-b border-[#141413]/10 bg-[#FAF6EC]">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
               <div className="max-w-xl">
-                <p className="font-display text-[12px] font-semibold text-[#D9232E] mb-3">
+                <p className="font-display text-[12px] font-semibold text-[#EE5836] mb-3">
                   Team
                 </p>
-                <h2 className="font-display text-[clamp(1.85rem,3.2vw,2.7rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[#0E1324]">
+                <h2 className="font-display text-[clamp(1.85rem,3.2vw,2.7rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[#141413]">
                   Multidisciplinary capability, kept intentionally agile.
                 </h2>
               </div>
-              <p className="text-[14px] text-[#555C6E] max-w-[38ch]">
+              <p className="text-[14px] text-[#5D5B54] max-w-[38ch]">
                 Team profiles and headcount below are editable placeholders. Replace them with
                 verified leadership details in siteConfig.ts.
               </p>
@@ -253,10 +253,10 @@ export function AboutPage() {
               <Reveal key={member.id} delayMs={idx * 60}>
                 <div
                   aria-label={`${member.roleTitle} — profile coming soon`}
-                  className="h-full bg-white border border-[#0E1324]/10 rounded-[12px] p-6 md:p-8 flex flex-col"
+                  className="h-full bg-white border border-[#141413]/10 rounded-[12px] p-6 md:p-8 flex flex-col"
                 >
-                  <div className="flex items-center justify-between text-[12px] text-[#555C6E] mb-6">
-                    <span className="font-medium text-[#D9232E]">{member.roleTitle}</span>
+                  <div className="flex items-center justify-between text-[12px] text-[#5D5B54] mb-6">
+                    <span className="font-medium text-[#EE5836]">{member.roleTitle}</span>
                     <span>Coming soon</span>
                   </div>
 
@@ -302,20 +302,22 @@ export function AboutPage() {
       </section>
 
       {/* Bottom CTA */}
-      <section className="py-20 bg-[#F4B938]">
-        <div className="max-w-[1280px] mx-auto px-6 md:px-10 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
-          <div className="space-y-2 max-w-xl">
-            <h2 className="font-display text-[28px] md:text-[34px] font-medium tracking-[-0.02em] text-[#0E1324]">
-              Ready to discuss your next digital initiative?
-            </h2>
-            <p className="text-[15.5px] text-[#0E1324]/80">
-              Tell us what you&apos;re building and we&apos;ll help map the right scope.
-            </p>
+      <section className="py-16 md:py-20 bg-[#2644FF] border-y-2 border-[#141413]">
+        <div className="max-w-[1240px] mx-auto px-6 md:px-10">
+          <div className="bg-white border-2 border-[#141413] rounded-[18px] shadow-[0_10px_0_#141413] p-8 md:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div className="space-y-2 max-w-xl">
+              <h2 className="font-display text-[26px] md:text-[34px] font-extrabold tracking-[-0.035em] text-[#141413]">
+                Ready to discuss your next digital initiative?
+              </h2>
+              <p className="text-[15.5px] text-[#5D5B54]">
+                Tell us what you&apos;re building and we&apos;ll help map the right scope.
+              </p>
+            </div>
+            <LinkButton to="/contact" variant="dark" size="lg">
+              Start a Project
+              <ArrowRight className="w-4 h-4" />
+            </LinkButton>
           </div>
-          <LinkButton to="/contact" variant="dark" size="lg">
-            Start a Project
-            <ArrowRight className="w-4 h-4" />
-          </LinkButton>
         </div>
       </section>
     </div>

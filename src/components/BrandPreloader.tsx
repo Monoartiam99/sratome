@@ -79,7 +79,7 @@ export function BrandPreloader({onComplete}: BrandPreloaderProps) {
       role="status"
       aria-label="Loading Sratome"
       onClick={handleSkip}
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#FEF4E4] cursor-pointer overflow-hidden ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#FAF6EC] cursor-pointer overflow-hidden ${
         phase === 'exiting' ? 'loader-exit pointer-events-none' : ''
       }`}
     >
@@ -95,15 +95,15 @@ export function BrandPreloader({onComplete}: BrandPreloaderProps) {
         />
 
         {/* Quiet single-accent loading bar */}
-        <div className="mt-8 w-[240px] sm:w-[280px] h-[2px] bg-[#0E1324]/10 overflow-hidden rounded-full">
-          <div className="loader-bar-fill w-full h-full bg-[#D9232E]" />
+        <div className="mt-8 w-[240px] sm:w-[280px] h-[2px] bg-[#141413]/12 overflow-hidden rounded-full">
+          <div className="loader-bar-fill w-full h-full bg-[#EE5836]" />
         </div>
       </div>
 
       {/* Bottom brand hairline */}
       <div
         aria-hidden="true"
-        className="absolute bottom-0 left-0 right-0 h-1 bg-[#D9232E]"
+        className="absolute bottom-0 left-0 right-0 h-1 bg-[#141413]"
       />
     </div>
   );

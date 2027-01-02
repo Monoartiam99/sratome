@@ -36,14 +36,14 @@ export function Navbar() {
   };
 
   return (
-    <header
-      className={`sticky top-0 z-50 w-full h-16 transition-[background-color,border-color,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        scrolled || mobileOpen
-          ? 'bg-[#FEF4E4]/95 backdrop-blur-md border-b border-[#0E1324]/10 shadow-[0_1px_2px_rgba(14,19,36,0.05)]'
-          : 'bg-[#FEF4E4] border-b border-[#0E1324]/8'
-      }`}
-    >
-      <div className="max-w-[1280px] mx-auto h-full px-6 md:px-10 flex items-center justify-between gap-6">
+    <header className="sticky top-0 z-50 w-full px-3 sm:px-5 pt-3 pb-1 pointer-events-none">
+      <div
+        className={`pointer-events-auto max-w-[1240px] mx-auto h-[60px] px-4 sm:px-5 rounded-[14px] border-[1.5px] flex items-center justify-between gap-4 transition-[background-color,border-color,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          scrolled || mobileOpen
+            ? 'bg-[#FFFEFA]/95 backdrop-blur-md border-[#141413] shadow-[0_6px_24px_rgba(20,20,19,0.09)]'
+            : 'bg-[#FFFEFA]/92 backdrop-blur-sm border-[#141413]/85 shadow-[0_3px_0_rgba(20,20,19,0.08)]'
+        }`}
+      >
         <Link
           href="/"
           aria-label="Sratome Home"
@@ -54,11 +54,11 @@ export function Navbar() {
             tone="light"
             drawOnMount
             waveFlag
-            className="h-11 sm:h-12 w-auto"
+            className="h-9 sm:h-10 w-auto"
           />
         </Link>
 
-        <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-8">
+        <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-7">
           {NAV_LINKS.map((item) => {
             const active = isActive(item.to);
             return (
@@ -66,8 +66,8 @@ export function Navbar() {
                 key={item.to}
                 href={item.to}
                 data-active={active ? 'true' : 'false'}
-                className={`nav-link-underline text-[14px] font-medium whitespace-nowrap shrink-0 transition-colors duration-200 ${
-                  active ? 'text-[#0E1324]' : 'text-[#555C6E] hover:text-[#0E1324]'
+                className={`nav-link-underline text-[14px] font-semibold whitespace-nowrap shrink-0 transition-colors duration-200 ${
+                  active ? 'text-[#141413]' : 'text-[#5D5B54] hover:text-[#141413]'
                 }`}
               >
                 {item.label}
@@ -76,10 +76,10 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2.5 shrink-0">
           <div className="hidden md:block">
-            <LinkButton to="/contact" variant="primary" size="sm">
-              Contact Us
+            <LinkButton to="/contact" variant="dark" size="sm">
+              Start a Project
             </LinkButton>
           </div>
           <button
@@ -88,9 +88,9 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-[8px] border border-[#0E1324]/10 bg-white/80 text-[#0E1324] hover:bg-white transition-colors cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-[9px] border-[1.5px] border-[#141413] bg-white text-[#141413] hover:bg-[#F1EBDC] transition-colors cursor-pointer"
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
@@ -98,9 +98,9 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="md:hidden bg-[#FEF4E4] border-b border-[#0E1324]/10 shadow-[0_8px_24px_rgba(14,19,36,0.06)]"
+          className="pointer-events-auto md:hidden mt-2 max-w-[1240px] mx-auto bg-[#FFFEFA] border-[1.5px] border-[#141413] rounded-[14px] shadow-[0_12px_30px_rgba(20,20,19,0.16)] overflow-hidden"
         >
-          <nav aria-label="Mobile Navigation" className="px-6 py-4 flex flex-col gap-1">
+          <nav aria-label="Mobile Navigation" className="p-3 flex flex-col gap-0.5">
             {NAV_LINKS.map((item) => {
               const active = isActive(item.to);
               return (
@@ -108,17 +108,19 @@ export function Navbar() {
                   key={item.to}
                   href={item.to}
                   onClick={() => setMobileOpen(false)}
-                  className={`flex items-center min-h-[44px] px-2 text-[15px] font-medium border-b border-[#0E1324]/8 transition-colors ${
-                    active ? 'text-[#D9232E]' : 'text-[#0E1324] hover:text-[#D9232E]'
+                  className={`flex items-center min-h-[44px] px-3 rounded-[9px] text-[15px] font-semibold transition-colors ${
+                    active
+                      ? 'bg-[#F1EBDC] text-[#EE5836]'
+                      : 'text-[#141413] hover:bg-[#FAF6EC] hover:text-[#EE5836]'
                   }`}
                 >
                   {item.label}
                 </Link>
               );
             })}
-            <div className="pt-4">
-              <LinkButton to="/contact" variant="primary" size="md" className="w-full">
-                Contact Us
+            <div className="pt-2">
+              <LinkButton to="/contact" variant="dark" size="md" className="w-full">
+                Start a Project
               </LinkButton>
             </div>
           </nav>

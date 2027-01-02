@@ -52,12 +52,12 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
         <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON_LD}} />
       </head>
-      <body className="bg-[#FEF4E4] text-[#0E1324] antialiased selection:bg-[#D9232E]/15 selection:text-[#0E1324]">
+      <body className="bg-[#FAF6EC] text-[#141413] antialiased selection:bg-[#EE5836]/20 selection:text-[#141413]">
         <Layout>{children}</Layout>
       </body>
     </html>

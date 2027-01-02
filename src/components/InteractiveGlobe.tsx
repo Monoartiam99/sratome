@@ -7,31 +7,83 @@ interface GlobeHub {
   lat: number;
   lon: number;
   primary?: boolean;
+  major?: boolean;
 }
 
 const HUBS: GlobeHub[] = [
-  {name: 'Kolkata', lat: 22.57, lon: 88.36, primary: true},
+  {name: 'Kolkata', lat: 22.57, lon: 88.36, primary: true, major: true},
   {name: 'Mumbai', lat: 19.08, lon: 72.88},
-  {name: 'Dubai', lat: 25.2, lon: 55.27},
-  {name: 'London', lat: 51.51, lon: -0.13},
-  {name: 'New York', lat: 40.71, lon: -74.01},
-  {name: 'Singapore', lat: 1.35, lon: 103.82},
-  {name: 'Tokyo', lat: 35.68, lon: 139.69},
-  {name: 'Sydney', lat: -33.87, lon: 151.21},
+  {name: 'Dubai', lat: 25.2, lon: 55.27, major: true},
+  {name: 'London', lat: 51.51, lon: -0.13, major: true},
+  {name: 'New York', lat: 40.71, lon: -74.01, major: true},
+  {name: 'Singapore', lat: 1.35, lon: 103.82, major: true},
+  {name: 'Tokyo', lat: 35.68, lon: 139.69, major: true},
+  {name: 'Sydney', lat: -33.87, lon: 151.21, major: true},
   {name: 'Berlin', lat: 52.52, lon: 13.4},
   {name: 'Toronto', lat: 43.65, lon: -79.38},
+  {name: 'Cairo', lat: 30.04, lon: 31.24, major: true},
+  {name: 'Johannesburg', lat: -26.2, lon: 28.05, major: true},
+  {name: 'Lagos', lat: 6.52, lon: 3.38},
+  {name: 'Nairobi', lat: -1.29, lon: 36.82},
+  {name: 'São Paulo', lat: -23.55, lon: -46.63, major: true},
+  {name: 'Bogotá', lat: 4.71, lon: -74.07},
+  {name: 'Buenos Aires', lat: -34.6, lon: -58.38},
+  {name: 'Los Angeles', lat: 34.05, lon: -118.24, major: true},
+  {name: 'Shanghai', lat: 31.23, lon: 121.47, major: true},
+  {name: 'Moscow', lat: 55.76, lon: 37.62},
+  {name: 'Paris', lat: 48.86, lon: 2.35},
+  {name: 'Delhi', lat: 28.61, lon: 77.21},
+  {name: 'N\'Djamena', lat: 12.13, lon: 15.05, major: true},
+  {name: 'Lima', lat: -12.05, lon: -77.04},
 ];
 
 const ARCS: Array<[number, number]> = [
+  // Primary Sratome corridors from India
   [0, 1], // Kolkata - Mumbai
   [0, 2], // Kolkata - Dubai
   [0, 5], // Kolkata - Singapore
+  [0, 18], // Kolkata - Shanghai
+  [0, 6], // Kolkata - Tokyo
+  [0, 21], // Kolkata - Delhi
+  [21, 3], // Delhi - London
+  [21, 19], // Delhi - Moscow
+  // Europe / Middle East / Africa sweeping links
   [2, 3], // Dubai - London
+  [2, 10], // Dubai - Cairo
+  [2, 13], // Dubai - Nairobi
   [3, 4], // London - New York
   [3, 8], // London - Berlin
+  [3, 20], // London - Paris
+  [3, 19], // London - Moscow
+  [20, 12], // Paris - Lagos
+  [10, 22], // Cairo - N'Djamena
+  [10, 13], // Cairo - Nairobi
+  [22, 11], // N'Djamena - Johannesburg
+  [12, 11], // Lagos - Johannesburg
+  [13, 11], // Nairobi - Johannesburg
+  [11, 14], // Johannesburg - São Paulo
+  // Transatlantic & Americas
   [4, 9], // New York - Toronto
+  [4, 17], // New York - Los Angeles
+  [4, 14], // New York - São Paulo
+  [4, 15], // New York - Bogotá
+  [17, 6], // Los Angeles - Tokyo
+  [17, 15], // Los Angeles - Bogotá
+  [15, 14], // Bogotá - São Paulo
+  [15, 23], // Bogotá - Lima
+  [23, 16], // Lima - Buenos Aires
+  [14, 16], // São Paulo - Buenos Aires
+  [14, 3], // São Paulo - London
+  [12, 14], // Lagos - São Paulo
+  // Asia-Pacific
   [5, 6], // Singapore - Tokyo
   [5, 7], // Singapore - Sydney
+  [5, 18], // Singapore - Shanghai
+  [18, 6], // Shanghai - Tokyo
+  [18, 19], // Shanghai - Moscow
+  [6, 7], // Tokyo - Sydney
+  [1, 13], // Mumbai - Nairobi
+  [11, 7], // Johannesburg - Sydney
 ];
 
 interface IndiaCity {
@@ -46,62 +98,62 @@ interface IndiaCity {
 }
 
 const INDIA_CITIES: IndiaCity[] = [
-  {name: 'Kolkata', lat: 22.57, lon: 88.36, primary: true, label: true, dx: 8, dy: 3, align: 'left'},
-  {name: 'New Delhi', lat: 28.61, lon: 77.21, label: true, dx: 7, dy: -4, align: 'left'},
-  {name: 'Mumbai', lat: 19.08, lon: 72.88, label: true, dx: -7, dy: 2, align: 'right'},
-  {name: 'Bengaluru', lat: 12.97, lon: 77.59, label: true, dx: -7, dy: 2, align: 'right'},
-  {name: 'Chennai', lat: 13.08, lon: 80.27, label: true, dx: 7, dy: 2, align: 'left'},
-  {name: 'Hyderabad', lat: 17.39, lon: 78.49, label: true, dx: 7, dy: 2, align: 'left'},
-  {name: 'Ahmedabad', lat: 23.02, lon: 72.57, label: true, dx: -7, dy: -1, align: 'right'},
+  {name: 'Kolkata', lat: 22.57, lon: 88.36, primary: true, label: true, dx: 9, dy: 3, align: 'left'},
+  {name: 'New Delhi', lat: 28.61, lon: 77.21, label: true, dx: 8, dy: -4, align: 'left'},
+  {name: 'Mumbai', lat: 19.08, lon: 72.88, label: true, dx: -8, dy: 2, align: 'right'},
+  {name: 'Bengaluru', lat: 12.97, lon: 77.59, label: true, dx: -8, dy: 2, align: 'right'},
+  {name: 'Chennai', lat: 13.08, lon: 80.27, label: true, dx: 8, dy: 2, align: 'left'},
+  {name: 'Hyderabad', lat: 17.39, lon: 78.49, label: true, dx: 8, dy: 2, align: 'left'},
+  {name: 'Ahmedabad', lat: 23.02, lon: 72.57, label: true, dx: -8, dy: -1, align: 'right'},
   {name: 'Pune', lat: 18.52, lon: 73.86, label: false},
-  {name: 'Jaipur', lat: 26.91, lon: 75.79, label: true, dx: -7, dy: 1, align: 'right'},
-  {name: 'Guwahati', lat: 26.14, lon: 91.74, label: true, dx: 6, dy: -5, align: 'left'},
-  {name: 'Kochi', lat: 9.93, lon: 76.27, label: true, dx: -7, dy: 3, align: 'right'},
+  {name: 'Jaipur', lat: 26.91, lon: 75.79, label: true, dx: -8, dy: 1, align: 'right'},
+  {name: 'Guwahati', lat: 26.14, lon: 91.74, label: true, dx: 7, dy: -5, align: 'left'},
+  {name: 'Kochi', lat: 9.93, lon: 76.27, label: true, dx: -8, dy: 3, align: 'right'},
   {name: 'Lucknow', lat: 26.85, lon: 80.95, label: false},
   {name: 'Indore', lat: 22.72, lon: 75.86, label: false},
-  {name: 'Bhubaneswar', lat: 20.3, lon: 85.82, label: true, dx: 7, dy: 5, align: 'left'},
+  {name: 'Bhubaneswar', lat: 20.3, lon: 85.82, label: true, dx: 8, dy: 5, align: 'left'},
   {name: 'Chandigarh', lat: 30.73, lon: 76.78, label: false},
-  {name: 'Patna', lat: 25.59, lon: 85.14, label: true, dx: 0, dy: -9, align: 'center'},
-  {name: 'Nagpur', lat: 21.15, lon: 79.09, label: true, dx: 0, dy: -9, align: 'center'},
-  {name: 'Srinagar', lat: 34.08, lon: 74.8, label: true, dx: 7, dy: -2, align: 'left'},
+  {name: 'Patna', lat: 25.59, lon: 85.14, label: true, dx: 0, dy: -10, align: 'center'},
+  {name: 'Nagpur', lat: 21.15, lon: 79.09, label: true, dx: 0, dy: -10, align: 'center'},
+  {name: 'Srinagar', lat: 34.08, lon: 74.8, label: true, dx: 8, dy: -2, align: 'left'},
 ];
 
 const INDIA_ARCS: Array<[number, number]> = [
   // Kolkata radiating to major hubs
-  [0, 1], // Kolkata - New Delhi
-  [0, 2], // Kolkata - Mumbai
-  [0, 3], // Kolkata - Bengaluru
-  [0, 4], // Kolkata - Chennai
-  [0, 5], // Kolkata - Hyderabad
-  [0, 9], // Kolkata - Guwahati
-  [0, 15], // Kolkata - Patna
-  [0, 13], // Kolkata - Bhubaneswar
-  [0, 16], // Kolkata - Nagpur
+  [0, 1],
+  [0, 2],
+  [0, 3],
+  [0, 4],
+  [0, 5],
+  [0, 9],
+  [0, 15],
+  [0, 13],
+  [0, 16],
   // North regional mesh
-  [1, 14], // New Delhi - Chandigarh
-  [14, 17], // Chandigarh - Srinagar
-  [1, 11], // New Delhi - Lucknow
-  [1, 8], // New Delhi - Jaipur
-  [11, 15], // Lucknow - Patna
+  [1, 14],
+  [14, 17],
+  [1, 11],
+  [1, 8],
+  [11, 15],
   // West & Central regional mesh
-  [2, 7], // Mumbai - Pune
-  [2, 6], // Mumbai - Ahmedabad
-  [6, 8], // Ahmedabad - Jaipur
-  [6, 12], // Ahmedabad - Indore
-  [12, 16], // Indore - Nagpur
-  [2, 16], // Mumbai - Nagpur
-  [7, 5], // Pune - Hyderabad
-  [12, 1], // Indore - New Delhi
+  [2, 7],
+  [2, 6],
+  [6, 8],
+  [6, 12],
+  [12, 16],
+  [2, 16],
+  [7, 5],
+  [12, 1],
   // South regional mesh
-  [5, 3], // Hyderabad - Bengaluru
-  [5, 4], // Hyderabad - Chennai
-  [3, 4], // Bengaluru - Chennai
-  [3, 10], // Bengaluru - Kochi
-  [4, 10], // Chennai - Kochi
+  [5, 3],
+  [5, 4],
+  [3, 4],
+  [3, 10],
+  [4, 10],
   // East & Northeast regional mesh
-  [15, 9], // Patna - Guwahati
-  [13, 5], // Bhubaneswar - Hyderabad
-  [13, 4], // Bhubaneswar - Chennai
+  [15, 9],
+  [13, 5],
+  [13, 4],
 ];
 
 const DEG = Math.PI / 180;
@@ -109,8 +161,10 @@ const DEG = Math.PI / 180;
 const INDIA_ZOOM_TARGET = 2.75;
 const INDIA_YAW_TARGET = -79.5 * DEG;
 const INDIA_PITCH_TARGET = 22.2 * DEG;
-const WORLD_YAW_INITIAL = -74 * DEG;
-const WORLD_PITCH_INITIAL = 22 * DEG;
+// Frame Africa, Europe, Middle East, India, Atlantic & South America like the reference composition
+const WORLD_YAW_INITIAL = -38 * DEG;
+const WORLD_PITCH_INITIAL = 17 * DEG;
+const AUTO_ROTATE_SPEED = 0.13; // rad/s (~48s per smooth full rotation, west-to-east)
 
 type LonLat = [number, number];
 
@@ -120,9 +174,35 @@ interface Vec3 {
   z: number;
 }
 
+interface CityLight {
+  vec: Vec3;
+  size: number;
+  intensity: number;
+  twinklePhase: number;
+  isIndia?: boolean;
+}
+
+/**
+ * Deterministic PRNG for stable city-light constellations.
+ */
+function createRng(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function gaussianRand(rng: () => number): number {
+  const u1 = Math.max(1e-6, rng());
+  const u2 = rng();
+  return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+}
+
 /**
  * Simplified, recognizable world landmass polygons in [lon, lat] degrees.
- * Standard geographic coordinates: lon increases east (-180..180), lat increases north (-90..90).
  */
 const NORTH_AMERICA: LonLat[] = [
   [-168, 66], [-162, 70], [-148, 70], [-132, 69], [-118, 68], [-104, 67],
@@ -154,14 +234,10 @@ const SOUTH_AMERICA: LonLat[] = [
 ];
 
 const EUROPE_WEST_ASIA: LonLat[] = [
-  // Iberia & Western Europe
   [-9, 37], [-9, 43], [-2, 43], [-4, 48], [2, 51], [8, 54],
-  // Scandinavia
   [10, 58], [6, 62], [12, 66], [20, 70], [31, 70], [40, 67],
   [44, 67], [56, 70], [68, 71], [74, 71],
-  // Meridian seam through Ural / West Siberia down to Kanyakumari (not stroked)
   [78, 70], [78, 56], [78, 34], [77.6, 8.1],
-  // West India coastal vertices (exact match with INDIA) & Arabian Sea
   [76.9, 8.7], [76.2, 10.0], [75.6, 11.4], [74.9, 12.8], [74.4, 14.4],
   [73.8, 15.4], [73.4, 16.9], [72.9, 18.9], [72.7, 20.6],
   [72.7, 21.7], [72.2, 21.8], [72.0, 21.3], [71.1, 20.7], [70.2, 20.9],
@@ -174,14 +250,12 @@ const EUROPE_WEST_ASIA: LonLat[] = [
 ];
 
 const EAST_ASIA: LonLat[] = [
-  // Meridian seam from West Eurasia (not stroked)
   [78, 70], [92, 74], [108, 76], [126, 73], [142, 72], [160, 70],
   [176, 66], [170, 60], [162, 58], [156, 51], [160, 56], [152, 59],
   [142, 58], [140, 50], [136, 44], [130, 40], [129, 35], [126, 36],
   [124, 40], [118, 38], [122, 31], [120, 25], [114, 22], [108, 21],
   [109, 13], [105, 9], [100, 14], [102, 7], [104, 1], [100, 5],
   [98, 12], [96, 17], [92, 21], [91.5, 22.2], [90.5, 22.3],
-  // East India coastal vertices (exact match with INDIA) up to Kanyakumari
   [89.1, 22.0], [88.7, 21.6], [87.6, 21.6], [86.9, 20.7], [86.2, 19.9],
   [85.0, 19.0], [83.4, 17.7], [82.3, 16.9], [81.2, 16.0], [80.2, 15.2],
   [80.1, 14.2], [80.3, 13.1], [79.9, 12.0], [79.8, 10.9], [79.8, 10.2],
@@ -189,7 +263,6 @@ const EAST_ASIA: LonLat[] = [
   [78, 34], [78, 56], [78, 70],
 ];
 
-// Unified Eurasia outer coastline (no internal meridian seam line!)
 const EURASIA_COAST: LonLat[] = [
   [-9, 37], [-9, 43], [-2, 43], [-4, 48], [2, 51], [8, 54],
   [10, 58], [6, 62], [12, 66], [20, 70], [31, 70], [40, 67],
@@ -200,7 +273,6 @@ const EURASIA_COAST: LonLat[] = [
   [120, 25], [114, 22], [108, 21], [109, 13], [105, 9], [100, 14],
   [102, 7], [104, 1], [100, 5], [98, 12], [96, 17], [92, 21],
   [91.5, 22.2], [90.5, 22.3],
-  // Exact India East & West coasts (matches INDIA polygon vertex-for-vertex)
   [89.1, 22.0], [88.7, 21.6], [87.6, 21.6], [86.9, 20.7], [86.2, 19.9],
   [85.0, 19.0], [83.4, 17.7], [82.3, 16.9], [81.2, 16.0], [80.2, 15.2],
   [80.1, 14.2], [80.3, 13.1], [79.9, 12.0], [79.8, 10.9], [79.8, 10.2],
@@ -295,46 +367,34 @@ const NEW_ZEALAND_SOUTH: LonLat[] = [
 
 // Accurate simplified Survey of India outline in [lon, lat] degrees (clockwise from northern crown)
 const INDIA: LonLat[] = [
-  // Jammu & Kashmir + Ladakh — detailed Survey of India northern crown
   [72.52, 36.75], [72.90, 36.88], [73.36, 36.94], [73.88, 37.03], [74.42, 37.09],
   [74.90, 37.08], [75.34, 36.94], [75.80, 36.83], [76.14, 36.63], [76.56, 36.36],
   [76.96, 36.10], [77.38, 35.84], [77.78, 35.58], [78.18, 35.70], [78.68, 35.92],
   [79.18, 35.90], [79.58, 35.68], [79.92, 35.25], [80.05, 34.72], [79.90, 34.25],
   [79.62, 33.86], [79.32, 33.65], [79.52, 33.30], [79.42, 32.95], [79.05, 32.68],
   [78.72, 32.30], [78.68, 31.82],
-  // Himachal Pradesh & Uttarakhand
   [79.2, 31.2], [80.1, 30.5], [81.0, 29.8], [80.1, 28.8],
-  // Nepal border (UP & Bihar)
   [81.3, 28.1], [82.7, 27.6], [84.3, 27.4], [85.8, 26.8], [87.4, 26.4],
   [88.1, 26.7],
-  // Sikkim
   [88.0, 27.5], [88.2, 28.1], [88.9, 27.9], [88.9, 27.1],
-  // North Bengal & Bhutan border
   [89.4, 26.7], [90.4, 26.8], [91.5, 26.9], [92.1, 27.1],
-  // Arunachal Pradesh
   [92.0, 27.8], [93.2, 28.2], [94.4, 29.0], [95.6, 29.3], [96.7, 28.7],
   [97.4, 28.0], [96.8, 27.3], [96.0, 26.8],
-  // Nagaland, Manipur, Mizoram
   [95.2, 26.3], [94.8, 25.5], [94.6, 24.6], [94.1, 23.8], [93.3, 23.3],
   [93.2, 22.5], [92.9, 21.9], [92.3, 22.2], [92.2, 23.4],
-  // Tripura & Assam / Meghalaya around Bangladesh border
   [92.0, 24.1], [91.6, 23.3], [91.2, 23.0], [91.1, 23.8], [91.6, 24.4],
   [92.3, 24.9], [91.4, 25.2], [90.2, 25.2], [89.8, 25.8], [89.4, 26.2],
   [88.7, 26.3], [88.2, 25.8], [88.8, 25.1], [88.4, 24.3], [88.9, 23.2],
   [89.1, 22.0], [88.7, 21.6],
-  // East coast: West Bengal -> Odisha -> Andhra Pradesh -> Tamil Nadu -> Kanyakumari
   [87.6, 21.6], [86.9, 20.7], [86.2, 19.9], [85.0, 19.0], [83.4, 17.7],
   [82.3, 16.9], [81.2, 16.0], [80.2, 15.2], [80.1, 14.2], [80.3, 13.1],
   [79.9, 12.0], [79.8, 10.9], [79.8, 10.2], [79.2, 9.7], [79.0, 9.2],
   [78.2, 8.8], [77.6, 8.1],
-  // West coast: Kerala -> Karnataka -> Goa -> Maharashtra
   [76.9, 8.7], [76.2, 10.0], [75.6, 11.4], [74.9, 12.8], [74.4, 14.4],
   [73.8, 15.4], [73.4, 16.9], [72.9, 18.9], [72.7, 20.6],
-  // Gujarat: Gulf of Khambhat -> Kathiawar (Saurashtra) -> Gulf of Kutch -> Rann of Kutch
   [72.7, 21.7], [72.2, 21.8], [72.0, 21.3], [71.1, 20.7], [70.2, 20.9],
   [69.0, 22.2], [69.8, 22.6], [70.4, 22.9], [69.6, 23.0], [68.8, 23.0],
   [68.2, 23.6], [68.7, 24.1], [69.6, 24.4], [70.9, 24.4], [71.1, 24.9],
-  // Rajasthan, Punjab & western Jammu & Kashmir (Mirpur, Poonch, Muzaffarabad, Kishenganga, Chitral-Wakhan)
   [70.2, 25.8], [69.6, 26.8], [70.2, 27.8], [71.4, 28.0], [72.6, 29.0],
   [73.4, 29.9], [74.0, 30.8], [74.60, 31.60], [74.68, 32.05], [74.45, 32.38],
   [73.92, 32.82], [73.62, 33.18], [73.60, 33.62], [73.50, 34.05], [73.78, 34.35],
@@ -342,7 +402,6 @@ const INDIA: LonLat[] = [
   [72.42, 36.45], [72.52, 36.75],
 ];
 
-// Used for solid land fill (Eurasia split at 78E so every piece spans <120° for exact horizon clipping)
 const LAND_FILL_POLYGONS: LonLat[][] = [
   NORTH_AMERICA,
   GREENLAND,
@@ -369,7 +428,6 @@ const LAND_FILL_POLYGONS: LonLat[][] = [
   NEW_ZEALAND_SOUTH,
 ];
 
-// Used for crisp coastline stroke (unified Eurasia has no seam line!)
 const COASTLINE_POLYGONS: LonLat[][] = [
   NORTH_AMERICA,
   GREENLAND,
@@ -395,13 +453,6 @@ const COASTLINE_POLYGONS: LonLat[][] = [
   NEW_ZEALAND_SOUTH,
 ];
 
-/**
- * Standard right-handed spherical conversion:
- * - lat +90 -> (0, +1, 0) North Pole (UP)
- * - lat  0, lon   0 -> (0, 0, +1) Prime Meridian (toward viewer at yaw=0, pitch=0)
- * - lat  0, lon +90 -> (+1, 0, 0) East (RIGHT)
- * - lat  0, lon -90 -> (-1, 0, 0) West (LEFT)
- */
 function latLonToVec3(lat: number, lon: number): Vec3 {
   const latRad = lat * DEG;
   const lonRad = lon * DEG;
@@ -413,19 +464,11 @@ function latLonToVec3(lat: number, lon: number): Vec3 {
   };
 }
 
-function rotatePoint(p: Vec3, yaw: number, pitch: number): Vec3 {
-  // Rotate around Y axis (yaw)
-  const cosY = Math.cos(yaw);
-  const sinY = Math.sin(yaw);
+function rotatePoint(p: Vec3, cosY: number, sinY: number, cosX: number, sinX: number): Vec3 {
   const x1 = p.x * cosY + p.z * sinY;
   const z1 = -p.x * sinY + p.z * cosY;
-
-  // Rotate around X axis (pitch)
-  const cosX = Math.cos(pitch);
-  const sinX = Math.sin(pitch);
   const y2 = p.y * cosX - z1 * sinX;
   const z2 = p.y * sinX + z1 * cosX;
-
   return {x: x1, y: y2, z: z2};
 }
 
@@ -444,13 +487,11 @@ function screenToLonLat(
   if (r2 > 1) return null;
   const z2 = Math.sqrt(1 - r2);
 
-  // Inverse pitch rotation (around X axis by -pitch)
   const cosX = Math.cos(pitch);
   const sinX = Math.sin(pitch);
   const y1 = y2 * cosX + z2 * sinX;
   const z1 = -y2 * sinX + z2 * cosX;
 
-  // Inverse yaw rotation (around Y axis by -yaw)
   const cosY = Math.cos(yaw);
   const sinY = Math.sin(yaw);
   const x = x2 * cosY - z1 * sinY;
@@ -491,28 +532,6 @@ function isLand(lon: number, lat: number): boolean {
   return false;
 }
 
-function buildLandDots(totalSamples: number): Vec3[] {
-  const dots: Vec3[] = [];
-  const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-  for (let i = 0; i < totalSamples; i++) {
-    const y = 1 - (i / (totalSamples - 1)) * 2;
-    const lat = Math.asin(Math.max(-1, Math.min(1, y))) / DEG;
-    if (lat < -62) continue; // skip Antarctica dots (we render polar cap subtly)
-    const radius = Math.sqrt(Math.max(0, 1 - y * y));
-    const theta = goldenAngle * i;
-    const x = Math.cos(theta) * radius;
-    const z = Math.sin(theta) * radius;
-    const lon = Math.atan2(x, z) / DEG;
-    if (isLand(lon, lat)) {
-      dots.push({x, y, z});
-    }
-  }
-  return dots;
-}
-
-/**
- * Subdivide polygon edges in 3D so great-circle edges wrap cleanly around the sphere.
- */
 function densifyPolygonToVec3(poly: LonLat[], maxStepDeg = 5): Vec3[] {
   const out: Vec3[] = [];
   for (let i = 0; i < poly.length - 1; i++) {
@@ -529,22 +548,20 @@ function densifyPolygonToVec3(poly: LonLat[], maxStepDeg = 5): Vec3[] {
 }
 
 /**
- * Sutherland-Hodgman clip of a rotated 3D polygon against the front hemisphere plane (z >= 0).
- * Inserts smooth horizon arc points between consecutive clipped exit/entry vertices along
- * the shorter arc of the unit limb circle.
+ * Sutherland-Hodgman clip against a z-plane (`z >= 0` for front hemisphere, `z <= 0` for back).
  */
-function clipPolygonFront(pts: Vec3[]): Vec3[] {
+function clipPolygonHemisphere(pts: Vec3[], front: boolean): Vec3[] {
   const n = pts.length;
   if (n < 3) return [];
 
-  let anyFront = false;
+  let anyIn = false;
   for (let i = 0; i < n; i++) {
-    if (pts[i].z >= 0) {
-      anyFront = true;
+    if (front ? pts[i].z >= 0 : pts[i].z <= 0) {
+      anyIn = true;
       break;
     }
   }
-  if (!anyFront) return [];
+  if (!anyIn) return [];
 
   const clipped: Vec3[] = [];
   const normalizeHorizon = (a: Vec3, b: Vec3): Vec3 => {
@@ -558,8 +575,8 @@ function clipPolygonFront(pts: Vec3[]): Vec3[] {
   for (let i = 0; i < n; i++) {
     const curr = pts[i];
     const next = pts[(i + 1) % n];
-    const currIn = curr.z >= 0;
-    const nextIn = next.z >= 0;
+    const currIn = front ? curr.z >= 0 : curr.z <= 0;
+    const nextIn = front ? next.z >= 0 : next.z <= 0;
 
     if (currIn && nextIn) {
       clipped.push(next);
@@ -567,11 +584,10 @@ function clipPolygonFront(pts: Vec3[]): Vec3[] {
       clipped.push(normalizeHorizon(curr, next));
     } else if (!currIn && nextIn) {
       const entry = normalizeHorizon(curr, next);
-      // If there's a previous exit point on the horizon, bridge along the shorter limb arc
       if (clipped.length > 0 && clipped[clipped.length - 1].z === 0) {
         const prev = clipped[clipped.length - 1];
         const a1 = Math.atan2(prev.y, prev.x);
-        let a2 = Math.atan2(entry.y, entry.x);
+        const a2 = Math.atan2(entry.y, entry.x);
         let delta = a2 - a1;
         if (delta > Math.PI) delta -= Math.PI * 2;
         if (delta < -Math.PI) delta += Math.PI * 2;
@@ -586,7 +602,6 @@ function clipPolygonFront(pts: Vec3[]): Vec3[] {
     }
   }
 
-  // Close horizon bridge between trailing exit point and leading entry point
   if (
     clipped.length >= 2 &&
     clipped[0].z === 0 &&
@@ -639,15 +654,169 @@ function interpolateArc(a: Vec3, b: Vec3, steps: number, altitude = 0.16): Vec3[
   return pts;
 }
 
+/**
+ * Generates realistic sparkling city-light constellations weighted around major global hubs,
+ * matching the glowing blue night-earth look from the reference artwork.
+ */
+function buildCityLights(): CityLight[] {
+  const rng = createRng(20270419);
+  const lights: CityLight[] = [];
+
+  // Ambient coastal/interior land shimmer
+  const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+  const ambientSamples = 2600;
+  for (let i = 0; i < ambientSamples; i++) {
+    const y = 1 - (i / (ambientSamples - 1)) * 2;
+    const lat = Math.asin(Math.max(-1, Math.min(1, y))) / DEG;
+    if (lat < -58) continue;
+    const radius = Math.sqrt(Math.max(0, 1 - y * y));
+    const theta = goldenAngle * i;
+    const x = Math.cos(theta) * radius;
+    const z = Math.sin(theta) * radius;
+    const lon = Math.atan2(x, z) / DEG;
+    if (isLand(lon, lat)) {
+      lights.push({
+        vec: {x, y, z},
+        size: 0.65 + rng() * 0.5,
+        intensity: 0.24 + rng() * 0.3,
+        twinklePhase: rng() * Math.PI * 2,
+        isIndia: pointInPolygon(lon, lat, INDIA),
+      });
+    }
+  }
+
+  // Dense urban light clusters: [lon, lat, count, spreadLon, spreadLat, boost]
+  const clusters: Array<[number, number, number, number, number, number]> = [
+    // Europe (dense glowing belt like reference)
+    [2.3, 48.8, 120, 7.5, 5.2, 1.0], // Paris / France / Benelux
+    [-0.1, 52.0, 75, 3.0, 2.8, 1.05], // UK
+    [11.0, 50.5, 110, 6.0, 4.0, 1.0], // Germany / Central Europe
+    [12.5, 43.2, 65, 3.8, 3.5, 0.9], // Italy
+    [-3.7, 40.4, 55, 4.2, 3.0, 0.88], // Spain / Portugal
+    [21.0, 51.5, 60, 6.5, 4.2, 0.82], // Poland / East Europe
+    [37.6, 55.7, 65, 7.0, 4.5, 0.85], // Moscow
+    [15.0, 59.0, 32, 4.5, 4.0, 0.78], // Scandinavia
+    // India (rich sparkling subcontinent)
+    [77.2, 28.6, 120, 5.0, 3.5, 1.12], // Delhi / Indo-Gangetic
+    [88.3, 22.6, 95, 3.8, 3.2, 1.15], // Kolkata / East India
+    [72.9, 19.1, 90, 3.5, 3.8, 1.05], // Mumbai / Gujarat / Pune
+    [77.6, 13.0, 95, 3.6, 4.0, 1.06], // Bengaluru / Chennai / South
+    [78.5, 17.4, 65, 3.5, 3.0, 0.95], // Hyderabad / Deccan
+    // Middle East & Africa
+    [31.2, 30.0, 55, 3.2, 3.8, 0.98], // Nile Delta / Cairo
+    [55.3, 25.2, 45, 4.2, 3.0, 0.95], // Gulf / Dubai
+    [29.0, 40.5, 50, 4.8, 2.5, 0.9], // Turkey
+    [3.4, 7.5, 58, 7.0, 3.2, 0.88], // West Africa / Lagos
+    [28.0, -26.2, 58, 4.5, 3.8, 0.98], // South Africa / Johannesburg
+    [36.8, -1.3, 38, 3.8, 4.2, 0.82], // East Africa / Nairobi
+    [-5.0, 33.5, 35, 4.5, 2.5, 0.82], // Maghreb
+    // North America
+    [-74.0, 40.7, 135, 6.2, 4.2, 1.12], // US East Coast
+    [-87.6, 41.8, 95, 7.5, 4.2, 0.96], // US Midwest
+    [-81.5, 29.0, 58, 4.5, 4.0, 0.92], // US Southeast / Florida
+    [-97.0, 31.5, 65, 5.2, 3.8, 0.92], // Texas
+    [-118.2, 34.0, 95, 4.8, 5.2, 1.05], // US West Coast
+    [-99.1, 19.4, 48, 4.5, 3.0, 0.9], // Mexico
+    // South America
+    [-46.6, -23.5, 95, 5.2, 4.8, 1.05], // São Paulo / Rio
+    [-58.4, -34.6, 55, 4.2, 4.0, 0.92], // Buenos Aires
+    [-38.5, -12.9, 45, 4.0, 5.0, 0.85], // NE Brazil Coast
+    [-74.1, 4.7, 45, 3.8, 4.5, 0.86], // Andes / Colombia
+    [-77.0, -12.0, 32, 2.6, 4.8, 0.82], // Peru coast
+    // East Asia & SE Asia & Australia
+    [116.4, 39.9, 105, 5.5, 4.0, 1.05], // Beijing / North China
+    [121.4, 31.2, 120, 4.8, 4.2, 1.1], // Shanghai / Yangtze
+    [113.3, 22.8, 85, 4.2, 3.0, 1.06], // Pearl River / HK
+    [139.7, 35.7, 75, 2.8, 3.2, 1.1], // Tokyo / Japan
+    [127.0, 37.5, 42, 2.0, 2.2, 0.96], // Korea
+    [103.8, 1.4, 36, 3.2, 2.5, 0.95], // Singapore / Malaysia
+    [108.0, -6.9, 42, 4.0, 1.5, 0.88], // Java
+    [100.5, 13.7, 38, 3.5, 3.2, 0.86], // Thailand / Vietnam
+    [151.2, -33.8, 52, 3.2, 3.8, 0.96], // Sydney / Melbourne
+    [115.9, -31.9, 20, 2.2, 2.2, 0.84], // Perth
+  ];
+
+  for (const [cLon, cLat, count, sLon, sLat, boost] of clusters) {
+    for (let i = 0; i < count; i++) {
+      const lon = cLon + gaussianRand(rng) * sLon * 0.65;
+      const lat = Math.max(-55, Math.min(72, cLat + gaussianRand(rng) * sLat * 0.65));
+      if (!isLand(lon, lat)) continue;
+      const vec = latLonToVec3(lat, lon);
+      const isHot = rng() > 0.82;
+      lights.push({
+        vec,
+        size: isHot ? 1.1 + rng() * 0.85 : 0.55 + rng() * 0.55,
+        intensity: Math.min(1, (isHot ? 0.82 : 0.42 + rng() * 0.42) * boost),
+        twinklePhase: rng() * Math.PI * 2,
+        isIndia: pointInPolygon(lon, lat, INDIA),
+      });
+    }
+  }
+
+  return lights;
+}
+
+/**
+ * Builds subtle polygonal triangulation mesh edges connecting nearby hubs and anchor nodes
+ * across the globe so the holographic network lattice matches the reference artwork.
+ */
+function buildMeshEdges(hubVecs: Vec3[]): Array<[Vec3, Vec3]> {
+  const rng = createRng(998123);
+  const anchors: Vec3[] = [...hubVecs];
+
+  // Add subtle evenly distributed vertices across sphere for geodesic web
+  const extraCount = 52;
+  const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < extraCount; i++) {
+    const y = 1 - ((i + 0.5) / extraCount) * 2;
+    const radius = Math.sqrt(Math.max(0, 1 - y * y));
+    const theta = goldenAngle * i + (rng() - 0.5) * 0.25;
+    anchors.push({
+      x: Math.cos(theta) * radius,
+      y,
+      z: Math.sin(theta) * radius,
+    });
+  }
+
+  const edges: Array<[Vec3, Vec3]> = [];
+  const seen = new Set<string>();
+  const n = anchors.length;
+
+  for (let i = 0; i < n; i++) {
+    const dists: Array<{j: number; d: number}> = [];
+    for (let j = 0; j < n; j++) {
+      if (i === j) continue;
+      const dot = Math.max(
+        -1,
+        Math.min(1, anchors[i].x * anchors[j].x + anchors[i].y * anchors[j].y + anchors[i].z * anchors[j].z),
+      );
+      const ang = Math.acos(dot);
+      if (ang < 0.72) {
+        dists.push({j, d: ang});
+      }
+    }
+    dists.sort((a, b) => a.d - b.d);
+    const keep = Math.min(3, dists.length);
+    for (let k = 0; k < keep; k++) {
+      const j = dists[k].j;
+      const key = i < j ? `${i}-${j}` : `${j}-${i}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      edges.push([anchors[i], anchors[j]]);
+    }
+  }
+
+  return edges;
+}
+
 // Precompute static geometry once at module load
 const LAND_FILL_VECS = LAND_FILL_POLYGONS.map((p) => densifyPolygonToVec3(p, 5));
 const COASTLINE_VECS = COASTLINE_POLYGONS.map((p) => densifyPolygonToVec3(p, 4.5));
 const INDIA_VEC = densifyPolygonToVec3(INDIA, 0.45);
 const INDIA_LABEL_VEC = latLonToVec3(22.2, 79.0);
 const GREENLAND_VEC = densifyPolygonToVec3(GREENLAND, 4);
-const LAND_DOTS = buildLandDots(5200);
+const CITY_LIGHTS = buildCityLights();
 
-// Antarctica polar ring for realistic polar cap
 const ANTARCTICA_RING: Vec3[] = [];
 for (let lon = -180; lon < 180; lon += 6) {
   const wobble = Math.sin(lon * 3 * DEG) * 2.5 + Math.cos(lon * 5 * DEG) * 1.5;
@@ -655,14 +824,22 @@ for (let lon = -180; lon < 180; lon += 6) {
 }
 
 const HUB_VECS = HUBS.map((h) => ({...h, vec: latLonToVec3(h.lat, h.lon)}));
-const ARC_PATHS = ARCS.map(([i, j]) =>
-  interpolateArc(HUB_VECS[i].vec, HUB_VECS[j].vec, 40, 0.16),
-);
+const MESH_EDGES = buildMeshEdges(HUB_VECS.map((h) => h.vec));
+
+const ARC_PATHS = ARCS.map(([i, j]) => {
+  const a = HUB_VECS[i].vec;
+  const b = HUB_VECS[j].vec;
+  const dot = Math.max(-1, Math.min(1, a.x * b.x + a.y * b.y + a.z * b.z));
+  const ang = Math.acos(dot);
+  const altitude = Math.max(0.06, Math.min(0.28, ang * 0.145));
+  return interpolateArc(a, b, 46, altitude);
+});
 
 const INDIA_CITY_VECS = INDIA_CITIES.map((c) => ({
   ...c,
   vec: latLonToVec3(c.lat, c.lon),
 }));
+
 const INDIA_ARC_PATHS = INDIA_ARCS.map(([i, j]) => {
   const a = INDIA_CITY_VECS[i].vec;
   const b = INDIA_CITY_VECS[j].vec;
@@ -679,12 +856,12 @@ export function InteractiveGlobe() {
   const [zoomedIn, setZoomedIn] = useState(false);
   const [hoveringIndia, setHoveringIndia] = useState(false);
 
-  // Start centered smoothly over India, Arabian Sea, Middle East & Europe
   const stateRef = useRef({
     yaw: WORLD_YAW_INITIAL,
     pitch: WORLD_PITCH_INITIAL,
     velYaw: 0,
     velPitch: 0,
+    autoBlend: 1, // smoothly ramps auto-rotation back in after drag release
     zoom: 1,
     targetZoom: 1,
     targetYaw: WORLD_YAW_INITIAL,
@@ -695,12 +872,15 @@ export function InteractiveGlobe() {
     downY: 0,
     lastX: 0,
     lastY: 0,
+    lastMoveTime: 0,
     pointerMoved: 0,
     pointerX: -999,
     pointerY: -999,
-    width: 460,
-    height: 460,
+    width: 470,
+    height: 470,
     time: 0,
+    indiaHoverGlow: 0,
+    isHoveringIndia: false,
   });
 
   const zoomToIndia = () => {
@@ -710,7 +890,9 @@ export function InteractiveGlobe() {
     s.targetPitch = INDIA_PITCH_TARGET;
     s.velYaw = 0;
     s.velPitch = 0;
+    s.autoBlend = 0;
     s.isAnimatingToTarget = true;
+    s.isHoveringIndia = false;
     setZoomedIn(true);
     setHoveringIndia(false);
   };
@@ -730,10 +912,9 @@ export function InteractiveGlobe() {
     const s = stateRef.current;
     const cx = s.width / 2;
     const cy = s.height / 2;
-    const baseR = s.width * 0.4;
+    const baseR = s.width * 0.39;
     const r = baseR * s.zoom;
 
-    // Must be within visible circular globe lens
     if (Math.hypot(px - cx, py - cy) > baseR) return false;
 
     const lonLat = screenToLonLat(px, py, cx, cy, r, s.yaw, s.pitch);
@@ -741,16 +922,19 @@ export function InteractiveGlobe() {
       return true;
     }
 
-    // Also allow clicking near the INDIA label or Kolkata / Mumbai pins in world view
     if (s.targetZoom <= 1.05) {
-      const lbl = rotatePoint(INDIA_LABEL_VEC, s.yaw, s.pitch);
+      const cosY = Math.cos(s.yaw);
+      const sinY = Math.sin(s.yaw);
+      const cosX = Math.cos(s.pitch);
+      const sinX = Math.sin(s.pitch);
+      const lbl = rotatePoint(INDIA_LABEL_VEC, cosY, sinY, cosX, sinX);
       if (lbl.z > 0.25) {
         if (Math.hypot(px - (cx + lbl.x * r), py - (cy - lbl.y * r)) < 28) {
           return true;
         }
       }
       for (const hubIdx of [0, 1]) {
-        const hp = rotatePoint(HUB_VECS[hubIdx].vec, s.yaw, s.pitch);
+        const hp = rotatePoint(HUB_VECS[hubIdx].vec, cosY, sinY, cosX, sinX);
         if (hp.z > 0.04) {
           if (Math.hypot(px - (cx + hp.x * r), py - (cy - hp.y * r)) < 18) {
             return true;
@@ -774,10 +958,17 @@ export function InteractiveGlobe() {
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    let lastSize = 0;
+    let lastDpr = 0;
+    let resizeRafId = 0;
+
     const resize = () => {
       const rect = container.getBoundingClientRect();
-      const size = Math.max(260, Math.min(rect.width, 480));
+      const size = Math.max(280, Math.min(Math.round(rect.width), 488));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (size === lastSize && dpr === lastDpr) return;
+      lastSize = size;
+      lastDpr = dpr;
       stateRef.current.width = size;
       stateRef.current.height = size;
       canvas.width = Math.round(size * dpr);
@@ -785,6 +976,14 @@ export function InteractiveGlobe() {
       canvas.style.width = `${size}px`;
       canvas.style.height = `${size}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const scheduleResize = () => {
+      if (resizeRafId) return;
+      resizeRafId = window.requestAnimationFrame(() => {
+        resizeRafId = 0;
+        resize();
+      });
     };
 
     const recenterIndiaIfNeeded = () => {
@@ -813,28 +1012,90 @@ export function InteractiveGlobe() {
     };
 
     resize();
-    const ro = new ResizeObserver(resize);
-    ro.observe(container);
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(scheduleResize) : null;
+    ro?.observe(container);
     window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('scroll', recenterIndiaIfNeeded, {passive: true});
     document.addEventListener('pointerdown', handleOutsidePointerDown);
 
     let rafId = 0;
+    let lastNow = performance.now();
 
-    const render = () => {
+    const drawPolygonPath = (clipped: Vec3[], cx: number, cy: number, r: number) => {
+      ctx.beginPath();
+      ctx.moveTo(cx + clipped[0].x * r, cy - clipped[0].y * r);
+      for (let i = 1; i < clipped.length; i++) {
+        ctx.lineTo(cx + clipped[i].x * r, cy - clipped[i].y * r);
+      }
+      ctx.closePath();
+    };
+
+    const drawFlareNode = (px: number, py: number, size: number, alpha: number, warmTint = false) => {
+      ctx.save();
+      ctx.globalAlpha *= alpha;
+
+      // Soft outer halo
+      const haloR = size * 4.4;
+      const halo = ctx.createRadialGradient(px, py, 0, px, py, haloR);
+      if (warmTint) {
+        // Primary Kolkata hub: crimson + marigold glow
+        halo.addColorStop(0, 'rgba(255, 249, 240, 0.98)');
+        halo.addColorStop(0.24, 'rgba(249, 90, 44, 0.78)');
+        halo.addColorStop(0.54, 'rgba(217, 35, 46, 0.34)');
+        halo.addColorStop(1, 'rgba(217, 35, 46, 0)');
+      } else {
+        // Global hubs: warm cream + marigold gold glow
+        halo.addColorStop(0, 'rgba(255, 249, 240, 0.96)');
+        halo.addColorStop(0.26, 'rgba(244, 185, 56, 0.72)');
+        halo.addColorStop(0.58, 'rgba(249, 130, 48, 0.22)');
+        halo.addColorStop(1, 'rgba(14, 19, 36, 0)');
+      }
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(px, py, haloR, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Subtle anamorphic horizontal lens-flare streak
+      const flareW = size * 6.8;
+      const flareGrad = ctx.createLinearGradient(px - flareW, py, px + flareW, py);
+      if (warmTint) {
+        flareGrad.addColorStop(0, 'rgba(217, 35, 46, 0)');
+        flareGrad.addColorStop(0.5, 'rgba(255, 224, 192, 0.68)');
+        flareGrad.addColorStop(1, 'rgba(217, 35, 46, 0)');
+      } else {
+        flareGrad.addColorStop(0, 'rgba(244, 185, 56, 0)');
+        flareGrad.addColorStop(0.5, 'rgba(254, 244, 228, 0.62)');
+        flareGrad.addColorStop(1, 'rgba(244, 185, 56, 0)');
+      }
+      ctx.fillStyle = flareGrad;
+      ctx.fillRect(px - flareW, py - 0.75, flareW * 2, 1.5);
+
+      // Pinpoint warm-cream core
+      ctx.fillStyle = warmTint ? '#F5EFE2' : '#FAF6EC';
+      ctx.beginPath();
+      ctx.arc(px, py, Math.max(1.3, size * 0.72), 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    };
+
+    const render = (now: number) => {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
+      lastNow = now;
+
       const s = stateRef.current;
       const w = s.width;
       const h = s.height;
       const cx = w / 2;
       const cy = h / 2;
-      const baseR = w * 0.4;
+      const baseR = w * 0.39;
 
       if (!prefersReduced) {
-        s.time += 0.012;
+        s.time += dt;
       }
 
-      // Smooth zoom & camera target interpolation (shortest angular delta for yaw)
-      const ease = prefersReduced ? 1 : 0.095;
+      // Frame-rate independent smooth zoom & camera target interpolation
+      const ease = prefersReduced ? 1 : 1 - Math.exp(-dt * 6.4);
       if (Math.abs(s.targetZoom - s.zoom) > 0.001) {
         s.zoom += (s.targetZoom - s.zoom) * ease;
       } else {
@@ -857,16 +1118,39 @@ export function InteractiveGlobe() {
           s.isAnimatingToTarget = false;
         }
       } else if (!s.isDragging) {
-        if (Math.abs(s.velYaw) > 0.0001 || Math.abs(s.velPitch) > 0.0001) {
-          s.yaw += s.velYaw;
-          s.pitch = Math.max(-1.05, Math.min(1.05, s.pitch + s.velPitch));
-          s.velYaw *= 0.94;
-          s.velPitch *= 0.94;
-        } else if (!prefersReduced && s.zoom <= 1.05 && s.targetZoom <= 1.05) {
-          // Idle auto-rotation only in world view
-          s.yaw += 0.0022;
+        // Silky frame-rate independent inertia damping
+        const damp = Math.exp(-dt * 3.8);
+        if (Math.abs(s.velYaw) > 0.001 || Math.abs(s.velPitch) > 0.001) {
+          s.yaw += s.velYaw * dt;
+          s.pitch = Math.max(-1.08, Math.min(1.08, s.pitch + s.velPitch * dt));
+          s.velYaw *= damp;
+          s.velPitch *= damp;
+        } else {
+          s.velYaw = 0;
+          s.velPitch = 0;
         }
+
+        // Smoothly ramp continuous auto-rotation back in during world view
+        if (!prefersReduced && s.zoom <= 1.05 && s.targetZoom <= 1.05) {
+          const speedMag = Math.hypot(s.velYaw, s.velPitch);
+          const targetBlend = speedMag < 0.14 ? 1 : 0;
+          s.autoBlend += (targetBlend - s.autoBlend) * (1 - Math.exp(-dt * 2.2));
+          s.yaw += AUTO_ROTATE_SPEED * s.autoBlend * dt;
+        } else {
+          s.autoBlend = 0;
+        }
+      } else {
+        s.autoBlend = 0;
       }
+
+      // Smooth hover highlight transition for India
+      const targetHoverGlow = !s.isDragging && s.targetZoom <= 1.05 && s.isHoveringIndia ? 1 : 0;
+      s.indiaHoverGlow += (targetHoverGlow - s.indiaHoverGlow) * (1 - Math.exp(-dt * 9));
+
+      const cosY = Math.cos(s.yaw);
+      const sinY = Math.sin(s.yaw);
+      const cosX = Math.cos(s.pitch);
+      const sinX = Math.sin(s.pitch);
 
       const r = baseR * s.zoom;
       const worldAlpha = Math.max(0, Math.min(1, 1 - (s.zoom - 1.15) / 0.65));
@@ -874,69 +1158,181 @@ export function InteractiveGlobe() {
 
       ctx.clearRect(0, 0, w, h);
 
-      // 1. Soft ground shadow beneath sphere on cream background
+      // 1. Subtle soft ground shadow beneath the floating globe
       const shadowGrad = ctx.createRadialGradient(
         cx,
         cy + baseR * 1.07,
         baseR * 0.08,
         cx,
         cy + baseR * 1.07,
-        baseR * 0.72,
+        baseR * 0.68,
       );
-      shadowGrad.addColorStop(0, 'rgba(14, 19, 36, 0.22)');
+      shadowGrad.addColorStop(0, 'rgba(14, 19, 36, 0.24)');
       shadowGrad.addColorStop(1, 'rgba(14, 19, 36, 0)');
       ctx.fillStyle = shadowGrad;
       ctx.beginPath();
-      ctx.ellipse(cx, cy + baseR * 1.07, baseR * 0.72, baseR * 0.13, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx, cy + baseR * 1.07, baseR * 0.68, baseR * 0.11, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // 2. Crisp sky-blue atmospheric outer halo
-      const haloGrad = ctx.createRadialGradient(
-        cx,
-        cy,
-        baseR * 0.92,
-        cx,
-        cy,
-        baseR * 1.15,
-      );
-      haloGrad.addColorStop(0, 'rgba(92, 178, 240, 0.34)');
-      haloGrad.addColorStop(0.55, 'rgba(92, 178, 240, 0.12)');
-      haloGrad.addColorStop(1, 'rgba(92, 178, 240, 0)');
-      ctx.fillStyle = haloGrad;
+      // 2. Soft transparent warm-gold atmospheric outer halo hugging the sphere
+      const outerHalo = ctx.createRadialGradient(cx, cy, baseR * 0.9, cx, cy, baseR * 1.18);
+      outerHalo.addColorStop(0, 'rgba(244, 185, 56, 0.26)');
+      outerHalo.addColorStop(0.45, 'rgba(249, 90, 44, 0.09)');
+      outerHalo.addColorStop(1, 'rgba(249, 90, 44, 0)');
+      ctx.fillStyle = outerHalo;
       ctx.beginPath();
-      ctx.arc(cx, cy, baseR * 1.15, 0, Math.PI * 2);
+      ctx.arc(cx, cy, baseR * 1.18, 0, Math.PI * 2);
       ctx.fill();
 
-      // 3. Realistic Earth cerulean-to-deep-cobalt ocean sphere (circular lens clip at baseR)
+      // 5. Back-hemisphere sweeping great-circle arcs (behind the glass limb)
+      if (worldAlpha > 0.02) {
+        ctx.save();
+        ctx.globalAlpha = worldAlpha * 0.24;
+        ctx.lineWidth = 0.85;
+        ctx.strokeStyle = '#F2C94C';
+        for (let a = 0; a < ARC_PATHS.length; a++) {
+          const path = ARC_PATHS[a];
+          ctx.beginPath();
+          let started = false;
+          for (let i = 0; i < path.length; i++) {
+            const p = rotatePoint(path[i], cosY, sinY, cosX, sinX);
+            if (p.z <= 0) {
+              const px = cx + p.x * r;
+              const py = cy - p.y * r;
+              if (!started) {
+                ctx.moveTo(px, py);
+                started = true;
+              } else {
+                ctx.lineTo(px, py);
+              }
+            } else {
+              started = false;
+            }
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // 6. Translucent glassy Ink Navy Earth sphere (clipped at baseR)
       ctx.save();
       ctx.beginPath();
       ctx.arc(cx, cy, baseR, 0, Math.PI * 2);
       ctx.clip();
 
       const oceanGrad = ctx.createRadialGradient(
-        cx - baseR * 0.32,
-        cy - baseR * 0.3,
+        cx - baseR * 0.24,
+        cy - baseR * 0.22,
         baseR * 0.05,
         cx,
         cy,
-        baseR * 1.04,
+        baseR * 1.02,
       );
-      oceanGrad.addColorStop(0, '#4DA6E8');
-      oceanGrad.addColorStop(0.38, '#1F6FB8');
-      oceanGrad.addColorStop(0.76, '#104884');
-      oceanGrad.addColorStop(1, '#092A56');
+      oceanGrad.addColorStop(0, 'rgba(34, 43, 72, 0.94)');
+      oceanGrad.addColorStop(0.55, 'rgba(20, 26, 48, 0.96)');
+      oceanGrad.addColorStop(0.86, 'rgba(14, 19, 36, 0.98)');
+      oceanGrad.addColorStop(1, 'rgba(9, 13, 25, 0.99)');
       ctx.fillStyle = oceanGrad;
       ctx.fillRect(cx - baseR, cy - baseR, baseR * 2, baseR * 2);
 
-      // 4. Subtle latitude & longitude graticule (occluded to front hemisphere)
-      ctx.lineWidth = 0.75;
+      // 6a. Very faint back-hemisphere graticule for 3D glass depth
+      ctx.lineWidth = 0.6;
+      ctx.strokeStyle = 'rgba(254, 244, 228, 0.06)';
+      for (const lat of [-60, -30, 0, 30, 60]) {
+        ctx.beginPath();
+        let started = false;
+        for (let lon = -180; lon <= 180; lon += 6) {
+          const p = rotatePoint(latLonToVec3(lat, lon), cosY, sinY, cosX, sinX);
+          if (p.z < 0) {
+            const px = cx + p.x * r;
+            const py = cy - p.y * r;
+            if (!started) {
+              ctx.moveTo(px, py);
+              started = true;
+            } else {
+              ctx.lineTo(px, py);
+            }
+          } else {
+            started = false;
+          }
+        }
+        ctx.stroke();
+      }
+      for (let lon = -150; lon <= 180; lon += 30) {
+        ctx.beginPath();
+        let started = false;
+        for (let lat = -84; lat <= 84; lat += 6) {
+          const p = rotatePoint(latLonToVec3(lat, lon), cosY, sinY, cosX, sinX);
+          if (p.z < 0) {
+            const px = cx + p.x * r;
+            const py = cy - p.y * r;
+            if (!started) {
+              ctx.moveTo(px, py);
+              started = true;
+            } else {
+              ctx.lineTo(px, py);
+            }
+          } else {
+            started = false;
+          }
+        }
+        ctx.stroke();
+      }
+
+      // Rotate land polygons once per frame so we reuse them for back + front hemispheres!
+      const rotatedLand = LAND_FILL_VECS.map((poly) =>
+        poly.map((pt) => rotatePoint(pt, cosY, sinY, cosX, sinX)),
+      );
+      const rotatedCoasts = COASTLINE_VECS.map((poly) =>
+        poly.map((pt) => rotatePoint(pt, cosY, sinY, cosX, sinX)),
+      );
+      const antRot = ANTARCTICA_RING.map((pt) => rotatePoint(pt, cosY, sinY, cosX, sinX));
+      const greenRot = GREENLAND_VEC.map((pt) => rotatePoint(pt, cosY, sinY, cosX, sinX));
+      const indiaRot = INDIA_VEC.map((pt) => rotatePoint(pt, cosY, sinY, cosX, sinX));
+
+      // 6b. Ghosted back-hemisphere landmasses visible through the translucent ink-navy sphere
+      ctx.fillStyle = 'rgba(244, 185, 56, 0.11)';
+      for (let pIdx = 0; pIdx < rotatedLand.length; pIdx++) {
+        const clippedBack = clipPolygonHemisphere(rotatedLand[pIdx], false);
+        if (clippedBack.length < 3) continue;
+        drawPolygonPath(clippedBack, cx, cy, r);
+        ctx.fill();
+      }
+
+      ctx.strokeStyle = 'rgba(254, 244, 228, 0.11)';
+      ctx.lineWidth = 0.65;
+      for (let pIdx = 0; pIdx < rotatedCoasts.length; pIdx++) {
+        const pts = rotatedCoasts[pIdx];
+        const n = pts.length;
+        ctx.beginPath();
+        let started = false;
+        for (let i = 0; i <= n; i++) {
+          const p = pts[i % n];
+          if (p.z < 0) {
+            const px = cx + p.x * r;
+            const py = cy - p.y * r;
+            if (!started) {
+              ctx.moveTo(px, py);
+              started = true;
+            } else {
+              ctx.lineTo(px, py);
+            }
+          } else {
+            started = false;
+          }
+        }
+        ctx.stroke();
+      }
+
+      // 6c. Crisp subtle front-hemisphere latitude & longitude graticule
+      ctx.lineWidth = 0.7;
       for (const lat of [-60, -30, 0, 30, 60]) {
         ctx.strokeStyle =
-          lat === 0 ? 'rgba(255, 255, 255, 0.24)' : 'rgba(255, 255, 255, 0.11)';
+          lat === 0 ? 'rgba(244, 185, 56, 0.22)' : 'rgba(254, 244, 228, 0.09)';
         ctx.beginPath();
         let started = false;
         for (let lon = -180; lon <= 180; lon += 4) {
-          const p = rotatePoint(latLonToVec3(lat, lon), s.yaw, s.pitch);
+          const p = rotatePoint(latLonToVec3(lat, lon), cosY, sinY, cosX, sinX);
           if (p.z > 0) {
             const px = cx + p.x * r;
             const py = cy - p.y * r;
@@ -953,11 +1349,11 @@ export function InteractiveGlobe() {
         ctx.stroke();
       }
       for (let lon = -150; lon <= 180; lon += 30) {
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.09)';
+        ctx.strokeStyle = 'rgba(254, 244, 228, 0.08)';
         ctx.beginPath();
         let started = false;
-        for (let lat = -85; lat <= 85; lat += 4) {
-          const p = rotatePoint(latLonToVec3(lat, lon), s.yaw, s.pitch);
+        for (let lat = -84; lat <= 84; lat += 4) {
+          const p = rotatePoint(latLonToVec3(lat, lon), cosY, sinY, cosX, sinX);
           if (p.z > 0) {
             const px = cx + p.x * r;
             const py = cy - p.y * r;
@@ -974,92 +1370,93 @@ export function InteractiveGlobe() {
         ctx.stroke();
       }
 
-      // 5. Realistic snowy Antarctica polar cap
-      const antRot = ANTARCTICA_RING.map((pt) => rotatePoint(pt, s.yaw, s.pitch));
-      const antClipped = clipPolygonFront(antRot);
+      // 6d. Luminous warm-cream Antarctica polar cap
+      const antClipped = clipPolygonHemisphere(antRot, true);
       if (antClipped.length >= 3) {
-        ctx.fillStyle = 'rgba(240, 246, 255, 0.88)';
-        ctx.beginPath();
-        ctx.moveTo(cx + antClipped[0].x * r, cy - antClipped[0].y * r);
-        for (let i = 1; i < antClipped.length; i++) {
-          ctx.lineTo(cx + antClipped[i].x * r, cy - antClipped[i].y * r);
-        }
-        ctx.closePath();
+        const antGrad = ctx.createRadialGradient(
+          cx,
+          cy + baseR * 0.92,
+          baseR * 0.05,
+          cx,
+          cy + baseR * 0.85,
+          baseR * 0.55,
+        );
+        antGrad.addColorStop(0, 'rgba(254, 244, 228, 0.88)');
+        antGrad.addColorStop(0.55, 'rgba(234, 219, 195, 0.68)');
+        antGrad.addColorStop(1, 'rgba(196, 174, 140, 0.44)');
+        ctx.fillStyle = antGrad;
+        drawPolygonPath(antClipped, cx, cy, r);
         ctx.fill();
+
+        ctx.strokeStyle = 'rgba(255, 249, 240, 0.78)';
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
       }
 
-      // Natural lush Earth green landmasses with sunlit shading
+      // 6e. Front-hemisphere warm-cream & marigold-gold translucent continents
       const landGrad = ctx.createRadialGradient(
-        cx - baseR * 0.28,
-        cy - baseR * 0.28,
+        cx - baseR * 0.12,
+        cy - baseR * 0.18,
         baseR * 0.08,
         cx,
         cy,
-        baseR * 1.05,
+        baseR * 1.04,
       );
-      landGrad.addColorStop(0, '#72B860');
-      landGrad.addColorStop(0.5, '#4A8E4B');
-      landGrad.addColorStop(1, '#265630');
+      landGrad.addColorStop(0, 'rgba(234, 206, 160, 0.56)');
+      landGrad.addColorStop(0.52, 'rgba(236, 192, 118, 0.58)');
+      landGrad.addColorStop(0.84, 'rgba(244, 185, 56, 0.62)');
+      landGrad.addColorStop(1, 'rgba(254, 244, 228, 0.72)');
       ctx.fillStyle = landGrad;
 
-      for (let pIdx = 0; pIdx < LAND_FILL_VECS.length; pIdx++) {
-        const poly = LAND_FILL_VECS[pIdx];
-        const rotated = poly.map((pt) => rotatePoint(pt, s.yaw, s.pitch));
-        const clipped = clipPolygonFront(rotated);
+      for (let pIdx = 0; pIdx < rotatedLand.length; pIdx++) {
+        const clipped = clipPolygonHemisphere(rotatedLand[pIdx], true);
         if (clipped.length < 3) continue;
-
-        ctx.beginPath();
-        ctx.moveTo(cx + clipped[0].x * r, cy - clipped[0].y * r);
-        for (let i = 1; i < clipped.length; i++) {
-          ctx.lineTo(cx + clipped[i].x * r, cy - clipped[i].y * r);
-        }
-        ctx.closePath();
+        drawPolygonPath(clipped, cx, cy, r);
         ctx.fill();
       }
 
-      // Greenland subtle ice-cap tint
-      const greenRot = GREENLAND_VEC.map((pt) => rotatePoint(pt, s.yaw, s.pitch));
-      const greenClipped = clipPolygonFront(greenRot);
+      // Soft warm-cream Greenland polar highlight
+      const greenClipped = clipPolygonHemisphere(greenRot, true);
       if (greenClipped.length >= 3) {
-        ctx.fillStyle = 'rgba(232, 242, 252, 0.85)';
+        ctx.fillStyle = 'rgba(254, 244, 228, 0.80)';
+        drawPolygonPath(greenClipped, cx, cy, r);
+        ctx.fill();
+      }
+
+      // 6f. Subtle warm holographic geodesic mesh / triangulation web across the sphere
+      if (worldAlpha > 0.05) {
+        ctx.save();
+        ctx.globalAlpha = worldAlpha;
+        ctx.lineWidth = 0.6;
+        ctx.strokeStyle = 'rgba(254, 244, 228, 0.13)';
         ctx.beginPath();
-        ctx.moveTo(cx + greenClipped[0].x * r, cy - greenClipped[0].y * r);
-        for (let i = 1; i < greenClipped.length; i++) {
-          ctx.lineTo(cx + greenClipped[i].x * r, cy - greenClipped[i].y * r);
+        for (let i = 0; i < MESH_EDGES.length; i++) {
+          const [a, b] = MESH_EDGES[i];
+          const pa = rotatePoint(a, cosY, sinY, cosX, sinX);
+          const pb = rotatePoint(b, cosY, sinY, cosX, sinX);
+          if (pa.z > -0.08 && pb.z > -0.08) {
+            ctx.moveTo(cx + pa.x * r, cy - pa.y * r);
+            ctx.lineTo(cx + pb.x * r, cy - pb.y * r);
+          }
         }
-        ctx.closePath();
-        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
       }
 
-      // 6. Subtle land texture dot-matrix masked strictly to real landmasses
-      const dotScale = 1 + (s.zoom - 1) * 0.2;
-      for (let i = 0; i < LAND_DOTS.length; i++) {
-        const p = rotatePoint(LAND_DOTS[i], s.yaw, s.pitch);
-        if (p.z <= 0.02) continue;
-        const px = cx + p.x * r;
-        const py = cy - p.y * r;
-        if (Math.hypot(px - cx, py - cy) > baseR + 4) continue;
-        const depth = Math.min(1, p.z);
-        const alpha = 0.08 + depth * 0.14;
-        const dotR = (0.75 + depth * 0.6) * dotScale;
-        ctx.fillStyle = `rgba(254, 244, 228, ${alpha.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(px, py, dotR, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // 7. Crisp light coastline strokes (unified Eurasia -> zero internal seam)
-      ctx.lineWidth = 0.9;
+      // 6g. Glowing warm-cream & gold coastline outlines
       ctx.lineJoin = 'round';
       ctx.lineCap = 'round';
-      for (let pIdx = 0; pIdx < COASTLINE_VECS.length; pIdx++) {
-        const poly = COASTLINE_VECS[pIdx];
-        const n = poly.length;
-        ctx.strokeStyle = 'rgba(254, 244, 228, 0.42)';
+      for (let pIdx = 0; pIdx < rotatedCoasts.length; pIdx++) {
+        const pts = rotatedCoasts[pIdx];
+        const n = pts.length;
+
+        // Soft outer marigold coastline glow
+        ctx.lineWidth = 2.6;
+        ctx.strokeStyle = 'rgba(244, 185, 56, 0.24)';
         ctx.beginPath();
         let started = false;
         for (let i = 0; i <= n; i++) {
-          const p = rotatePoint(poly[i % n], s.yaw, s.pitch);
+          const p = pts[i % n];
           if (p.z > 0.005) {
             const px = cx + p.x * r;
             const py = cy - p.y * r;
@@ -1074,33 +1471,38 @@ export function InteractiveGlobe() {
           }
         }
         ctx.stroke();
+
+        // Crisp luminous warm-cream shoreline
+        ctx.lineWidth = 0.95;
+        ctx.strokeStyle = 'rgba(254, 244, 228, 0.72)';
+        ctx.stroke();
       }
 
-      // 7b. Highlighted INDIA polygon in vivid saffron-gold with crisp cream border
-      const indiaRot = INDIA_VEC.map((pt) => rotatePoint(pt, s.yaw, s.pitch));
-      const indiaClipped = clipPolygonFront(indiaRot);
+      // 6h. Highlighted INDIA polygon in signature Sratome crimson-orange-gold
+      const indiaClipped = clipPolygonHemisphere(indiaRot, true);
       if (indiaClipped.length >= 3) {
+        const hoverBoost = s.indiaHoverGlow;
         const indiaGrad = ctx.createLinearGradient(
-          cx - baseR * 0.15,
-          cy - baseR * 0.35,
-          cx + baseR * 0.25,
-          cy + baseR * 0.25,
+          cx - baseR * 0.14,
+          cy - baseR * 0.34,
+          cx + baseR * 0.24,
+          cy + baseR * 0.26,
         );
-        indiaGrad.addColorStop(0, '#FF9933');
-        indiaGrad.addColorStop(0.55, '#F4B938');
-        indiaGrad.addColorStop(1, '#E67E22');
-        ctx.fillStyle = indiaGrad;
-        ctx.beginPath();
-        ctx.moveTo(cx + indiaClipped[0].x * r, cy - indiaClipped[0].y * r);
-        for (let i = 1; i < indiaClipped.length; i++) {
-          ctx.lineTo(cx + indiaClipped[i].x * r, cy - indiaClipped[i].y * r);
+        if (s.zoom > 1.25) {
+          indiaGrad.addColorStop(0, 'rgba(184, 27, 36, 0.88)');
+          indiaGrad.addColorStop(0.55, 'rgba(217, 35, 46, 0.90)');
+          indiaGrad.addColorStop(1, 'rgba(249, 90, 44, 0.88)');
+        } else {
+          const aBoost = hoverBoost * 0.18;
+          indiaGrad.addColorStop(0, `rgba(217, 35, 46, ${(0.76 + aBoost).toFixed(3)})`);
+          indiaGrad.addColorStop(0.55, `rgba(249, 90, 44, ${(0.78 + aBoost).toFixed(3)})`);
+          indiaGrad.addColorStop(1, `rgba(244, 185, 56, ${(0.82 + aBoost).toFixed(3)})`);
         }
-        ctx.closePath();
+        ctx.fillStyle = indiaGrad;
+        drawPolygonPath(indiaClipped, cx, cy, r);
         ctx.fill();
 
-        // Crisp highlighted border around India
-        ctx.lineWidth = s.zoom > 1.3 ? 2.1 : 1.65;
-        ctx.strokeStyle = '#FEF4E4';
+        // Glowing border around India (extra bright when hovering or zoomed)
         ctx.beginPath();
         let started = false;
         for (let i = 0; i <= indiaRot.length; i++) {
@@ -1118,29 +1520,64 @@ export function InteractiveGlobe() {
             started = false;
           }
         }
+        ctx.lineWidth = s.zoom > 1.3 ? 4.2 : 3.2 + hoverBoost * 1.4;
+        ctx.strokeStyle = `rgba(249, 90, 44, ${(0.34 + hoverBoost * 0.3).toFixed(3)})`;
+        ctx.stroke();
+
+        ctx.lineWidth = s.zoom > 1.3 ? 1.9 : 1.4 + hoverBoost * 0.45;
+        ctx.strokeStyle = `rgba(254, 244, 228, ${(0.92 + hoverBoost * 0.08).toFixed(3)})`;
         ctx.stroke();
       }
 
-      // Subtle "INDIA" label in world view (fades out as pan-India network fades in)
+      // 6i. Shimmering warm cream & gold city-light constellations
+      const dotScale = 1 + (s.zoom - 1) * 0.16;
+      const baseClipR = baseR + 4;
+      for (let i = 0; i < CITY_LIGHTS.length; i++) {
+        const light = CITY_LIGHTS[i];
+        const p = rotatePoint(light.vec, cosY, sinY, cosX, sinX);
+        if (p.z <= 0.025) continue;
+        const px = cx + p.x * r;
+        const py = cy - p.y * r;
+        if (Math.hypot(px - cx, py - cy) > baseClipR) continue;
+
+        const depth = Math.min(1, p.z);
+        const shimmer = prefersReduced
+          ? 1
+          : 0.76 + 0.24 * Math.sin(s.time * 1.9 + light.twinklePhase);
+        const alpha = Math.min(1, light.intensity * (0.4 + depth * 0.68) * shimmer);
+        const radius = light.size * (0.65 + depth * 0.4) * dotScale;
+
+        if (light.intensity > 0.78) {
+          ctx.fillStyle = `rgba(255, 249, 240, ${alpha.toFixed(3)})`;
+        } else {
+          ctx.fillStyle = `rgba(244, 185, 56, ${(alpha * 0.88).toFixed(3)})`;
+        }
+        ctx.beginPath();
+        ctx.arc(px, py, radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Subtle "INDIA" label in world view
       if (worldAlpha > 0.02) {
-        const indiaLbl = rotatePoint(INDIA_LABEL_VEC, s.yaw, s.pitch);
+        const indiaLbl = rotatePoint(INDIA_LABEL_VEC, cosY, sinY, cosX, sinX);
         if (indiaLbl.z > 0.28) {
           const lx = cx + indiaLbl.x * r;
           const ly = cy - indiaLbl.y * r;
           ctx.save();
-          ctx.globalAlpha = worldAlpha;
-          ctx.font = '700 10.5px "Space Grotesk", system-ui, sans-serif';
+          ctx.globalAlpha = worldAlpha * (0.9 + s.indiaHoverGlow * 0.1);
+          ctx.font = '700 9.5px "Space Grotesk", system-ui, sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillStyle = 'rgba(14, 19, 36, 0.72)';
-          ctx.fillText('INDIA', lx + 0.5, ly + 0.8);
-          ctx.fillStyle = '#FFFFFF';
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = 'rgba(14, 19, 36, 0.78)';
+          ctx.strokeText('INDIA', lx, ly);
+          ctx.fillStyle = '#FAF6EC';
           ctx.fillText('INDIA', lx, ly);
           ctx.restore();
         }
       }
 
-      // 7c. Pan-India domestic connection arcs (fades in smoothly when zoom > 1.25)
+      // 6j. Pan-India luminous domestic network (fades in smoothly when zoom > 1.25)
       if (indiaAlpha > 0.01) {
         ctx.save();
         ctx.globalAlpha = indiaAlpha;
@@ -1149,14 +1586,12 @@ export function InteractiveGlobe() {
 
         for (let a = 0; a < INDIA_ARC_PATHS.length; a++) {
           const path = INDIA_ARC_PATHS[a];
+          const isFromKolkata = INDIA_ARCS[a][0] === 0;
 
-          // Soft cream halo behind arc for legibility over saffron-gold fill
-          ctx.lineWidth = 2.6;
-          ctx.strokeStyle = 'rgba(254, 244, 228, 0.36)';
           ctx.beginPath();
           let started = false;
           for (let i = 0; i < path.length; i++) {
-            const p = rotatePoint(path[i], s.yaw, s.pitch);
+            const p = rotatePoint(path[i], cosY, sinY, cosX, sinX);
             if (p.z > 0.05) {
               const px = cx + p.x * r;
               const py = cy - p.y * r;
@@ -1170,98 +1605,80 @@ export function InteractiveGlobe() {
               started = false;
             }
           }
-          ctx.stroke();
-
-          // Crisp deep-ink / crimson-weighted arc line (Kolkata radiating lines stand out)
-          const isFromKolkata = INDIA_ARCS[a][0] === 0;
-          ctx.lineWidth = isFromKolkata ? 1.45 : 1.05;
+          ctx.lineWidth = isFromKolkata ? 3.2 : 2.2;
           ctx.strokeStyle = isFromKolkata
-            ? 'rgba(217, 35, 46, 0.78)'
-            : 'rgba(14, 19, 36, 0.68)';
-          ctx.beginPath();
-          started = false;
-          for (let i = 0; i < path.length; i++) {
-            const p = rotatePoint(path[i], s.yaw, s.pitch);
-            if (p.z > 0.05) {
-              const px = cx + p.x * r;
-              const py = cy - p.y * r;
-              if (!started) {
-                ctx.moveTo(px, py);
-                started = true;
-              } else {
-                ctx.lineTo(px, py);
-              }
-            } else {
-              started = false;
-            }
-          }
+            ? 'rgba(254, 244, 228, 0.34)'
+            : 'rgba(14, 19, 36, 0.24)';
           ctx.stroke();
 
-          // Subtle traveling light bead along arc (disabled for reduced motion)
+          ctx.lineWidth = isFromKolkata ? 1.35 : 0.95;
+          ctx.strokeStyle = isFromKolkata
+            ? 'rgba(254, 244, 228, 0.95)'
+            : 'rgba(244, 185, 56, 0.85)';
+          ctx.stroke();
+
+          // Smooth traveling light comet along arc
           if (!prefersReduced) {
-            const speed = isFromKolkata ? 0.52 : 0.36;
-            const t = (s.time * speed + a * 0.13) % 1;
-            const idx = Math.floor(t * (path.length - 1));
-            const p = rotatePoint(path[idx], s.yaw, s.pitch);
-            if (p.z > 0.08) {
-              ctx.fillStyle = '#FEF4E4';
-              ctx.beginPath();
-              ctx.arc(cx + p.x * r, cy - p.y * r, isFromKolkata ? 2.1 : 1.5, 0, Math.PI * 2);
-              ctx.fill();
+            const speed = isFromKolkata ? 0.34 : 0.24;
+            const headT = (s.time * speed + a * 0.137) % 1;
+            const maxIdx = path.length - 1;
+            const tailSteps = 6;
+            for (let k = 0; k < tailSteps; k++) {
+              const t = headT - k * 0.018;
+              if (t < 0) continue;
+              const idx = Math.floor(t * maxIdx);
+              const p = rotatePoint(path[idx], cosY, sinY, cosX, sinX);
+              if (p.z > 0.08) {
+                const fade = 1 - k / tailSteps;
+                ctx.fillStyle = `rgba(255, 249, 240, ${(fade * (isFromKolkata ? 0.96 : 0.78)).toFixed(3)})`;
+                ctx.beginPath();
+                ctx.arc(
+                  cx + p.x * r,
+                  cy - p.y * r,
+                  (isFromKolkata ? 2.0 : 1.4) * (0.45 + fade * 0.55),
+                  0,
+                  Math.PI * 2,
+                );
+                ctx.fill();
+              }
             }
           }
         }
 
-        // Pan-India city pins & readable non-overlapping labels
+        // Pan-India city beacons & crisp warm-cream labels
         for (let i = 0; i < INDIA_CITY_VECS.length; i++) {
           const city = INDIA_CITY_VECS[i];
-          const p = rotatePoint(city.vec, s.yaw, s.pitch);
+          const p = rotatePoint(city.vec, cosY, sinY, cosX, sinX);
           if (p.z <= 0.08) continue;
 
           const px = cx + p.x * r;
           const py = cy - p.y * r;
 
           if (city.primary) {
-            const pulse = prefersReduced ? 0 : (Math.sin(s.time * 3) + 1) * 0.5;
-            ctx.strokeStyle = `rgba(217, 35, 46, ${(0.38 + (1 - pulse) * 0.42).toFixed(3)})`;
-            ctx.lineWidth = 1.6;
+            const pulse = prefersReduced ? 0 : (Math.sin(s.time * 2.8) + 1) * 0.5;
+            ctx.strokeStyle = `rgba(254, 244, 228, ${(0.34 + (1 - pulse) * 0.55).toFixed(3)})`;
+            ctx.lineWidth = 1.4;
             ctx.beginPath();
-            ctx.arc(px, py, 8 + pulse * 4.5, 0, Math.PI * 2);
+            ctx.arc(px, py, 8 + pulse * 7, 0, Math.PI * 2);
             ctx.stroke();
 
-            ctx.fillStyle = '#FEF4E4';
-            ctx.beginPath();
-            ctx.arc(px, py, 5.6, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#D9232E';
-            ctx.beginPath();
-            ctx.arc(px, py, 3.9, 0, Math.PI * 2);
-            ctx.fill();
+            drawFlareNode(px, py, 3.6, 1, true);
           } else {
-            ctx.fillStyle = '#FEF4E4';
-            ctx.beginPath();
-            ctx.arc(px, py, 3.4, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#0E1324';
-            ctx.beginPath();
-            ctx.arc(px, py, 2.0, 0, Math.PI * 2);
-            ctx.fill();
+            drawFlareNode(px, py, 1.85, 0.92);
           }
 
           if (city.label) {
             ctx.font = city.primary
-              ? '700 10px "Space Grotesk", system-ui, sans-serif'
+              ? '700 10.5px "Space Grotesk", system-ui, sans-serif'
               : '600 9px "DM Sans", system-ui, sans-serif';
             ctx.textAlign = city.align ?? 'left';
             ctx.textBaseline = 'middle';
             const lx = px + (city.dx ?? 6);
             const ly = py + (city.dy ?? 0);
-            ctx.lineWidth = 2.6;
-            ctx.strokeStyle = 'rgba(254, 244, 228, 0.88)';
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = 'rgba(14, 19, 36, 0.86)';
             ctx.strokeText(city.name, lx, ly);
-            ctx.fillStyle = city.primary ? '#A1161F' : '#0E1324';
+            ctx.fillStyle = city.primary ? '#F5EFE2' : '#FAF6EC';
             ctx.fillText(city.name, lx, ly);
           }
         }
@@ -1269,51 +1686,62 @@ export function InteractiveGlobe() {
         ctx.restore();
       }
 
-      // 8. Soft specular & Fresnel atmospheric rim sheen inside sphere
+      // 6k. Soft inner atmospheric Fresnel rim glow & glassy limb refraction
+      const innerRim = ctx.createRadialGradient(cx, cy, baseR * 0.68, cx, cy, baseR);
+      innerRim.addColorStop(0, 'rgba(14, 19, 36, 0)');
+      innerRim.addColorStop(0.68, 'rgba(244, 185, 56, 0.08)');
+      innerRim.addColorStop(0.92, 'rgba(244, 185, 56, 0.24)');
+      innerRim.addColorStop(1, 'rgba(254, 244, 228, 0.56)');
+      ctx.fillStyle = innerRim;
+      ctx.fillRect(cx - baseR, cy - baseR, baseR * 2, baseR * 2);
+
+      // Subtle glossy upper-left specular crescent
       const sheenGrad = ctx.createRadialGradient(
-        cx - baseR * 0.42,
+        cx - baseR * 0.38,
         cy - baseR * 0.42,
         baseR * 0.02,
-        cx - baseR * 0.2,
-        cy - baseR * 0.2,
-        baseR * 0.95,
+        cx - baseR * 0.24,
+        cy - baseR * 0.26,
+        baseR * 0.72,
       );
       sheenGrad.addColorStop(0, 'rgba(254, 244, 228, 0.14)');
-      sheenGrad.addColorStop(0.4, 'rgba(254, 244, 228, 0.02)');
-      sheenGrad.addColorStop(1, 'rgba(11, 17, 34, 0)');
+      sheenGrad.addColorStop(0.5, 'rgba(244, 185, 56, 0.03)');
+      sheenGrad.addColorStop(1, 'rgba(14, 19, 36, 0)');
       ctx.fillStyle = sheenGrad;
       ctx.fillRect(cx - baseR, cy - baseR, baseR * 2, baseR * 2);
 
-      // Subtle dark inner limb shading for crisp 3D volume
-      const limbGrad = ctx.createRadialGradient(cx, cy, baseR * 0.72, cx, cy, baseR);
-      limbGrad.addColorStop(0, 'rgba(9, 13, 28, 0)');
-      limbGrad.addColorStop(1, 'rgba(9, 13, 28, 0.48)');
-      ctx.fillStyle = limbGrad;
-      ctx.fillRect(cx - baseR, cy - baseR, baseR * 2, baseR * 2);
+      ctx.restore(); // end sphere clip
 
-      ctx.restore();
-
-      // 9. Crisp outer rim highlight ring
-      ctx.strokeStyle = 'rgba(202, 220, 250, 0.34)';
-      ctx.lineWidth = 1.2;
+      // 7. Crisp glowing warm-gold & cream atmospheric limb outline
+      ctx.lineWidth = 2.8;
+      ctx.strokeStyle = 'rgba(244, 185, 56, 0.34)';
       ctx.beginPath();
       ctx.arc(cx, cy, baseR, 0, Math.PI * 2);
       ctx.stroke();
 
-      // 10. Marigold great-circle connection arcs (fades out when zooming into India)
+      ctx.lineWidth = 1.15;
+      ctx.strokeStyle = 'rgba(254, 244, 228, 0.76)';
+      ctx.beginPath();
+      ctx.arc(cx, cy, baseR, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // 8. Front-hemisphere sweeping great-circle network arcs arching past the horizon
       if (worldAlpha > 0.02) {
         ctx.save();
         ctx.globalAlpha = worldAlpha;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
         for (let a = 0; a < ARC_PATHS.length; a++) {
           const path = ARC_PATHS[a];
+          const isPrimary = ARCS[a][0] === 0;
 
-          // Soft warm outer glow
-          ctx.lineWidth = 3.2;
+          // Build visible front path once
           ctx.beginPath();
           let started = false;
           for (let i = 0; i < path.length; i++) {
-            const p = rotatePoint(path[i], s.yaw, s.pitch);
-            if (p.z > 0) {
+            const p = rotatePoint(path[i], cosY, sinY, cosX, sinX);
+            if (p.z > -0.02) {
               const px = cx + p.x * r;
               const py = cy - p.y * r;
               if (!started) {
@@ -1326,98 +1754,93 @@ export function InteractiveGlobe() {
               started = false;
             }
           }
-          ctx.strokeStyle = 'rgba(244, 185, 56, 0.22)';
+
+          // Subtle ink-navy backing so arching links stay crisp over the warm cream hero
+          ctx.lineWidth = isPrimary ? 2.8 : 2.0;
+          ctx.strokeStyle = isPrimary
+            ? 'rgba(217, 35, 46, 0.28)'
+            : 'rgba(14, 19, 36, 0.24)';
           ctx.stroke();
 
-          // Crisp core arc
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          started = false;
-          for (let i = 0; i < path.length; i++) {
-            const p = rotatePoint(path[i], s.yaw, s.pitch);
-            if (p.z > 0) {
-              const px = cx + p.x * r;
-              const py = cy - p.y * r;
-              if (!started) {
-                ctx.moveTo(px, py);
-                started = true;
-              } else {
-                ctx.lineTo(px, py);
-              }
-            } else {
-              started = false;
-            }
-          }
-          ctx.strokeStyle = 'rgba(244, 185, 56, 0.85)';
+          // Soft wide warm bloom
+          ctx.lineWidth = isPrimary ? 3.2 : 2.3;
+          ctx.strokeStyle = isPrimary
+            ? 'rgba(249, 90, 44, 0.28)'
+            : 'rgba(244, 185, 56, 0.22)';
           ctx.stroke();
 
-          // Gentle traveling pulse bead along arc (disabled for reduced motion)
+          // Crisp luminous cream & gold core
+          ctx.lineWidth = isPrimary ? 1.2 : 0.9;
+          ctx.strokeStyle = isPrimary
+            ? 'rgba(255, 249, 240, 0.92)'
+            : 'rgba(244, 185, 56, 0.85)';
+          ctx.stroke();
+
+          // Smooth traveling luminous comet pulse along arc
           if (!prefersReduced) {
-            const t = (s.time * 0.45 + a * 0.17) % 1;
-            const idx = Math.floor(t * (path.length - 1));
-            const p = rotatePoint(path[idx], s.yaw, s.pitch);
-            if (p.z > 0.05) {
-              ctx.fillStyle = '#FEF4E4';
-              ctx.beginPath();
-              ctx.arc(cx + p.x * r, cy - p.y * r, 1.9, 0, Math.PI * 2);
-              ctx.fill();
+            const speed = isPrimary ? 0.23 : 0.15 + (a % 4) * 0.02;
+            const headT = (s.time * speed + a * 0.213) % 1;
+            const maxIdx = path.length - 1;
+            const tailSteps = 8;
+            for (let k = 0; k < tailSteps; k++) {
+              const t = headT - k * 0.015;
+              if (t < 0) continue;
+              const idx = Math.floor(t * maxIdx);
+              const p = rotatePoint(path[idx], cosY, sinY, cosX, sinX);
+              if (p.z > 0.02) {
+                const fade = 1 - k / tailSteps;
+                ctx.fillStyle = isPrimary
+                  ? `rgba(255, 249, 240, ${(fade * fade * 0.96).toFixed(3)})`
+                  : `rgba(254, 244, 228, ${(fade * fade * 0.84).toFixed(3)})`;
+                ctx.beginPath();
+                ctx.arc(
+                  cx + p.x * r,
+                  cy - p.y * r,
+                  (isPrimary ? 2.2 : 1.55) * (0.4 + fade * 0.6),
+                  0,
+                  Math.PI * 2,
+                );
+                ctx.fill();
+              }
             }
           }
         }
+
         ctx.restore();
       }
 
-      // 11. Global hub markers (world view) + hover tooltip (global or Indian city)
+      // 9. Lens-flare global hub beacons + hover tooltip lookup
       let hoveredTooltip: {name: string; x: number; y: number} | null = null;
 
       if (worldAlpha > 0.02) {
         ctx.save();
         ctx.globalAlpha = worldAlpha;
+
         for (let i = 0; i < HUB_VECS.length; i++) {
           const hub = HUB_VECS[i];
-          const p = rotatePoint(hub.vec, s.yaw, s.pitch);
+          const p = rotatePoint(hub.vec, cosY, sinY, cosX, sinX);
           if (p.z <= 0.04) continue;
 
           const px = cx + p.x * r;
           const py = cy - p.y * r;
           const depth = Math.min(1, p.z);
 
-          // Outer ring
           if (hub.primary) {
-            const pulse = prefersReduced ? 0 : (Math.sin(s.time * 3) + 1) * 0.5;
-            ctx.strokeStyle = `rgba(217, 35, 46, ${(0.35 + (1 - pulse) * 0.45).toFixed(3)})`;
-            ctx.lineWidth = 1.6;
-            ctx.beginPath();
-            ctx.arc(px, py, 8.5 + pulse * 4.5, 0, Math.PI * 2);
-            ctx.stroke();
-
-            ctx.strokeStyle = `rgba(254, 244, 228, ${(0.5 + depth * 0.45).toFixed(3)})`;
-            ctx.lineWidth = 1.6;
-            ctx.beginPath();
-            ctx.arc(px, py, 6.2, 0, Math.PI * 2);
-            ctx.stroke();
-
-            ctx.fillStyle = '#D9232E';
-            ctx.beginPath();
-            ctx.arc(px, py, 4.4, 0, Math.PI * 2);
-            ctx.fill();
-          } else {
-            ctx.strokeStyle = `rgba(14, 19, 36, ${(0.45 + depth * 0.3).toFixed(3)})`;
+            const pulse = prefersReduced ? 0 : (Math.sin(s.time * 2.6) + 1) * 0.5;
+            ctx.strokeStyle = `rgba(217, 35, 46, ${(0.34 + (1 - pulse) * 0.52).toFixed(3)})`;
             ctx.lineWidth = 1.4;
             ctx.beginPath();
-            ctx.arc(px, py, 3.6, 0, Math.PI * 2);
+            ctx.arc(px, py, 7 + pulse * 8.5, 0, Math.PI * 2);
             ctx.stroke();
 
-            ctx.strokeStyle = `rgba(244, 185, 56, ${(0.45 + depth * 0.45).toFixed(3)})`;
-            ctx.lineWidth = 1.2;
-            ctx.beginPath();
-            ctx.arc(px, py, 5.4, 0, Math.PI * 2);
-            ctx.stroke();
-
-            ctx.fillStyle = '#F4B938';
-            ctx.beginPath();
-            ctx.arc(px, py, 2.8, 0, Math.PI * 2);
-            ctx.fill();
+            drawFlareNode(px, py, 3.8, 0.82 + depth * 0.18, true);
+          } else if (hub.major) {
+            const shimmer = prefersReduced
+              ? 1
+              : 0.86 + 0.14 * Math.sin(s.time * 1.6 + i * 1.3);
+            drawFlareNode(px, py, 2.7 * shimmer, 0.58 + depth * 0.42);
+          } else {
+            drawFlareNode(px, py, 1.5, 0.36 + depth * 0.5);
           }
 
           if (worldAlpha > 0.4) {
@@ -1427,15 +1850,16 @@ export function InteractiveGlobe() {
             }
           }
         }
+
         ctx.restore();
       }
 
-      // Check hover for any Indian city while zoomed in
+      // Hover lookup for Indian cities while zoomed in
       if (indiaAlpha > 0.35) {
         let bestDist = 16;
         for (let i = 0; i < INDIA_CITY_VECS.length; i++) {
           const city = INDIA_CITY_VECS[i];
-          const p = rotatePoint(city.vec, s.yaw, s.pitch);
+          const p = rotatePoint(city.vec, cosY, sinY, cosX, sinX);
           if (p.z <= 0.08) continue;
           const px = cx + p.x * r;
           const py = cy - p.y * r;
@@ -1448,32 +1872,27 @@ export function InteractiveGlobe() {
         }
       }
 
+      // Render crisp dark-frosted Ink Navy tooltip matching website brand theme
       if (hoveredTooltip) {
         ctx.font = '600 12px "DM Sans", system-ui, sans-serif';
         const label = hoveredTooltip.name;
         const tw = ctx.measureText(label).width;
-        const padX = 10;
+        const padX = 11;
         const bw = tw + padX * 2;
-        const bh = 26;
+        const bh = 27;
         const bx = Math.max(8, Math.min(w - bw - 8, hoveredTooltip.x - bw / 2));
-        const by = Math.max(8, hoveredTooltip.y - 36);
+        const by = Math.max(8, hoveredTooltip.y - 38);
 
-        ctx.shadowColor = 'rgba(14, 19, 36, 0.25)';
-        ctx.shadowBlur = 10;
-        ctx.shadowOffsetY = 3;
-        ctx.fillStyle = '#FEF4E4';
+        ctx.fillStyle = 'rgba(14, 19, 36, 0.94)';
         ctx.beginPath();
-        ctx.roundRect(bx, by, bw, bh, 7);
+        ctx.roundRect(bx, by, bw, bh, 8);
         ctx.fill();
-        ctx.shadowColor = 'transparent';
-        ctx.shadowBlur = 0;
-        ctx.shadowOffsetY = 0;
 
-        ctx.strokeStyle = 'rgba(14, 19, 36, 0.14)';
+        ctx.strokeStyle = 'rgba(244, 185, 56, 0.5)';
         ctx.lineWidth = 1;
         ctx.stroke();
 
-        ctx.fillStyle = '#0E1324';
+        ctx.fillStyle = '#FAF6EC';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
         ctx.fillText(label, bx + padX, by + bh / 2);
@@ -1486,7 +1905,8 @@ export function InteractiveGlobe() {
 
     return () => {
       window.cancelAnimationFrame(rafId);
-      ro.disconnect();
+      if (resizeRafId) window.cancelAnimationFrame(resizeRafId);
+      ro?.disconnect();
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('scroll', recenterIndiaIfNeeded);
       document.removeEventListener('pointerdown', handleOutsidePointerDown);
@@ -1501,6 +1921,7 @@ export function InteractiveGlobe() {
     s.downY = e.clientY;
     s.lastX = e.clientX;
     s.lastY = e.clientY;
+    s.lastMoveTime = performance.now();
     s.pointerMoved = 0;
     s.velYaw = 0;
     s.velPitch = 0;
@@ -1519,12 +1940,20 @@ export function InteractiveGlobe() {
     if (!s.isDragging) {
       if (s.targetZoom <= 1.05) {
         const over = hitTestIndia(px, py);
-        if (over !== hoveringIndia) setHoveringIndia(over);
-      } else if (hoveringIndia) {
+        if (over !== s.isHoveringIndia) {
+          s.isHoveringIndia = over;
+          setHoveringIndia(over);
+        }
+      } else if (s.isHoveringIndia) {
+        s.isHoveringIndia = false;
         setHoveringIndia(false);
       }
       return;
     }
+
+    const now = performance.now();
+    const dtMove = Math.max(0.008, (now - s.lastMoveTime) / 1000);
+    s.lastMoveTime = now;
 
     const dx = e.clientX - s.lastX;
     const dy = e.clientY - s.lastY;
@@ -1532,11 +1961,17 @@ export function InteractiveGlobe() {
     s.lastY = e.clientY;
     s.pointerMoved += Math.hypot(dx, dy);
 
-    const sens = 0.0075 / Math.max(1, s.zoom);
-    s.yaw += dx * sens;
-    s.pitch = Math.max(-1.05, Math.min(1.05, s.pitch + dy * sens));
-    s.velYaw = dx * sens;
-    s.velPitch = dy * sens;
+    const sens = 0.0068 / Math.max(1, s.zoom);
+    const dYaw = dx * sens;
+    const dPitch = dy * sens;
+    s.yaw += dYaw;
+    s.pitch = Math.max(-1.08, Math.min(1.08, s.pitch + dPitch));
+
+    // Smooth angular velocity in rad/s for buttery release inertia
+    const instVelYaw = Math.max(-4.5, Math.min(4.5, dYaw / dtMove));
+    const instVelPitch = Math.max(-3.0, Math.min(3.0, dPitch / dtMove));
+    s.velYaw = s.velYaw * 0.45 + instVelYaw * 0.55;
+    s.velPitch = s.velPitch * 0.45 + instVelPitch * 0.55;
   };
 
   const handlePointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
@@ -1548,20 +1983,28 @@ export function InteractiveGlobe() {
       e.currentTarget.releasePointerCapture(e.pointerId);
     }
 
-    if (wasClick && s.targetZoom <= 1.05) {
-      const rect = e.currentTarget.getBoundingClientRect();
-      const px = e.clientX - rect.left;
-      const py = e.clientY - rect.top;
-      if (hitTestIndia(px, py)) {
-        zoomToIndia();
+    if (wasClick) {
+      s.velYaw = 0;
+      s.velPitch = 0;
+      if (s.targetZoom <= 1.05) {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+        if (hitTestIndia(px, py)) {
+          zoomToIndia();
+        }
       }
     }
   };
 
   const handlePointerLeave = () => {
-    stateRef.current.pointerX = -999;
-    stateRef.current.pointerY = -999;
-    if (hoveringIndia) setHoveringIndia(false);
+    const s = stateRef.current;
+    s.pointerX = -999;
+    s.pointerY = -999;
+    if (s.isHoveringIndia) {
+      s.isHoveringIndia = false;
+      setHoveringIndia(false);
+    }
   };
 
   const cursorClass = dragging
@@ -1573,14 +2016,14 @@ export function InteractiveGlobe() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full flex flex-col items-center justify-center select-none"
+      className="relative w-full max-w-[490px] flex flex-col items-center justify-center select-none"
     >
       {zoomedIn && (
         <button
           type="button"
           onClick={zoomToWorld}
           aria-label="Zoom back out to world view"
-          className="absolute top-2 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#FEF4E4] px-3.5 py-1.5 text-[12px] font-medium text-[#0E1324] border border-[#0E1324]/15 shadow-sm transition-colors hover:bg-[#F5E6CC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9232E]/60 cursor-pointer"
+          className="absolute top-3 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#141413]/90 backdrop-blur-sm px-3.5 py-1.5 text-[12px] font-medium text-[#FAF6EC] border border-[#F2C94C]/40 shadow-lg transition-colors hover:bg-[#1A2138] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EE5836]/70 cursor-pointer"
         >
           ← Back to world
         </button>
@@ -1598,9 +2041,9 @@ export function InteractiveGlobe() {
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
         onPointerLeave={handlePointerLeave}
-        className={`touch-none ${cursorClass}`}
+        className={`block touch-none ${cursorClass}`}
       />
-      <p className="mt-3 text-[13px] text-[#555C6E]">
+      <p className="mt-4 text-[13px] text-[#5D5B54]">
         {zoomedIn
           ? 'Pan-India network · Drag to explore · Esc to zoom out'
           : 'Click India to zoom in · Drag to rotate'}

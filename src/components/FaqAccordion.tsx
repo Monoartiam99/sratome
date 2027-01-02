@@ -15,7 +15,7 @@ export function FaqAccordion({items}: FaqAccordionProps) {
   };
 
   return (
-    <div className="divide-y divide-[#0E1324]/10 border-y border-[#0E1324]/10">
+    <div className="divide-y divide-[#DDD6C5] border-y-[1.5px] border-[#141413]">
       {items.map((item) => {
         const isOpen = openId === item.id;
         return (
@@ -31,17 +31,17 @@ export function FaqAccordion({items}: FaqAccordionProps) {
                 aria-controls={`faq-panel-${item.id}`}
                 id={`faq-trigger-${item.id}`}
                 onClick={() => toggle(item.id)}
-                className="w-full py-6 flex items-start justify-between gap-6 text-left cursor-pointer group min-h-[44px]"
+                className="w-full py-5 flex items-start justify-between gap-6 text-left cursor-pointer group min-h-[44px]"
               >
-                <span className="font-display text-[17px] md:text-[19px] font-medium text-[#0E1324] group-hover:text-[#D9232E] transition-colors leading-snug">
+                <span className="font-display text-[17px] md:text-[19px] font-bold tracking-[-0.015em] text-[#141413] group-hover:text-[#EE5836] transition-colors leading-snug">
                   {item.question}
                 </span>
                 <span
                   aria-hidden="true"
-                  className={`shrink-0 mt-0.5 w-7 h-7 flex items-center justify-center border transition-colors rounded-[6px] ${
+                  className={`shrink-0 mt-0.5 w-7 h-7 flex items-center justify-center border-[1.5px] border-[#141413] transition-colors rounded-[7px] ${
                     isOpen
-                      ? 'border-[#D9232E] bg-[#D9232E] text-white'
-                      : 'border-[#0E1324]/15 bg-white text-[#0E1324] group-hover:border-[#D9232E] group-hover:text-[#D9232E]'
+                      ? 'bg-[#EE5836] text-white'
+                      : 'bg-white text-[#141413] group-hover:bg-[#F2C94C]'
                   }`}
                 >
                   <span className="t-acc-chevron">
@@ -49,7 +49,7 @@ export function FaqAccordion({items}: FaqAccordionProps) {
                       <path
                         d="M4 6.5L8 10.5L12 6.5"
                         stroke="currentColor"
-                        strokeWidth="1.5"
+                        strokeWidth="1.75"
                         strokeLinecap="round"
                         strokeLinejoin="round"
                       />
@@ -65,7 +65,7 @@ export function FaqAccordion({items}: FaqAccordionProps) {
               className="t-acc-panel"
             >
               <div className="t-acc-panel-inner">
-                <p className="pb-6 pr-12 text-[15px] leading-[1.7] text-[#555C6E] max-w-[68ch]">
+                <p className="pb-5 pr-12 text-[15px] leading-[1.68] text-[#5D5B54] max-w-[68ch]">
                   {item.answer}
                 </p>
               </div>

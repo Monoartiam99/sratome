@@ -25,11 +25,11 @@ export function Layout({children}: LayoutProps) {
   }, [pathname]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FEF4E4] text-[#0E1324]">
+    <div className="min-h-screen flex flex-col bg-[#FAF6EC] text-[#141413]">
       <BrandPreloader />
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:bg-[#D9232E] focus:text-white focus:rounded-[8px] focus:text-sm focus:font-medium"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:bg-[#EE5836] focus:text-white focus:rounded-[8px] focus:text-sm focus:font-semibold"
       >
         Skip to main content
       </a>

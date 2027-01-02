@@ -9,37 +9,37 @@ import {Reveal} from '../components/Reveal';
 
 export function ServicesPage() {
   return (
-    <div className="bg-[#FEF4E4]">
-      <section className="border-b border-[#0E1324]/10 py-16 md:py-24 bg-[#FEF4E4]">
+    <div className="bg-[#FAF6EC]">
+      <section className="border-b border-[#141413]/10 py-16 md:py-24 bg-[#FAF6EC]">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
             <div className="lg:col-span-8 space-y-5">
               <div className="flex items-center">
                 <SratoLogo variant="full" tone="light" drawOnMount waveFlag className="w-[210px] h-auto" />
               </div>
-              <h1 className="font-display text-[clamp(2.4rem,4.6vw,3.9rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#0E1324]">
+              <h1 className="font-display text-[clamp(2.4rem,4.6vw,3.9rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#141413]">
                 Six connected capabilities to establish and grow your brand.
               </h1>
             </div>
             <div className="lg:col-span-4">
-              <p className="text-[15.5px] leading-[1.7] text-[#555C6E]">
+              <p className="text-[15.5px] leading-[1.7] text-[#5D5B54]">
                 Engage a single specialized service or combine development, creative, and
                 marketing under one cohesive roadmap.
               </p>
             </div>
           </div>
 
-          <div className="mt-12 pt-8 border-t border-[#0E1324]/10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div className="mt-12 pt-8 border-t border-[#141413]/10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
             {SERVICES.map((service) => (
               <a
                 key={service.id}
                 href={`#${service.slug}`}
-                className="group py-2 text-[13.5px] font-medium text-[#555C6E] hover:text-[#0E1324] transition-colors flex flex-col gap-1"
+                className="group py-2 text-[13.5px] font-medium text-[#5D5B54] hover:text-[#141413] transition-colors flex flex-col gap-1"
               >
-                <span className="font-display text-[12px] font-medium text-[#D9232E] tabular-nums">
+                <span className="font-display text-[12px] font-medium text-[#EE5836] tabular-nums">
                   {service.number}
                 </span>
-                <span className="group-hover:text-[#D9232E] transition-colors leading-snug">
+                <span className="group-hover:text-[#EE5836] transition-colors leading-snug">
                   {service.shortTitle}
                 </span>
               </a>
@@ -48,7 +48,7 @@ export function ServicesPage() {
         </div>
       </section>
 
-      <div className="divide-y divide-[#0E1324]/10">
+      <div className="divide-y divide-[#141413]/10">
         {SERVICES.map((service, index) => {
           const isReversed = index % 2 === 1;
           const isDark = service.surface === 'dark';
@@ -59,10 +59,10 @@ export function ServicesPage() {
               id={service.slug}
               className={`scroll-mt-[68px] py-20 md:py-28 ${
                 isDark
-                  ? 'bg-[#0E1324] text-white'
+                  ? 'bg-[#141413] text-white'
                   : index % 2 === 0
-                    ? 'bg-white text-[#0E1324]'
-                    : 'bg-[#FEF4E4] text-[#0E1324]'
+                    ? 'bg-white text-[#141413]'
+                    : 'bg-[#FAF6EC] text-[#141413]'
               }`}
             >
               <div className="max-w-[1280px] mx-auto px-6 md:px-10">
@@ -71,7 +71,7 @@ export function ServicesPage() {
                     <Reveal>
                       <div
                         className={`overflow-hidden border rounded-[8px] ${
-                          isDark ? 'border-white/10' : 'border-[#0E1324]/10'
+                          isDark ? 'border-white/10' : 'border-[#141413]/10'
                         }`}
                       >
                         <ServiceVisual service={service} aspectClass="aspect-[4/3]" />
@@ -88,21 +88,21 @@ export function ServicesPage() {
                       <div className="space-y-4">
                         <span
                           className={`font-display text-[13px] font-medium tabular-nums block ${
-                            isDark ? 'text-[#F4B938]' : 'text-[#D9232E]'
+                            isDark ? 'text-[#F2C94C]' : 'text-[#EE5836]'
                           }`}
                         >
                           {service.number}. {service.shortTitle}
                         </span>
                         <h2
                           className={`font-display text-[clamp(1.9rem,3.4vw,2.85rem)] font-medium leading-[1.08] tracking-[-0.02em] ${
-                            isDark ? 'text-white' : 'text-[#0E1324]'
+                            isDark ? 'text-white' : 'text-[#141413]'
                           }`}
                         >
                           {service.title}
                         </h2>
                         <p
                           className={`text-[16px] leading-[1.7] max-w-[60ch] ${
-                            isDark ? 'text-white/75' : 'text-[#555C6E]'
+                            isDark ? 'text-white/75' : 'text-[#5D5B54]'
                           }`}
                         >
                           {service.description}
@@ -113,7 +113,7 @@ export function ServicesPage() {
                         <div>
                           <h3
                             className={`font-display text-[13px] font-semibold mb-4 ${
-                              isDark ? 'text-[#F4B938]' : 'text-[#0E1324]'
+                              isDark ? 'text-[#F2C94C]' : 'text-[#141413]'
                             }`}
                           >
                             Deliverables
@@ -123,12 +123,12 @@ export function ServicesPage() {
                               <li
                                 key={item}
                                 className={`flex items-start gap-2.5 text-[14.5px] ${
-                                  isDark ? 'text-white/85' : 'text-[#0E1324]/90'
+                                  isDark ? 'text-white/85' : 'text-[#141413]/90'
                                 }`}
                               >
                                 <Check
                                   className={`w-4 h-4 shrink-0 mt-1 ${
-                                    isDark ? 'text-[#F4B938]' : 'text-[#D9232E]'
+                                    isDark ? 'text-[#F2C94C]' : 'text-[#EE5836]'
                                   }`}
                                 />
                                 <span>{item}</span>
@@ -140,7 +140,7 @@ export function ServicesPage() {
                         <div>
                           <h3
                             className={`font-display text-[13px] font-semibold mb-4 ${
-                              isDark ? 'text-[#F4B938]' : 'text-[#0E1324]'
+                              isDark ? 'text-[#F2C94C]' : 'text-[#141413]'
                             }`}
                           >
                             Business Benefits
@@ -150,7 +150,7 @@ export function ServicesPage() {
                               <li
                                 key={benefit}
                                 className={`text-[14.5px] leading-[1.6] ${
-                                  isDark ? 'text-white/75' : 'text-[#555C6E]'
+                                  isDark ? 'text-white/75' : 'text-[#5D5B54]'
                                 }`}
                               >
                                 {benefit}
@@ -162,12 +162,12 @@ export function ServicesPage() {
 
                       <div
                         className={`pt-6 border-t ${
-                          isDark ? 'border-white/15' : 'border-[#0E1324]/10'
+                          isDark ? 'border-white/15' : 'border-[#141413]/10'
                         }`}
                       >
                         <h3
                           className={`font-display text-[13px] font-semibold mb-4 ${
-                            isDark ? 'text-[#F4B938]' : 'text-[#0E1324]'
+                            isDark ? 'text-[#F2C94C]' : 'text-[#141413]'
                           }`}
                         >
                           Delivery Process
@@ -177,12 +177,12 @@ export function ServicesPage() {
                             <div key={phase.step} className="space-y-1">
                               <p
                                 className={`text-[13.5px] font-semibold ${
-                                  isDark ? 'text-white' : 'text-[#0E1324]'
+                                  isDark ? 'text-white' : 'text-[#141413]'
                                 }`}
                               >
                                 <span
                                   className={`mr-1.5 tabular-nums ${
-                                    isDark ? 'text-[#F4B938]' : 'text-[#D9232E]'
+                                    isDark ? 'text-[#F2C94C]' : 'text-[#EE5836]'
                                   }`}
                                 >
                                   0{idx + 1}.
@@ -191,7 +191,7 @@ export function ServicesPage() {
                               </p>
                               <p
                                 className={`text-[13px] leading-relaxed ${
-                                  isDark ? 'text-white/65' : 'text-[#555C6E]'
+                                  isDark ? 'text-white/65' : 'text-[#5D5B54]'
                                 }`}
                               >
                                 {phase.detail}
@@ -214,8 +214,8 @@ export function ServicesPage() {
                           href={`/services/${service.slug}`}
                           className={`inline-flex items-center gap-1.5 text-[14px] font-semibold transition-colors ${
                             isDark
-                              ? 'text-[#F4B938] hover:text-white'
-                              : 'text-[#0E1324] hover:text-[#D9232E]'
+                              ? 'text-[#F2C94C] hover:text-white'
+                              : 'text-[#141413] hover:text-[#EE5836]'
                           }`}
                         >
                           View Dedicated Page

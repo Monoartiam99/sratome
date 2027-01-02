@@ -27,14 +27,14 @@ export function SratoLogo({
   waveFlag = true,
   className = '',
 }: SratoLogoProps) {
-  const pathColor = tone === 'dark' ? '#FEF4E4' : '#14171F';
-  const inkColor = tone === 'dark' ? '#FEF4E4' : '#0E1324';
-  const redMain = tone === 'gold' ? '#B91C1C' : '#D9232E';
-  const flagRed = tone === 'gold' ? '#B8291C' : '#C92A22';
-  const meBoxBg = tone === 'gold' ? '#0E1324' : '#DC303B';
-  const meTextColor = '#FEF4E4';
+  const pathColor = tone === 'dark' ? '#FAF6EC' : '#141413';
+  const inkColor = tone === 'dark' ? '#FAF6EC' : '#141413';
+  const redMain = tone === 'gold' ? '#B83314' : '#EE5836';
+  const flagRed = tone === 'gold' ? '#B83314' : '#EE5836';
+  const meBoxBg = tone === 'gold' ? '#141413' : '#EE5836';
+  const meTextColor = '#FFFFFF';
   const taglineColor =
-    tone === 'dark' ? 'rgba(254,244,228,0.72)' : tone === 'gold' ? 'rgba(14,19,36,0.78)' : '#4F5666';
+    tone === 'dark' ? 'rgba(250,246,236,0.72)' : tone === 'gold' ? 'rgba(20,20,19,0.78)' : '#5D5B54';
 
   const waveClass = waveFlag
     ? drawOnMount
@@ -44,8 +44,8 @@ export function SratoLogo({
 
   // Standalone winding S-path & waving checkered finish flag symbol
   if (variant === 'symbol') {
-    const roadStripe = tone === 'dark' ? '#0E1324' : '#FEF4E4';
-    const checkLight = tone === 'gold' ? '#FEF4E4' : '#FEF4E4';
+    const roadStripe = tone === 'dark' ? '#141413' : '#FAF6EC';
+    const checkLight = '#FAF6EC';
     return (
       <svg
         viewBox="0 0 84 96"
@@ -121,7 +121,7 @@ export function SratoLogo({
   }
 
   // Unified full horizontal Sratome logo with winding S-path & checkered finish flag forming the "S"
-  const roadStripeFull = tone === 'dark' ? '#0E1324' : '#FEF4E4';
+  const roadStripeFull = tone === 'dark' ? '#141413' : '#FAF6EC';
   return (
     <svg
       viewBox={showTagline ? '0 0 382 146' : '0 0 382 110'}
@@ -177,13 +177,13 @@ export function SratoLogo({
               fill={flagRed}
             />
             <g clipPath="url(#srato-flag-clip-full)">
-              <rect x="49" y="5.5" width="7.5" height="7.5" fill="#FEF4E4" fillOpacity="0.92" />
-              <rect x="64" y="5.5" width="7.5" height="7.5" fill="#FEF4E4" fillOpacity="0.92" />
-              <rect x="41.5" y="13" width="7.5" height="7.5" fill="#FEF4E4" fillOpacity="0.92" />
-              <rect x="56.5" y="13" width="7.5" height="7.5" fill="#FEF4E4" fillOpacity="0.92" />
-              <rect x="71.5" y="13" width="7.5" height="7.5" fill="#FEF4E4" fillOpacity="0.92" />
-              <rect x="49" y="20.5" width="7.5" height="7.5" fill="#FEF4E4" fillOpacity="0.92" />
-              <rect x="64" y="20.5" width="7.5" height="7.5" fill="#FEF4E4" fillOpacity="0.92" />
+              <rect x="49" y="5.5" width="7.5" height="7.5" fill="#FAF6EC" fillOpacity="0.92" />
+              <rect x="64" y="5.5" width="7.5" height="7.5" fill="#FAF6EC" fillOpacity="0.92" />
+              <rect x="41.5" y="13" width="7.5" height="7.5" fill="#FAF6EC" fillOpacity="0.92" />
+              <rect x="56.5" y="13" width="7.5" height="7.5" fill="#FAF6EC" fillOpacity="0.92" />
+              <rect x="71.5" y="13" width="7.5" height="7.5" fill="#FAF6EC" fillOpacity="0.92" />
+              <rect x="49" y="20.5" width="7.5" height="7.5" fill="#FAF6EC" fillOpacity="0.92" />
+              <rect x="64" y="20.5" width="7.5" height="7.5" fill="#FAF6EC" fillOpacity="0.92" />
             </g>
             <path
               d="M41.5 8.5C49.5 6 55.5 9.5 62.5 9.8C67 10 71 9 75.5 7.2C72.2 14.2 68.5 18.8 62.2 21.2C55.5 23.6 49.5 22 41.5 20V8.5Z"
@@ -228,7 +228,7 @@ export function SratoLogo({
             y="80"
             textAnchor="middle"
             fill={meTextColor}
-            fontFamily="Space Grotesk, sans-serif"
+            fontFamily="Bricolage Grotesque, sans-serif"
             fontSize="41"
             fontWeight="700"
             letterSpacing="-0.06em"
@@ -245,10 +245,10 @@ export function SratoLogo({
           y="134"
           textAnchor="middle"
           fill={taglineColor}
-          fontFamily="DM Sans, sans-serif"
-          fontSize="14"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="12.5"
           fontWeight="500"
-          letterSpacing="0.22em"
+          letterSpacing="0.16em"
           className={drawOnMount ? 'srato-tagline-enter' : ''}
         >
           WEBSITES, APPS, AI AND GROWTH

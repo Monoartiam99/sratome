@@ -263,20 +263,20 @@ export function ContactPage() {
   };
 
   const inputBase =
-    'w-full bg-white border px-4 py-3 text-[15px] text-[#0E1324] placeholder:text-[#8E93A2] rounded-[8px] transition-colors focus:border-[#D9232E] focus:outline-none min-h-[46px]';
+    'w-full bg-white border px-4 py-3 text-[15px] text-[#141413] placeholder:text-[#7E7B73] rounded-[8px] transition-colors focus:border-[#EE5836] focus:outline-none min-h-[46px]';
 
   return (
-    <div className="bg-[#FEF4E4]">
-      <section className="border-b border-[#0E1324]/10 py-16 md:py-24">
+    <div className="bg-[#FAF6EC]">
+      <section className="border-b border-[#141413]/10 py-16 md:py-24">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <div className="max-w-3xl space-y-5">
             <div className="flex items-center">
               <SratoLogo variant="full" tone="light" drawOnMount waveFlag className="w-[210px] h-auto" />
             </div>
-            <h1 className="font-display text-[clamp(2.4rem,4.6vw,3.9rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#0E1324]">
+            <h1 className="font-display text-[clamp(2.4rem,4.6vw,3.9rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#141413]">
               Tell us what you&apos;re building.
             </h1>
-            <p className="text-[17px] leading-[1.65] text-[#555C6E] max-w-[56ch]">
+            <p className="text-[17px] leading-[1.65] text-[#5D5B54] max-w-[56ch]">
               Share your idea with us. We&apos;ll help you explore the right digital solution.
             </p>
           </div>
@@ -291,7 +291,7 @@ export function ContactPage() {
                 <form
                   onSubmit={handleSubmit}
                   noValidate
-                  className="space-y-7 border border-[#0E1324]/10 rounded-[8px] p-6 sm:p-8 md:p-11 bg-[#FFF9F0]"
+                  className="space-y-7 border-2 border-[#141413] rounded-[18px] shadow-[0_10px_0_#141413] p-6 sm:p-8 md:p-11 bg-[#FAF6EC]"
                 >
                   <div className="hidden" aria-hidden="true">
                     <label htmlFor="companyWebsite">Company Website</label>
@@ -308,8 +308,8 @@ export function ContactPage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
-                      <label htmlFor="fullName" className="block text-[13.5px] font-medium text-[#0E1324] mb-2">
-                        Full name <span className="text-[#D9232E]">*</span>
+                      <label htmlFor="fullName" className="block text-[13.5px] font-medium text-[#141413] mb-2">
+                        Full name <span className="text-[#EE5836]">*</span>
                       </label>
                       <input
                         id="fullName"
@@ -322,7 +322,7 @@ export function ContactPage() {
                         value={values.fullName}
                         onChange={(e) => updateField('fullName', e.target.value)}
                         placeholder="Your full name"
-                        className={`${inputBase} ${errors.fullName ? 'border-red-600' : 'border-[#0E1324]/10'}`}
+                        className={`${inputBase} ${errors.fullName ? 'border-red-600' : 'border-[#141413]/10'}`}
                       />
                       {errors.fullName && (
                         <p id="fullName-error" className="mt-1.5 text-[12.5px] text-red-700">
@@ -332,8 +332,8 @@ export function ContactPage() {
                     </div>
 
                     <div>
-                      <label htmlFor="businessName" className="block text-[13.5px] font-medium text-[#0E1324] mb-2">
-                        Business name <span className="text-[#D9232E]">*</span>
+                      <label htmlFor="businessName" className="block text-[13.5px] font-medium text-[#141413] mb-2">
+                        Business name <span className="text-[#EE5836]">*</span>
                       </label>
                       <input
                         id="businessName"
@@ -346,7 +346,7 @@ export function ContactPage() {
                         value={values.businessName}
                         onChange={(e) => updateField('businessName', e.target.value)}
                         placeholder="Company or brand name"
-                        className={`${inputBase} ${errors.businessName ? 'border-red-600' : 'border-[#0E1324]/10'}`}
+                        className={`${inputBase} ${errors.businessName ? 'border-red-600' : 'border-[#141413]/10'}`}
                       />
                       {errors.businessName && (
                         <p id="businessName-error" className="mt-1.5 text-[12.5px] text-red-700">
@@ -358,8 +358,8 @@ export function ContactPage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
-                      <label htmlFor="email" className="block text-[13.5px] font-medium text-[#0E1324] mb-2">
-                        Email <span className="text-[#D9232E]">*</span>
+                      <label htmlFor="email" className="block text-[13.5px] font-medium text-[#141413] mb-2">
+                        Email <span className="text-[#EE5836]">*</span>
                       </label>
                       <input
                         id="email"
@@ -372,7 +372,7 @@ export function ContactPage() {
                         value={values.email}
                         onChange={(e) => updateField('email', e.target.value)}
                         placeholder="you@company.com"
-                        className={`${inputBase} ${errors.email ? 'border-red-600' : 'border-[#0E1324]/10'}`}
+                        className={`${inputBase} ${errors.email ? 'border-red-600' : 'border-[#141413]/10'}`}
                       />
                       {errors.email && (
                         <p id="email-error" className="mt-1.5 text-[12.5px] text-red-700">
@@ -382,8 +382,8 @@ export function ContactPage() {
                     </div>
 
                     <div>
-                      <label htmlFor="country" className="block text-[13.5px] font-medium text-[#0E1324] mb-2">
-                        Country <span className="text-[#D9232E]">*</span>
+                      <label htmlFor="country" className="block text-[13.5px] font-medium text-[#141413] mb-2">
+                        Country <span className="text-[#EE5836]">*</span>
                       </label>
                       <input
                         id="country"
@@ -396,7 +396,7 @@ export function ContactPage() {
                         value={values.country}
                         onChange={(e) => updateField('country', e.target.value)}
                         placeholder="United Kingdom, India, USA..."
-                        className={`${inputBase} ${errors.country ? 'border-red-600' : 'border-[#0E1324]/10'}`}
+                        className={`${inputBase} ${errors.country ? 'border-red-600' : 'border-[#141413]/10'}`}
                       />
                       {errors.country && (
                         <p id="country-error" className="mt-1.5 text-[12.5px] text-red-700">
@@ -408,8 +408,8 @@ export function ContactPage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
-                      <label htmlFor="phone" className="block text-[13.5px] font-medium text-[#0E1324] mb-2">
-                        Phone <span className="text-[#555C6E] font-normal">(optional)</span>
+                      <label htmlFor="phone" className="block text-[13.5px] font-medium text-[#141413] mb-2">
+                        Phone <span className="text-[#5D5B54] font-normal">(optional)</span>
                       </label>
                       <input
                         id="phone"
@@ -421,7 +421,7 @@ export function ContactPage() {
                         value={values.phone}
                         onChange={(e) => updateField('phone', e.target.value)}
                         placeholder="+1 555 000 0000"
-                        className={`${inputBase} ${errors.phone ? 'border-red-600' : 'border-[#0E1324]/10'}`}
+                        className={`${inputBase} ${errors.phone ? 'border-red-600' : 'border-[#141413]/10'}`}
                       />
                       {errors.phone && (
                         <p id="phone-error" className="mt-1.5 text-[12.5px] text-red-700">
@@ -431,8 +431,8 @@ export function ContactPage() {
                     </div>
 
                     <div>
-                      <label htmlFor="budget" className="block text-[13.5px] font-medium text-[#0E1324] mb-2">
-                        Estimated budget <span className="text-[#D9232E]">*</span>
+                      <label htmlFor="budget" className="block text-[13.5px] font-medium text-[#141413] mb-2">
+                        Estimated budget <span className="text-[#EE5836]">*</span>
                       </label>
                       <select
                         id="budget"
@@ -442,7 +442,7 @@ export function ContactPage() {
                         aria-describedby={errors.budget ? 'budget-error' : undefined}
                         value={values.budget}
                         onChange={(e) => updateField('budget', e.target.value)}
-                        className={`${inputBase} ${errors.budget ? 'border-red-600' : 'border-[#0E1324]/10'}`}
+                        className={`${inputBase} ${errors.budget ? 'border-red-600' : 'border-[#141413]/10'}`}
                       >
                         <option value="">Select a range</option>
                         {BUDGET_OPTIONS.map((option) => (
@@ -463,11 +463,11 @@ export function ContactPage() {
                     <div className="flex items-center justify-between gap-2 mb-2.5">
                       <span
                         id="service-label"
-                        className="block text-[13.5px] font-medium text-[#0E1324]"
+                        className="block text-[13.5px] font-medium text-[#141413]"
                       >
-                        Services interested in <span className="text-[#D9232E]">*</span>
+                        Services interested in <span className="text-[#EE5836]">*</span>
                       </span>
-                      <span className="text-[12.5px] text-[#555C6E] tabular-nums">
+                      <span className="text-[12.5px] text-[#5D5B54] tabular-nums">
                         {selectedServices.length > 0
                           ? `${selectedServices.length} selected`
                           : 'Select one or more'}
@@ -491,16 +491,16 @@ export function ContactPage() {
                             onClick={() => toggleService(option)}
                             className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-[13.5px] font-medium rounded-[8px] border transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] cursor-pointer min-h-[38px] ${
                               active
-                                ? 'bg-[#D9232E] border-[#D9232E] text-white'
+                                ? 'bg-[#EE5836] border-[#EE5836] text-white'
                                 : errors.service
-                                  ? 'bg-white border-red-400 text-[#0E1324] hover:border-[#D9232E]'
-                                  : 'bg-white border-[#0E1324]/10 text-[#0E1324] hover:border-[#0E1324]/40 hover:bg-[#FFF9F0]'
+                                  ? 'bg-white border-red-400 text-[#141413] hover:border-[#EE5836]'
+                                  : 'bg-white border-[#141413]/10 text-[#141413] hover:border-[#141413]/40 hover:bg-[#F5EFE2]'
                             }`}
                           >
                             {active ? (
                               <Check className="w-3.5 h-3.5 shrink-0" strokeWidth={2} />
                             ) : (
-                              <Plus className="w-3.5 h-3.5 shrink-0 text-[#555C6E]" strokeWidth={1.75} />
+                              <Plus className="w-3.5 h-3.5 shrink-0 text-[#5D5B54]" strokeWidth={1.75} />
                             )}
                             <span>{option}</span>
                           </button>
@@ -515,8 +515,8 @@ export function ContactPage() {
                   </div>
 
                   <div>
-                    <label htmlFor="description" className="block text-[13.5px] font-medium text-[#0E1324] mb-2">
-                      Project description <span className="text-[#D9232E]">*</span>
+                    <label htmlFor="description" className="block text-[13.5px] font-medium text-[#141413] mb-2">
+                      Project description <span className="text-[#EE5836]">*</span>
                     </label>
                     <textarea
                       id="description"
@@ -528,8 +528,8 @@ export function ContactPage() {
                       value={values.description}
                       onChange={(e) => updateField('description', e.target.value)}
                       placeholder="Outline your goals, key deliverables, timeline, and any references."
-                      className={`w-full bg-white border px-4 py-3 text-[15px] text-[#0E1324] placeholder:text-[#8E93A2] rounded-[8px] transition-colors focus:border-[#D9232E] focus:outline-none resize-y ${
-                        errors.description ? 'border-red-600' : 'border-[#0E1324]/10'
+                      className={`w-full bg-white border px-4 py-3 text-[15px] text-[#141413] placeholder:text-[#7E7B73] rounded-[8px] transition-colors focus:border-[#EE5836] focus:outline-none resize-y ${
+                        errors.description ? 'border-red-600' : 'border-[#141413]/10'
                       }`}
                     />
                     {errors.description && (
@@ -560,21 +560,21 @@ export function ContactPage() {
                   {submitState.status === 'not-configured' && (
                     <div
                       role="status"
-                      className="border border-[#F4B938] bg-[#F4B938]/15 rounded-[6px] p-5 space-y-4 text-[14px] text-[#0E1324]"
+                      className="border border-[#F2C94C] bg-[#F2C94C]/15 rounded-[6px] p-5 space-y-4 text-[14px] text-[#141413]"
                     >
                       <div className="flex items-start gap-3">
-                        <AlertCircle className="w-5 h-5 text-[#D9232E] shrink-0 mt-0.5" />
+                        <AlertCircle className="w-5 h-5 text-[#EE5836] shrink-0 mt-0.5" />
                         <div className="space-y-1">
                           <p className="font-semibold">
                             Brief validated — email delivery not yet connected
                           </p>
-                          <p className="text-[#555C6E] leading-relaxed">{submitState.message}</p>
+                          <p className="text-[#5D5B54] leading-relaxed">{submitState.message}</p>
                         </div>
                       </div>
                       <div className="flex flex-wrap gap-3 pt-1">
                         <a
                           href={mailtoHref}
-                          className="inline-flex items-center gap-2 px-4 py-2.5 text-[13px] font-medium bg-[#0E1324] text-[#FEF4E4] rounded-[8px] hover:bg-[#1E2640] transition-colors"
+                          className="inline-flex items-center gap-2 px-4 py-2.5 text-[13px] font-medium bg-[#141413] text-[#FAF6EC] rounded-[8px] hover:bg-[#2B2926] transition-colors"
                         >
                           <Mail className="w-4 h-4" />
                           Open Email Draft
@@ -582,7 +582,7 @@ export function ContactPage() {
                         <button
                           type="button"
                           onClick={handleCopySummary}
-                          className="inline-flex items-center gap-2 px-4 py-2.5 text-[13px] font-medium bg-white text-[#0E1324] border border-[#0E1324]/10 rounded-[8px] hover:border-[#0E1324] transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-2 px-4 py-2.5 text-[13px] font-medium bg-white text-[#141413] border border-[#141413]/10 rounded-[8px] hover:border-[#141413] transition-colors cursor-pointer"
                         >
                           <Copy className="w-4 h-4" />
                           {copied ? 'Copied Summary' : 'Copy Inquiry Summary'}
@@ -622,10 +622,10 @@ export function ContactPage() {
                         }}
                         className={`t-check mt-0.5 w-5 h-5 shrink-0 rounded-[6px] border flex items-center justify-center cursor-pointer ${
                           agreed
-                            ? 'bg-[#D9232E] border-[#D9232E] text-white'
+                            ? 'bg-[#EE5836] border-[#EE5836] text-white'
                             : agreedError
                               ? 'bg-white border-red-600'
-                              : 'bg-white border-[#0E1324]/25 group-hover:border-[#D9232E]'
+                              : 'bg-white border-[#141413]/25 group-hover:border-[#EE5836]'
                         }`}
                       >
                         <svg
@@ -644,9 +644,9 @@ export function ContactPage() {
                           />
                         </svg>
                       </button>
-                      <span className="text-[14px] leading-snug text-[#0E1324]">
+                      <span className="text-[14px] leading-snug text-[#141413]">
                         I agree to be contacted by Sratome about this request.{' '}
-                        <span className="text-[#D9232E]">*</span>
+                        <span className="text-[#EE5836]">*</span>
                       </span>
                     </label>
                     {agreedError && (
@@ -672,7 +672,7 @@ export function ContactPage() {
                         </>
                       )}
                     </ActionButton>
-                    <p className="text-[12.5px] text-[#555C6E]">
+                    <p className="text-[12.5px] text-[#5D5B54]">
                       Protected by server-side validation and spam filtering.
                     </p>
                   </div>
@@ -681,60 +681,60 @@ export function ContactPage() {
             </div>
 
             <aside className="lg:col-span-4 space-y-8">
-              <div className="border border-[#0E1324]/15 bg-[#F4B938] rounded-[8px] p-8 flex flex-col items-center text-center">
+              <div className="border-2 border-[#141413] bg-[#F2C94C] rounded-[16px] shadow-[0_6px_0_#141413] p-8 flex flex-col items-center text-center">
                 <SratoLogo variant="symbol" tone="gold" waveFlag className="w-28 h-32" />
-                <p className="mt-4 text-[13px] font-semibold text-[#0E1324]">
+                <p className="mt-4 font-mono text-[12px] font-semibold uppercase tracking-[0.04em] text-[#141413]">
                   {SITE_CONFIG.tagline}
                 </p>
               </div>
 
-              <div className="border border-[#0E1324]/10 bg-[#FEF4E4] rounded-[8px] p-8 space-y-6">
-                <h2 className="font-display text-[20px] font-semibold text-[#0E1324]">
+              <div className="border-2 border-[#141413] bg-[#FAF6EC] rounded-[16px] shadow-[0_6px_0_#141413] p-8 space-y-6">
+                <h2 className="font-display text-[20px] font-semibold text-[#141413]">
                   Direct Contact Details
                 </h2>
 
                 <div className="space-y-5 text-[14.5px]">
                   <div>
-                    <p className="text-[12px] text-[#555C6E] mb-1">
+                    <p className="text-[12px] text-[#5D5B54] mb-1">
                       Email
                     </p>
                     <a
                       href={`mailto:${SITE_CONFIG.contact.email}`}
-                      className="font-medium text-[#0E1324] hover:text-[#D9232E] transition-colors break-all"
+                      className="font-medium text-[#141413] hover:text-[#EE5836] transition-colors break-all"
                     >
                       {SITE_CONFIG.contact.email}
                     </a>
                   </div>
 
                   <div>
-                    <p className="text-[12px] text-[#555C6E] mb-1">
+                    <p className="text-[12px] text-[#5D5B54] mb-1">
                       Phone
                     </p>
-                    <p className="font-medium text-[#0E1324] tabular-nums">
+                    <p className="font-medium text-[#141413] tabular-nums">
                       {SITE_CONFIG.contact.phone}
                     </p>
                   </div>
 
                   <div>
-                    <p className="text-[12px] text-[#555C6E] mb-1">
+                    <p className="text-[12px] text-[#5D5B54] mb-1">
                       X / Twitter
                     </p>
                     <a
                       href="https://x.com/Sratome"
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="font-medium text-[#0E1324] hover:text-[#D9232E] transition-colors"
+                      className="font-medium text-[#141413] hover:text-[#EE5836] transition-colors"
                     >
                       @Sratome
                     </a>
                   </div>
 
                   <div>
-                    <p className="text-[12px] text-[#555C6E] mb-1">
+                    <p className="text-[12px] text-[#5D5B54] mb-1">
                       Location
                     </p>
-                    <p className="text-[#0E1324]">{SITE_CONFIG.contact.location}</p>
-                    <p className="text-[13px] text-[#555C6E] mt-1">
+                    <p className="text-[#141413]">{SITE_CONFIG.contact.location}</p>
+                    <p className="text-[13px] text-[#5D5B54] mt-1">
                       {SITE_CONFIG.contact.responseNote}
                     </p>
                   </div>
