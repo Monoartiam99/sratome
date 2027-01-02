@@ -38,6 +38,12 @@ const JSON_LD = JSON.stringify({
   '@type': 'Organization',
   name: 'Sratome',
   email: 'sratome27@gmail.com',
+  telephone: '+91 9775777851',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Kolkata',
+    addressCountry: 'IN',
+  },
   sameAs: ['https://x.com/Sratome'],
   slogan: 'Websites, Apps, AI and Growth.',
   description:
