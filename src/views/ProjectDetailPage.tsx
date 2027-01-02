@@ -12,7 +12,7 @@ export function ProjectDetailPage({project}: {project: ProjectItem}) {
 
   return (
     <div className="bg-[#FEF4E4]">
-      <section className="pt-12 pb-14 md:pt-16 md:pb-20 border-b border-[#EADBC3]">
+      <section className="pt-12 pb-14 md:pt-16 md:pb-20 border-b border-[#0E1324]/10">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <Link
             href="/work"
@@ -34,7 +34,7 @@ export function ProjectDetailPage({project}: {project: ProjectItem}) {
             <span className="tabular-nums">{project.year}</span>
           </div>
 
-          <h1 className="font-display text-[clamp(2.2rem,4.4vw,3.7rem)] font-bold leading-[1.06] tracking-[-0.035em] text-[#0E1324] max-w-4xl mb-6">
+          <h1 className="font-display text-[clamp(2.2rem,4.4vw,3.7rem)] font-medium leading-[1.06] tracking-[-0.02em] text-[#0E1324] max-w-4xl mb-6">
             {project.title}
           </h1>
 
@@ -44,9 +44,9 @@ export function ProjectDetailPage({project}: {project: ProjectItem}) {
         </div>
       </section>
 
-      <section className="py-12 md:py-16 border-b border-[#EADBC3] bg-white">
+      <section className="py-12 md:py-16 border-b border-[#0E1324]/10 bg-white">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
-          <div className="border border-[#EADBC3] rounded-[8px] bg-[#FFF9F0] overflow-hidden">
+          <div className="border border-[#0E1324]/10 rounded-[8px] bg-[#FFF9F0] overflow-hidden">
             {project.visualType === 'graphic-campaign' ? (
               <div className="aspect-[16/9]">
                 <SocialMediaArtwork className="w-full h-full" />
@@ -67,7 +67,7 @@ export function ProjectDetailPage({project}: {project: ProjectItem}) {
         </div>
       </section>
 
-      <section className="py-20 md:py-24 border-b border-[#EADBC3] bg-[#FEF4E4]">
+      <section className="py-20 md:py-24 border-b border-[#0E1324]/10 bg-[#FEF4E4]">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             <div className="lg:col-span-8 space-y-12">
@@ -99,7 +99,7 @@ export function ProjectDetailPage({project}: {project: ProjectItem}) {
               </div>
 
               <div className="border border-dashed border-[#D8C7AB] bg-white rounded-[8px] p-7">
-                <h2 className="font-display text-[14px] font-semibold uppercase tracking-[0.08em] text-[#0E1324] mb-2">
+                <h2 className="font-display text-[14px] font-semibold text-[#0E1324] mb-2">
                   Results &amp; Disclosure
                 </h2>
                 <p className="text-[14.5px] leading-[1.65] text-[#555C6E]">
@@ -109,8 +109,8 @@ export function ProjectDetailPage({project}: {project: ProjectItem}) {
             </div>
 
             <aside className="lg:col-span-4 space-y-8">
-              <div className="bg-white border border-[#EADBC3] rounded-[8px] p-7">
-                <h3 className="font-display text-[13px] font-semibold uppercase tracking-[0.1em] text-[#0E1324] mb-5">
+              <div className="bg-white border border-[#0E1324]/10 rounded-[8px] p-7">
+                <h3 className="font-display text-[13px] font-semibold text-[#0E1324] mb-5">
                   Scope &amp; Deliverables
                 </h3>
                 <ul className="space-y-3">
@@ -124,7 +124,7 @@ export function ProjectDetailPage({project}: {project: ProjectItem}) {
               </div>
 
               <div className="border border-[#0E1324]/15 bg-[#F4B938] rounded-[8px] p-7 space-y-4">
-                <h3 className="font-display text-[19px] font-bold text-[#0E1324]">
+                <h3 className="font-display text-[19px] font-medium text-[#0E1324]">
                   Interested in a similar build?
                 </h3>
                 <p className="text-[14px] leading-relaxed text-[#0E1324]/80">

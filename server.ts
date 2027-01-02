@@ -33,7 +33,7 @@ app
     });
 
     server.listen(port, hostname, () => {
-      console.log(`SRATO me Next.js server running on http://${hostname}:${port}`);
+      console.log(`Sratome Next.js server running on http://${hostname}:${port}`);
     });
   })
   .catch((err) => {

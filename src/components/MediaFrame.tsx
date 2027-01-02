@@ -50,7 +50,7 @@ export function MediaFrame({
 }
 
 /**
- * Art-directed SVG composition for Performance Marketing styled in SRATO me ink, crimson, orange & gold.
+ * Art-directed SVG composition for Performance Marketing styled in Sratome ink, crimson, orange & gold.
  */
 export function PerformanceMarketingArtwork({
   className = '',
@@ -135,7 +135,7 @@ export function PerformanceMarketingArtwork({
 }
 
 /**
- * Art-directed SVG composition for Social Media Management in SRATO me warm editorial palette.
+ * Art-directed SVG composition for Social Media Management in Sratome warm editorial palette.
  */
 export function SocialMediaArtwork({className = ''}: {className?: string}) {
   return (
@@ -214,7 +214,7 @@ export function SocialMediaArtwork({className = ''}: {className?: string}) {
 }
 
 /**
- * Editorial brand geometry featuring the real uploaded SRATO me flag logo motif & palette.
+ * Editorial brand geometry featuring the real uploaded Sratome flag logo motif & palette.
  */
 export function AgencyGeometryArtwork({className = ''}: {className?: string}) {
   return (
@@ -227,7 +227,7 @@ export function AgencyGeometryArtwork({className = ''}: {className?: string}) {
         waveFlag
         className="w-full max-w-[240px] h-auto"
       />
-      <p className="mt-5 font-display text-[13px] font-bold tracking-[0.22em] uppercase text-[#0E1324]/80">
+      <p className="mt-5 font-display text-[13px] font-medium text-[#0E1324]/80">
         Strategy · Direction · Growth
       </p>
     </div>

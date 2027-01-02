@@ -18,14 +18,14 @@ export function WorkPage() {
 
   return (
     <div className="bg-[#FEF4E4]">
-      <section className="border-b border-[#EADBC3] py-16 md:py-24 bg-[#FEF4E4]">
+      <section className="border-b border-[#0E1324]/10 py-16 md:py-24 bg-[#FEF4E4]">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
             <div className="lg:col-span-8 space-y-5">
               <div className="flex items-center">
                 <SratoLogo variant="full" tone="light" drawOnMount waveFlag className="w-[210px] h-auto" />
               </div>
-              <h1 className="font-display text-[clamp(2.4rem,4.6vw,3.9rem)] font-bold leading-[1.05] tracking-[-0.035em] text-[#0E1324]">
+              <h1 className="font-display text-[clamp(2.4rem,4.6vw,3.9rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#0E1324]">
                 Good ideas deserve exceptional execution.
               </h1>
             </div>
@@ -41,7 +41,7 @@ export function WorkPage() {
           <div
             role="tablist"
             aria-label="Filter portfolio projects"
-            className="mt-12 flex items-center gap-2 overflow-x-auto border-b border-[#EADBC3]"
+            className="mt-12 flex items-center gap-2 overflow-x-auto border-b border-[#0E1324]/10"
           >
             {PROJECT_CATEGORIES.map((category) => {
               const active = activeCategory === category;
@@ -72,7 +72,7 @@ export function WorkPage() {
         </div>
       </section>
 
-      <section className="py-16 md:py-24 border-b border-[#EADBC3] bg-white">
+      <section className="py-16 md:py-24 border-b border-[#0E1324]/10 bg-white">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-16">
             {filtered.map((project, index) => {
@@ -97,7 +97,7 @@ export function WorkPage() {
       <section className="py-20 bg-[#F4B938]">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
           <div className="space-y-2 max-w-xl">
-            <h2 className="font-display text-[28px] md:text-[34px] font-bold tracking-[-0.025em] text-[#0E1324]">
+            <h2 className="font-display text-[28px] md:text-[34px] font-medium tracking-[-0.02em] text-[#0E1324]">
               Have a project ready to stand out?
             </h2>
             <p className="text-[15.5px] text-[#0E1324]/80">

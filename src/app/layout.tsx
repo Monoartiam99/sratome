@@ -8,24 +8,26 @@ const FAVICON_DATA_URL =
 
 export const metadata: Metadata = {
   title: {
-    default: 'SRATO me — Websites, Apps, AI and Growth',
-    template: '%s | SRATO me',
+    default: 'Sratome — Websites, Apps, AI and Growth',
+    template: '%s | Sratome',
   },
   description:
-    'Hello world, we are SRATO me — a global digital growth agency crafting websites, mobile apps, AI creative, performance marketing, social media, and video production.',
+    'Hello world, we are Sratome — a global digital growth agency crafting websites, mobile apps, AI creative, performance marketing, social media, and video production.',
   icons: {
     icon: [{url: FAVICON_DATA_URL, type: 'image/svg+xml'}],
   },
   openGraph: {
-    title: 'SRATO me — Websites, Apps, AI and Growth',
+    title: 'Sratome — Websites, Apps, AI and Growth',
     description:
       'Websites, apps, AI creative, and performance marketing built for ambitious businesses worldwide.',
     type: 'website',
-    siteName: 'SRATO me',
+    siteName: 'Sratome',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SRATO me — Websites, Apps, AI and Growth',
+    site: '@Sratome',
+    creator: '@Sratome',
+    title: 'Sratome — Websites, Apps, AI and Growth',
     description:
       'Websites, apps, AI creative, and performance marketing built for ambitious businesses worldwide.',
   },
@@ -34,7 +36,9 @@ export const metadata: Metadata = {
 const JSON_LD = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'SRATO me',
+  name: 'Sratome',
+  email: 'sratome27@gmail.com',
+  sameAs: ['https://x.com/Sratome'],
   slogan: 'Websites, Apps, AI and Growth.',
   description:
     'A global digital agency combining technology, creativity and marketing to help businesses establish, manage and grow their digital presence.',

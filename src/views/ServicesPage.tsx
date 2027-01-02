@@ -10,14 +10,14 @@ import {Reveal} from '../components/Reveal';
 export function ServicesPage() {
   return (
     <div className="bg-[#FEF4E4]">
-      <section className="border-b border-[#EADBC3] py-16 md:py-24 bg-[#FEF4E4]">
+      <section className="border-b border-[#0E1324]/10 py-16 md:py-24 bg-[#FEF4E4]">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
             <div className="lg:col-span-8 space-y-5">
               <div className="flex items-center">
                 <SratoLogo variant="full" tone="light" drawOnMount waveFlag className="w-[210px] h-auto" />
               </div>
-              <h1 className="font-display text-[clamp(2.4rem,4.6vw,3.9rem)] font-bold leading-[1.05] tracking-[-0.035em] text-[#0E1324]">
+              <h1 className="font-display text-[clamp(2.4rem,4.6vw,3.9rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#0E1324]">
                 Six connected capabilities to establish and grow your brand.
               </h1>
             </div>
@@ -29,14 +29,14 @@ export function ServicesPage() {
             </div>
           </div>
 
-          <div className="mt-12 pt-8 border-t border-[#EADBC3] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div className="mt-12 pt-8 border-t border-[#0E1324]/10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
             {SERVICES.map((service) => (
               <a
                 key={service.id}
                 href={`#${service.slug}`}
                 className="group py-2 text-[13.5px] font-medium text-[#555C6E] hover:text-[#0E1324] transition-colors flex flex-col gap-1"
               >
-                <span className="font-display text-[12px] font-bold text-[#D9232E] tabular-nums">
+                <span className="font-display text-[12px] font-medium text-[#D9232E] tabular-nums">
                   {service.number}
                 </span>
                 <span className="group-hover:text-[#D9232E] transition-colors leading-snug">
@@ -48,7 +48,7 @@ export function ServicesPage() {
         </div>
       </section>
 
-      <div className="divide-y divide-[#EADBC3]">
+      <div className="divide-y divide-[#0E1324]/10">
         {SERVICES.map((service, index) => {
           const isReversed = index % 2 === 1;
           const isDark = service.surface === 'dark';
@@ -71,7 +71,7 @@ export function ServicesPage() {
                     <Reveal>
                       <div
                         className={`overflow-hidden border rounded-[8px] ${
-                          isDark ? 'border-white/10' : 'border-[#EADBC3]'
+                          isDark ? 'border-white/10' : 'border-[#0E1324]/10'
                         }`}
                       >
                         <ServiceVisual service={service} aspectClass="aspect-[4/3]" />
@@ -87,14 +87,14 @@ export function ServicesPage() {
                     <Reveal delayMs={60}>
                       <div className="space-y-4">
                         <span
-                          className={`font-display text-[13px] font-bold tabular-nums block ${
+                          className={`font-display text-[13px] font-medium tabular-nums block ${
                             isDark ? 'text-[#F4B938]' : 'text-[#D9232E]'
                           }`}
                         >
                           {service.number}. {service.shortTitle}
                         </span>
                         <h2
-                          className={`font-display text-[clamp(1.9rem,3.4vw,2.85rem)] font-bold leading-[1.08] tracking-[-0.03em] ${
+                          className={`font-display text-[clamp(1.9rem,3.4vw,2.85rem)] font-medium leading-[1.08] tracking-[-0.02em] ${
                             isDark ? 'text-white' : 'text-[#0E1324]'
                           }`}
                         >
@@ -112,7 +112,7 @@ export function ServicesPage() {
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-4">
                         <div>
                           <h3
-                            className={`font-display text-[13px] font-semibold uppercase tracking-[0.1em] mb-4 ${
+                            className={`font-display text-[13px] font-semibold mb-4 ${
                               isDark ? 'text-[#F4B938]' : 'text-[#0E1324]'
                             }`}
                           >
@@ -139,7 +139,7 @@ export function ServicesPage() {
 
                         <div>
                           <h3
-                            className={`font-display text-[13px] font-semibold uppercase tracking-[0.1em] mb-4 ${
+                            className={`font-display text-[13px] font-semibold mb-4 ${
                               isDark ? 'text-[#F4B938]' : 'text-[#0E1324]'
                             }`}
                           >
@@ -162,11 +162,11 @@ export function ServicesPage() {
 
                       <div
                         className={`pt-6 border-t ${
-                          isDark ? 'border-white/15' : 'border-[#EADBC3]'
+                          isDark ? 'border-white/15' : 'border-[#0E1324]/10'
                         }`}
                       >
                         <h3
-                          className={`font-display text-[13px] font-semibold uppercase tracking-[0.1em] mb-4 ${
+                          className={`font-display text-[13px] font-semibold mb-4 ${
                             isDark ? 'text-[#F4B938]' : 'text-[#0E1324]'
                           }`}
                         >

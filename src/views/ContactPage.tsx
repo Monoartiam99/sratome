@@ -2,7 +2,7 @@
 
 import React, {useEffect, useMemo, useState} from 'react';
 import {useSearchParams} from 'next/navigation';
-import {AlertCircle, CheckCircle2, Copy, Mail, Send} from 'lucide-react';
+import {AlertCircle, Check, CheckCircle2, Copy, Mail, Plus, Send} from 'lucide-react';
 import {z} from 'zod';
 import {SERVICES} from '../data/services';
 import {SITE_CONFIG} from '../data/siteConfig';
@@ -23,7 +23,7 @@ const contactFormSchema = z.object({
       (val) => val === '' || /^[+\d\s\-()]{6,40}$/.test(val),
       'Please enter a valid phone number or leave blank.',
     ),
-  service: z.string().trim().min(1, 'Please select a service.'),
+  service: z.string().trim().min(1, 'Please select at least one service.').max(400),
   budget: z.string().trim().min(1, 'Please select an estimated budget range.'),
   description: z
     .string()
@@ -60,11 +60,13 @@ const BUDGET_OPTIONS = [
 
 export function ContactPage() {
   const searchParams = useSearchParams();
-  const initialService = useMemo(() => {
+  const initialServices = useMemo(() => {
     const param = searchParams.get('service');
-    if (param && SERVICE_OPTIONS.includes(param)) return param;
-    return SERVICE_OPTIONS[0];
+    if (param && SERVICE_OPTIONS.includes(param)) return [param];
+    return [];
   }, [searchParams]);
+
+  const [selectedServices, setSelectedServices] = useState<string[]>(initialServices);
 
   const [values, setValues] = useState<FormValues>({
     fullName: '',
@@ -72,21 +74,47 @@ export function ContactPage() {
     email: '',
     country: '',
     phone: '',
-    service: initialService,
+    service: initialServices.join(', '),
     budget: '',
     description: '',
     companyWebsite: '',
   });
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [agreed, setAgreed] = useState(false);
+  const [agreedError, setAgreedError] = useState('');
   const [submitState, setSubmitState] = useState<SubmitState>({status: 'idle'});
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const param = searchParams.get('service');
     if (param && SERVICE_OPTIONS.includes(param)) {
-      setValues((prev) => ({...prev, service: param}));
+      setSelectedServices((prev) => (prev.includes(param) ? prev : [...prev, param]));
+      setValues((prev) => {
+        const list = prev.service
+          ? prev.service.split(', ').filter(Boolean)
+          : [];
+        if (list.includes(param)) return prev;
+        return {...prev, service: [...list, param].join(', ')};
+      });
     }
   }, [searchParams]);
+
+  const toggleService = (option: string) => {
+    setSelectedServices((prev) => {
+      const next = prev.includes(option)
+        ? prev.filter((item) => item !== option)
+        : [...prev, option];
+      setValues((v) => ({...v, service: next.join(', ')}));
+      return next;
+    });
+    if (errors.service) {
+      setErrors((prev) => {
+        const next = {...prev};
+        delete next.service;
+        return next;
+      });
+    }
+  };
 
   const updateField = <K extends keyof FormValues>(key: K, val: string) => {
     setValues((prev) => ({...prev, [key]: val}));
@@ -118,7 +146,7 @@ export function ContactPage() {
 
   const mailtoHref = useMemo(() => {
     const subject = encodeURIComponent(
-      `Project Inquiry — ${values.businessName || values.fullName || 'SRATO me'}`,
+      `Project Inquiry — ${values.businessName || values.fullName || 'Sratome'}`,
     );
     const body = encodeURIComponent(summaryText);
     return `mailto:${SITE_CONFIG.contact.email}?subject=${subject}&body=${body}`;
@@ -137,18 +165,24 @@ export function ContactPage() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrors({});
+    setAgreedError('');
     setSubmitState({status: 'idle'});
 
     const parsed = contactFormSchema.safeParse(values);
-    if (!parsed.success) {
+    if (!parsed.success || !agreed) {
       const fieldErrors: FieldErrors = {};
-      for (const issue of parsed.error.issues) {
-        const pathKey = issue.path[0] as keyof FormValues | undefined;
-        if (pathKey && !fieldErrors[pathKey]) {
-          fieldErrors[pathKey] = issue.message;
+      if (!parsed.success) {
+        for (const issue of parsed.error.issues) {
+          const pathKey = issue.path[0] as keyof FormValues | undefined;
+          if (pathKey && !fieldErrors[pathKey]) {
+            fieldErrors[pathKey] = issue.message;
+          }
         }
       }
       setErrors(fieldErrors);
+      if (!agreed) {
+        setAgreedError('Please agree to be contacted before submitting.');
+      }
       setSubmitState({
         status: 'error',
         message: 'Please review the highlighted fields before sending your brief.',
@@ -182,13 +216,16 @@ export function ContactPage() {
             payload.message ||
             'Your inquiry has been delivered to our team. We will respond with next steps shortly.',
         });
+        setSelectedServices([]);
+        setAgreed(false);
+        setAgreedError('');
         setValues({
           fullName: '',
           businessName: '',
           email: '',
           country: '',
           phone: '',
-          service: SERVICE_OPTIONS[0],
+          service: '',
           budget: '',
           description: '',
           companyWebsite: '',
@@ -226,17 +263,17 @@ export function ContactPage() {
   };
 
   const inputBase =
-    'w-full bg-white border px-4 py-3 text-[15px] text-[#0E1324] placeholder:text-[#8E93A2] rounded-[4px] transition-colors focus:border-[#D9232E] focus:outline-none min-h-[46px]';
+    'w-full bg-white border px-4 py-3 text-[15px] text-[#0E1324] placeholder:text-[#8E93A2] rounded-[8px] transition-colors focus:border-[#D9232E] focus:outline-none min-h-[46px]';
 
   return (
     <div className="bg-[#FEF4E4]">
-      <section className="border-b border-[#EADBC3] py-16 md:py-24">
+      <section className="border-b border-[#0E1324]/10 py-16 md:py-24">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <div className="max-w-3xl space-y-5">
             <div className="flex items-center">
               <SratoLogo variant="full" tone="light" drawOnMount waveFlag className="w-[210px] h-auto" />
             </div>
-            <h1 className="font-display text-[clamp(2.4rem,4.6vw,3.9rem)] font-bold leading-[1.05] tracking-[-0.035em] text-[#0E1324]">
+            <h1 className="font-display text-[clamp(2.4rem,4.6vw,3.9rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#0E1324]">
               Tell us what you&apos;re building.
             </h1>
             <p className="text-[17px] leading-[1.65] text-[#555C6E] max-w-[56ch]">
@@ -254,7 +291,7 @@ export function ContactPage() {
                 <form
                   onSubmit={handleSubmit}
                   noValidate
-                  className="space-y-7 border border-[#EADBC3] rounded-[8px] p-6 sm:p-8 md:p-11 bg-[#FFF9F0]"
+                  className="space-y-7 border border-[#0E1324]/10 rounded-[8px] p-6 sm:p-8 md:p-11 bg-[#FFF9F0]"
                 >
                   <div className="hidden" aria-hidden="true">
                     <label htmlFor="companyWebsite">Company Website</label>
@@ -285,7 +322,7 @@ export function ContactPage() {
                         value={values.fullName}
                         onChange={(e) => updateField('fullName', e.target.value)}
                         placeholder="Your full name"
-                        className={`${inputBase} ${errors.fullName ? 'border-red-600' : 'border-[#EADBC3]'}`}
+                        className={`${inputBase} ${errors.fullName ? 'border-red-600' : 'border-[#0E1324]/10'}`}
                       />
                       {errors.fullName && (
                         <p id="fullName-error" className="mt-1.5 text-[12.5px] text-red-700">
@@ -309,7 +346,7 @@ export function ContactPage() {
                         value={values.businessName}
                         onChange={(e) => updateField('businessName', e.target.value)}
                         placeholder="Company or brand name"
-                        className={`${inputBase} ${errors.businessName ? 'border-red-600' : 'border-[#EADBC3]'}`}
+                        className={`${inputBase} ${errors.businessName ? 'border-red-600' : 'border-[#0E1324]/10'}`}
                       />
                       {errors.businessName && (
                         <p id="businessName-error" className="mt-1.5 text-[12.5px] text-red-700">
@@ -335,7 +372,7 @@ export function ContactPage() {
                         value={values.email}
                         onChange={(e) => updateField('email', e.target.value)}
                         placeholder="you@company.com"
-                        className={`${inputBase} ${errors.email ? 'border-red-600' : 'border-[#EADBC3]'}`}
+                        className={`${inputBase} ${errors.email ? 'border-red-600' : 'border-[#0E1324]/10'}`}
                       />
                       {errors.email && (
                         <p id="email-error" className="mt-1.5 text-[12.5px] text-red-700">
@@ -359,7 +396,7 @@ export function ContactPage() {
                         value={values.country}
                         onChange={(e) => updateField('country', e.target.value)}
                         placeholder="United Kingdom, India, USA..."
-                        className={`${inputBase} ${errors.country ? 'border-red-600' : 'border-[#EADBC3]'}`}
+                        className={`${inputBase} ${errors.country ? 'border-red-600' : 'border-[#0E1324]/10'}`}
                       />
                       {errors.country && (
                         <p id="country-error" className="mt-1.5 text-[12.5px] text-red-700">
@@ -384,7 +421,7 @@ export function ContactPage() {
                         value={values.phone}
                         onChange={(e) => updateField('phone', e.target.value)}
                         placeholder="+1 555 000 0000"
-                        className={`${inputBase} ${errors.phone ? 'border-red-600' : 'border-[#EADBC3]'}`}
+                        className={`${inputBase} ${errors.phone ? 'border-red-600' : 'border-[#0E1324]/10'}`}
                       />
                       {errors.phone && (
                         <p id="phone-error" className="mt-1.5 text-[12.5px] text-red-700">
@@ -405,7 +442,7 @@ export function ContactPage() {
                         aria-describedby={errors.budget ? 'budget-error' : undefined}
                         value={values.budget}
                         onChange={(e) => updateField('budget', e.target.value)}
-                        className={`${inputBase} ${errors.budget ? 'border-red-600' : 'border-[#EADBC3]'}`}
+                        className={`${inputBase} ${errors.budget ? 'border-red-600' : 'border-[#0E1324]/10'}`}
                       >
                         <option value="">Select a range</option>
                         {BUDGET_OPTIONS.map((option) => (
@@ -423,25 +460,53 @@ export function ContactPage() {
                   </div>
 
                   <div>
-                    <label htmlFor="service" className="block text-[13.5px] font-medium text-[#0E1324] mb-2">
-                      Service interested in <span className="text-[#D9232E]">*</span>
-                    </label>
-                    <select
-                      id="service"
-                      name="service"
-                      required
+                    <div className="flex items-center justify-between gap-2 mb-2.5">
+                      <span
+                        id="service-label"
+                        className="block text-[13.5px] font-medium text-[#0E1324]"
+                      >
+                        Services interested in <span className="text-[#D9232E]">*</span>
+                      </span>
+                      <span className="text-[12.5px] text-[#555C6E] tabular-nums">
+                        {selectedServices.length > 0
+                          ? `${selectedServices.length} selected`
+                          : 'Select one or more'}
+                      </span>
+                    </div>
+                    <input type="hidden" name="service" value={values.service} />
+                    <div
+                      role="group"
+                      aria-labelledby="service-label"
                       aria-invalid={Boolean(errors.service)}
                       aria-describedby={errors.service ? 'service-error' : undefined}
-                      value={values.service}
-                      onChange={(e) => updateField('service', e.target.value)}
-                      className={`${inputBase} ${errors.service ? 'border-red-600' : 'border-[#EADBC3]'}`}
+                      className="flex flex-wrap gap-2"
                     >
-                      {SERVICE_OPTIONS.map((option) => (
-                        <option key={option} value={option}>
-                          {option}
-                        </option>
-                      ))}
-                    </select>
+                      {SERVICE_OPTIONS.map((option) => {
+                        const active = selectedServices.includes(option);
+                        return (
+                          <button
+                            key={option}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => toggleService(option)}
+                            className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-[13.5px] font-medium rounded-[8px] border transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] cursor-pointer min-h-[38px] ${
+                              active
+                                ? 'bg-[#D9232E] border-[#D9232E] text-white'
+                                : errors.service
+                                  ? 'bg-white border-red-400 text-[#0E1324] hover:border-[#D9232E]'
+                                  : 'bg-white border-[#0E1324]/10 text-[#0E1324] hover:border-[#0E1324]/40 hover:bg-[#FFF9F0]'
+                            }`}
+                          >
+                            {active ? (
+                              <Check className="w-3.5 h-3.5 shrink-0" strokeWidth={2} />
+                            ) : (
+                              <Plus className="w-3.5 h-3.5 shrink-0 text-[#555C6E]" strokeWidth={1.75} />
+                            )}
+                            <span>{option}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
                     {errors.service && (
                       <p id="service-error" className="mt-1.5 text-[12.5px] text-red-700">
                         {errors.service}
@@ -463,8 +528,8 @@ export function ContactPage() {
                       value={values.description}
                       onChange={(e) => updateField('description', e.target.value)}
                       placeholder="Outline your goals, key deliverables, timeline, and any references."
-                      className={`w-full bg-white border px-4 py-3 text-[15px] text-[#0E1324] placeholder:text-[#8E93A2] rounded-[4px] transition-colors focus:border-[#D9232E] focus:outline-none resize-y ${
-                        errors.description ? 'border-red-600' : 'border-[#EADBC3]'
+                      className={`w-full bg-white border px-4 py-3 text-[15px] text-[#0E1324] placeholder:text-[#8E93A2] rounded-[8px] transition-colors focus:border-[#D9232E] focus:outline-none resize-y ${
+                        errors.description ? 'border-red-600' : 'border-[#0E1324]/10'
                       }`}
                     />
                     {errors.description && (
@@ -509,7 +574,7 @@ export function ContactPage() {
                       <div className="flex flex-wrap gap-3 pt-1">
                         <a
                           href={mailtoHref}
-                          className="inline-flex items-center gap-2 px-4 py-2.5 text-[13px] font-medium bg-[#0E1324] text-[#FEF4E4] rounded-[4px] hover:bg-[#1E2640] transition-colors"
+                          className="inline-flex items-center gap-2 px-4 py-2.5 text-[13px] font-medium bg-[#0E1324] text-[#FEF4E4] rounded-[8px] hover:bg-[#1E2640] transition-colors"
                         >
                           <Mail className="w-4 h-4" />
                           Open Email Draft
@@ -517,7 +582,7 @@ export function ContactPage() {
                         <button
                           type="button"
                           onClick={handleCopySummary}
-                          className="inline-flex items-center gap-2 px-4 py-2.5 text-[13px] font-medium bg-white text-[#0E1324] border border-[#EADBC3] rounded-[4px] hover:border-[#0E1324] transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-2 px-4 py-2.5 text-[13px] font-medium bg-white text-[#0E1324] border border-[#0E1324]/10 rounded-[8px] hover:border-[#0E1324] transition-colors cursor-pointer"
                         >
                           <Copy className="w-4 h-4" />
                           {copied ? 'Copied Summary' : 'Copy Inquiry Summary'}
@@ -538,6 +603,58 @@ export function ContactPage() {
                       </div>
                     </div>
                   )}
+
+                  <div>
+                    <label
+                      htmlFor="contact-consent"
+                      className="flex items-start gap-3 cursor-pointer select-none group"
+                    >
+                      <button
+                        id="contact-consent"
+                        type="button"
+                        role="checkbox"
+                        aria-checked={agreed}
+                        aria-invalid={Boolean(agreedError)}
+                        aria-describedby={agreedError ? 'consent-error' : undefined}
+                        onClick={() => {
+                          setAgreed((prev) => !prev);
+                          if (agreedError) setAgreedError('');
+                        }}
+                        className={`t-check mt-0.5 w-5 h-5 shrink-0 rounded-[6px] border flex items-center justify-center cursor-pointer ${
+                          agreed
+                            ? 'bg-[#D9232E] border-[#D9232E] text-white'
+                            : agreedError
+                              ? 'bg-white border-red-600'
+                              : 'bg-white border-[#0E1324]/25 group-hover:border-[#D9232E]'
+                        }`}
+                      >
+                        <svg
+                          width="12"
+                          height="12"
+                          viewBox="0 0 12 12"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M2 6.2L4.8 9L10 3"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </button>
+                      <span className="text-[14px] leading-snug text-[#0E1324]">
+                        I agree to be contacted by Sratome about this request.{' '}
+                        <span className="text-[#D9232E]">*</span>
+                      </span>
+                    </label>
+                    {agreedError && (
+                      <p id="consent-error" className="mt-1.5 ml-8 text-[12.5px] text-red-700">
+                        {agreedError}
+                      </p>
+                    )}
+                  </div>
 
                   <div className="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <ActionButton
@@ -571,14 +688,14 @@ export function ContactPage() {
                 </p>
               </div>
 
-              <div className="border border-[#EADBC3] bg-[#FEF4E4] rounded-[8px] p-8 space-y-6">
+              <div className="border border-[#0E1324]/10 bg-[#FEF4E4] rounded-[8px] p-8 space-y-6">
                 <h2 className="font-display text-[20px] font-semibold text-[#0E1324]">
                   Direct Contact Details
                 </h2>
 
                 <div className="space-y-5 text-[14.5px]">
                   <div>
-                    <p className="text-[12px] text-[#555C6E] uppercase tracking-[0.08em] mb-1">
+                    <p className="text-[12px] text-[#555C6E] mb-1">
                       Email
                     </p>
                     <a
@@ -590,7 +707,7 @@ export function ContactPage() {
                   </div>
 
                   <div>
-                    <p className="text-[12px] text-[#555C6E] uppercase tracking-[0.08em] mb-1">
+                    <p className="text-[12px] text-[#555C6E] mb-1">
                       Phone
                     </p>
                     <p className="font-medium text-[#0E1324] tabular-nums">
@@ -599,7 +716,21 @@ export function ContactPage() {
                   </div>
 
                   <div>
-                    <p className="text-[12px] text-[#555C6E] uppercase tracking-[0.08em] mb-1">
+                    <p className="text-[12px] text-[#555C6E] mb-1">
+                      X / Twitter
+                    </p>
+                    <a
+                      href="https://x.com/Sratome"
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="font-medium text-[#0E1324] hover:text-[#D9232E] transition-colors"
+                    >
+                      @Sratome
+                    </a>
+                  </div>
+
+                  <div>
+                    <p className="text-[12px] text-[#555C6E] mb-1">
                       Location
                     </p>
                     <p className="text-[#0E1324]">{SITE_CONFIG.contact.location}</p>

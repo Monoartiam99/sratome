@@ -32,7 +32,7 @@ export const SERVICES: ServiceItem[] = [
     title: 'Digital Development',
     shortTitle: 'Web & Platforms',
     summary:
-      'Fast, dependable websites, corporate platforms, and e-commerce builds engineered for clarity, maintainability, and business conversion.',
+      'Fast, high-converting websites built to scale with your business.',
     description:
       'We architect and build digital foundations that represent your business with precision. Every website is designed with editorial structure, responsive behavior across every screen, clean technical foundations, and ongoing stewardship after launch.',
     deliverables: [
@@ -67,7 +67,7 @@ export const SERVICES: ServiceItem[] = [
     title: 'Mobile Applications',
     shortTitle: 'iOS & Android',
     summary:
-      'Intuitive Android, iOS, and custom business applications connecting refined product design with dependable backend engineering.',
+      'Sleek iOS and Android apps built for real daily use.',
     description:
       'Whether launching a customer-facing mobile product or digitizing internal operations, we translate complex requirements into fluid, reliable native and cross-platform mobile software backed by scalable APIs.',
     deliverables: [
@@ -102,7 +102,7 @@ export const SERVICES: ServiceItem[] = [
     title: 'AI Creative & Advertising',
     shortTitle: 'AI Creative',
     summary:
-      'Intelligent creative workflows combining human art direction with AI-assisted production to accelerate concepting and campaign testing.',
+      'Faster ad concepts and visuals driven by art direction and AI.',
     description:
       'We integrate modern AI production tools into disciplined creative direction—enabling faster visual exploration, tailored ad variations across formats, and systematic creative iteration without sacrificing brand taste.',
     deliverables: [
@@ -136,7 +136,7 @@ export const SERVICES: ServiceItem[] = [
     title: 'Performance Marketing',
     shortTitle: 'Paid Growth',
     summary:
-      'Structured Facebook and Instagram advertising campaigns focused on qualified leads, retargeting discipline, and clear reporting.',
+      'Paid social campaigns focused on real leads and clear ROI.',
     description:
       'Advertising only creates value when strategy, creative quality, and measurement work together. We plan, launch, test, and refine paid social campaigns built around commercial objectives rather than vanity impressions.',
     deliverables: [
@@ -170,7 +170,7 @@ export const SERVICES: ServiceItem[] = [
     title: 'Social Media Management',
     shortTitle: 'Social Media',
     summary:
-      'Consistent editorial planning, publishing, and brand presence across Instagram, Facebook, and LinkedIn.',
+      'Consistent content and voice across Instagram, Facebook, and LinkedIn.',
     description:
       'We bring order, visual consistency, and strategic intent to your social channels—turning scattered posting into a reliable publishing rhythm that builds brand familiarity and supports sales conversations.',
     deliverables: [
@@ -205,7 +205,7 @@ export const SERVICES: ServiceItem[] = [
     title: 'Creative Production',
     shortTitle: 'Video & Design',
     summary:
-      'Sharp video editing, short-form reels, promotional films, graphic design, thumbnails, and cohesive brand visuals.',
+      'Scroll-stopping reels, video edits, and sharp brand visuals.',
     description:
       'Great strategy falls flat without strong craft. Our creative production capability delivers polished motion editing and clean graphic systems tailored to capture attention naturally across websites, ads, and social feeds.',
     deliverables: [

@@ -10,10 +10,10 @@ export function NotFoundPage() {
         <div className="flex items-center mb-8">
           <SratoLogo variant="full" tone="light" showTagline drawOnMount waveFlag className="w-[260px] h-auto" />
         </div>
-        <p className="font-display text-[13px] font-bold text-[#D9232E] tabular-nums mb-3">
+        <p className="font-display text-[13px] font-medium text-[#D9232E] tabular-nums mb-3">
           404 · Not Found
         </p>
-        <h1 className="font-display text-[clamp(2.2rem,4.2vw,3.5rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#0E1324] mb-4 max-w-xl">
+        <h1 className="font-display text-[clamp(2.2rem,4.2vw,3.5rem)] font-medium leading-[1.06] tracking-[-0.02em] text-[#0E1324] mb-4 max-w-xl">
           This page doesn&apos;t exist.
         </h1>
         <p className="text-[16px] leading-[1.65] text-[#555C6E] mb-8 max-w-[46ch]">

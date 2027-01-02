@@ -4,7 +4,12 @@
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
 
-  /* SRATO me unified brand palette */
+  /* Sratome 60-30-10 color rule */
+  --color-dominant: #fef4e4;      /* 60% — warm cream canvas */
+  --color-secondary: #0e1324;     /* 30% — ink navy structure & type */
+  --color-accent: #d9232e;        /* 10% — crimson CTAs, selections & focus */
+
+  /* Sratome unified brand palette */
   --color-brand-cream: #fef4e4;
   --color-brand-cream-soft: #fff9f0;
   --color-brand-white: #ffffff;
@@ -16,6 +21,33 @@
   --color-brand-orange: #f95a2c;
   --color-brand-gold: #f4b938;
   --color-brand-border: #eadbc3;
+
+  /* 8-point spacing grid tokens */
+  --space-1: 0.5rem;   /*  8px */
+  --space-2: 1rem;     /* 16px */
+  --space-3: 1.5rem;   /* 24px */
+  --space-4: 2rem;     /* 32px */
+  --space-5: 2.5rem;   /* 40px */
+  --space-6: 3rem;     /* 48px */
+  --space-8: 4rem;     /* 64px */
+  --space-10: 5rem;    /* 80px */
+  --space-12: 6rem;    /* 96px */
+  --space-16: 8rem;    /* 128px */
+
+  /* Modular type scale (Major Third 1.250 from 16px base) */
+  --text-xs: 0.75rem;                                /* 12px */
+  --text-sm: 0.875rem;                               /* 14px */
+  --text-base: 1rem;                                 /* 16px */
+  --text-lg: 1.25rem;                                /* 20px */
+  --text-xl: 1.563rem;                               /* 25px */
+  --text-2xl: 1.953rem;                              /* 31.25px */
+  --text-3xl: 2.441rem;                              /* 39px */
+  --text-4xl: 3.052rem;                              /* 48.8px */
+  --text-display: clamp(2.441rem, 4.5vw, 3.815rem);  /* 39px -> 61px */
+
+  --leading-tight: 1.08;
+  --leading-snug: 1.25;
+  --leading-body: 1.6;
 }
 
 @layer base {
@@ -63,7 +95,15 @@
     .srato-tagline-enter,
     .loader-bar-fill,
     .loader-exit,
-    .hero-float-slow {
+    .hero-float-slow,
+    .cta-line-rise,
+    .cta-rule-draw,
+    .svc-icon-digital-development,
+    .svc-icon-mobile-applications,
+    .svc-icon-ai-creative-advertising,
+    .svc-icon-performance-marketing,
+    .svc-icon-social-media-management,
+    .svc-icon-creative-production {
       animation: none !important;
       stroke-dashoffset: 0 !important;
       opacity: 1 !important;
@@ -72,18 +112,429 @@
   }
 }
 
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* GPU-only micro-interactions (8-point rhythm, unified ease) */
+.micro-card {
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .micro-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.micro-link {
+  position: relative;
+}
+
+.micro-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.micro-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.micro-icon {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.micro-icon:hover,
+.micro-icon:focus-visible {
+  transform: scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .micro-card,
+  .micro-link::after,
+  .micro-icon {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
 .reveal-item {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(10px);
   transition:
-    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
 .reveal-item.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Superalign-inspired single-line CTA reveal (triggered by parent .reveal-item.is-visible) */
+.cta-line-rise {
+  opacity: 0;
+  transform: translateY(100%);
+  transition:
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cta-rule-draw {
+  transform: scaleX(0);
+  transition: transform 0.75s 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-item.is-visible .cta-line-rise {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-item.is-visible .cta-rule-draw {
+  transform: scaleX(1);
+}
+
+/* =========================================================
+   Transitions.dev recipes (Jakub Antalik, MIT/free recipes)
+   - Accordion expand (grid-template-rows 0fr <-> 1fr)
+   - Button press and hover (fast in, slow out, tactile dip)
+   - Learn more hover (chevron shifts and opens on hover)
+   ========================================================= */
+:root {
+  --acc-expand: 250ms;
+  --acc-collapse: 250ms;
+  --acc-chevron: 250ms;
+  --acc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --press-hover-in: 120ms;
+  --press-hover-out: 200ms;
+  --press-dur: 80ms;
+  --press-release: 150ms;
+  --press-scale: 0.97;
+  --press-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --learn-shift: 2px;
+  --learn-spread: 8deg;
+  --learn-in: 300ms;
+  --learn-out: 300ms;
+  --learn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Accordion */
+.t-acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--acc-collapse) var(--acc-ease);
+}
+.t-acc[data-open="true"] .t-acc-panel {
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--acc-expand) var(--acc-ease);
+}
+.t-acc-panel-inner {
+  overflow: hidden;
+  opacity: 0;
+  filter: blur(2px);
+  transition:
+    opacity var(--acc-collapse) var(--acc-ease),
+    filter var(--acc-collapse) var(--acc-ease);
+}
+.t-acc[data-open="true"] .t-acc-panel-inner {
+  opacity: 1;
+  filter: blur(0);
+  transition:
+    opacity var(--acc-expand) var(--acc-ease),
+    filter var(--acc-expand) var(--acc-ease);
+}
+.t-acc-chevron {
+  display: inline-flex;
+  transform: scaleY(1);
+  transform-origin: center;
+  transition: transform var(--acc-chevron) var(--acc-ease);
+}
+.t-acc-chevron path {
+  vector-effect: non-scaling-stroke;
+}
+.t-acc[data-open="true"] .t-acc-chevron {
+  transform: scaleY(-1);
+}
+
+/* Button press and hover */
+.t-press {
+  transition:
+    scale var(--press-release) var(--press-ease),
+    background-color var(--press-hover-out) ease,
+    border-color var(--press-hover-out) ease,
+    color var(--press-hover-out) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .t-press:hover {
+    transition-duration:
+      var(--press-release),
+      var(--press-hover-in),
+      var(--press-hover-in),
+      var(--press-hover-in);
+  }
+}
+.t-press:active {
+  scale: var(--press-scale);
+  transition-duration:
+    var(--press-dur),
+    var(--press-hover-in),
+    var(--press-hover-in),
+    var(--press-hover-in);
+}
+
+/* Learn more hover */
+.t-learn-chevron {
+  display: inline-flex;
+  transform: translateX(0);
+  transition: transform var(--learn-out) var(--learn-ease);
+}
+.t-learn-arm {
+  transform-box: view-box;
+  transform-origin: 10px 8px;
+  vector-effect: non-scaling-stroke;
+  transition: transform var(--learn-out) var(--learn-ease);
+}
+.t-learn:hover .t-learn-chevron {
+  transform: translateX(var(--learn-shift));
+  transition-duration: var(--learn-in);
+}
+.t-learn:hover .t-learn-arm {
+  transition-duration: var(--learn-in);
+}
+.t-learn:hover .t-learn-arm-top {
+  transform: rotate(var(--learn-spread));
+}
+.t-learn:hover .t-learn-arm-bot {
+  transform: rotate(calc(var(--learn-spread) * -1));
+}
+
+/* Transitions.dev — Checkbox check stroke-draw */
+.t-check {
+  transition:
+    background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.t-check svg path {
+  stroke-dasharray: 15;
+  stroke-dashoffset: 15;
+  transition: stroke-dashoffset 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.t-check[aria-checked="true"] svg path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-acc-panel,
+  .t-acc-panel-inner,
+  .t-acc-chevron,
+  .t-learn-chevron,
+  .t-learn-arm,
+  .t-check,
+  .t-check svg path {
+    transition: none !important;
+  }
+  .t-press:active {
+    scale: none;
+  }
+  .t-skel-bar {
+    animation: none !important;
+  }
+}
+
+/* Transitions.dev — Skeleton loader pulse for pending content */
+@keyframes t-skel-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.t-skel-bar {
+  background-color: rgba(14, 19, 36, 0.08);
+  animation: t-skel-pulse 1.6s ease-in-out infinite;
+}
+
+/* =========================================================
+   Rare Achievement Unlocked toast (Xbox One rare popup style)
+   ========================================================= */
+@keyframes rareAchPop {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.72);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rareAchSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.rare-ach-pill {
+  max-width: 56px;
+  height: 56px;
+  padding: 0;
+  animation: rareAchPop 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition:
+    max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rare-ach-pill.is-expanded {
+  max-width: 410px;
+}
+
+.rare-ach-pill.is-logo {
+  border-color: rgba(244, 185, 56, 0.55);
+}
+
+.rare-ach-pill.is-exiting {
+  max-width: 56px;
+  opacity: 0;
+  transform: translateY(10px) scale(0.84);
+}
+
+.rare-ach-badge {
+  transition:
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rare-ach-icon-diamond {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  transition:
+    opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rare-ach-icon-diamond.is-hidden {
+  opacity: 0;
+  transform: scale(0.45) rotate(-25deg);
+}
+
+.rare-ach-icon-s {
+  opacity: 0;
+  transform: scale(0.5) rotate(12deg);
+  transition:
+    opacity 0.3s 0.08s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.38s 0.08s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rare-ach-icon-s.is-shown {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.rare-ach-text {
+  opacity: 0;
+  min-width: 260px;
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rare-ach-pill.is-expanded .rare-ach-text {
+  opacity: 1;
+  transition-delay: 0.14s;
+}
+
+.rare-ach-pill.is-exiting .rare-ach-text {
+  opacity: 0;
+  transition-delay: 0s;
+  transition-duration: 0.12s;
+}
+
+.rare-ach-slide {
+  transform: translateY(0);
+  opacity: 1;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rare-ach-slide.is-swiped-up {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+.rare-ach-slide-next {
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  right: 1.5rem;
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+.rare-ach-slide-next.is-in {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.rare-ach-shimmer {
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.22),
+    transparent
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.rare-ach-pill.is-expanded .rare-ach-shimmer {
+  animation: rareAchSweep 0.9s 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rare-ach-pill {
+    animation: none !important;
+    transition: none !important;
+    max-width: 390px;
+  }
+  .rare-ach-text {
+    transition: none !important;
+    opacity: 1;
+  }
+  .rare-ach-shimmer {
+    display: none;
+  }
 }
 
 .nav-link-underline {
@@ -100,7 +551,7 @@
   background-color: #d9232e;
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-link-underline:hover::after,
@@ -110,7 +561,7 @@
 }
 
 /* =========================================================
-   Hand-coded SVG SRATO me Logo Choreography
+   Hand-coded SVG Sratome Logo Choreography
    Used consistently across Preloader, Header, Hero, and Footer
    ========================================================= */
 @keyframes sratoPathDraw {
@@ -206,6 +657,20 @@
   animation: sratoPathDraw 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+@keyframes sratoLaneFade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.srato-lane-fade {
+  opacity: 0;
+  animation: sratoLaneFade 0.45s 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 .srato-pole-rise {
   transform-box: fill-box;
   transform-origin: center bottom;
@@ -223,44 +688,79 @@
 .srato-flag-wave {
   transform-box: fill-box;
   transform-origin: left center;
-  animation: sratoFlagWave 2.4s ease-in-out infinite;
 }
 
 .srato-flag-wave-delayed {
   transform-box: fill-box;
   transform-origin: left center;
-  animation: sratoFlagWave 2.4s 1.25s ease-in-out infinite;
 }
 
 .srato-word-enter {
   opacity: 0;
-  animation: sratoWordEnter 0.55s 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: sratoWordEnter 0.48s 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .srato-me-stamp {
   transform-box: fill-box;
   transform-origin: center center;
   opacity: 0;
-  animation: sratoMeStamp 0.48s 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: sratoMeStamp 0.42s 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .srato-tagline-enter {
   opacity: 0;
-  animation: sratoTaglineEnter 0.5s 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: sratoTaglineEnter 0.45s 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Header logo subtle hover boost */
+/* Header logo interactive hover choreography (plays only on hover, zero idle loop) */
+@keyframes sratoFlagHoverWave {
+  0%,
+  100% {
+    transform: rotate(0deg) skewY(0deg) scaleX(1);
+  }
+  25% {
+    transform: rotate(9deg) skewY(-8deg) scaleX(1.04);
+  }
+  50% {
+    transform: rotate(-5deg) skewY(5deg) scaleX(0.96);
+  }
+  75% {
+    transform: rotate(6deg) skewY(-5deg) scaleX(1.02);
+  }
+}
+
+@keyframes sratoMeHoverBounce {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  35% {
+    transform: scale(1.1) rotate(-4deg);
+  }
+  65% {
+    transform: scale(0.97) rotate(2deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
 .srato-header-logo:hover .srato-flag-wave,
 .srato-header-logo:hover .srato-flag-wave-delayed {
-  animation-duration: 0.9s;
+  animation: sratoFlagHoverWave 0.85s ease-in-out infinite;
+}
+
+.srato-header-logo:hover .srato-me-inner {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: sratoMeHoverBounce 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .srato-header-logo:hover .srato-logo-mark {
-  transform: translateY(-1px);
+  transform: translateY(-2px) scale(1.03);
 }
 
 .srato-logo-mark {
-  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Preloader chrome */
@@ -325,4 +825,136 @@
 
 .marquee-track:hover {
   animation-play-state: paused;
+}
+
+/* =========================================================
+   Service Icon Hover Choreography ("What we do" cards)
+   Unique GPU-only transform animation per discipline,
+   triggered solely on .group:hover (no perpetual idle loops)
+   ========================================================= */
+@keyframes svcIconCodeSnap {
+  0% {
+    transform: scaleX(1) scaleY(1);
+  }
+  32% {
+    transform: scaleX(1.16) scaleY(0.94);
+  }
+  64% {
+    transform: scaleX(0.96) scaleY(1.03);
+  }
+  100% {
+    transform: scaleX(1) scaleY(1);
+  }
+}
+
+@keyframes svcIconPhoneHaptic {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  20% {
+    transform: translateY(-2px) rotate(-8deg);
+  }
+  44% {
+    transform: translateY(-2px) rotate(8deg);
+  }
+  68% {
+    transform: translateY(-1px) rotate(-4deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes svcIconSparkTwinkle {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  38% {
+    transform: scale(1.22) rotate(18deg);
+  }
+  70% {
+    transform: scale(1.06) rotate(-4deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes svcIconTrendSurge {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  40% {
+    transform: translate(2px, -3px) scale(1.12);
+  }
+  74% {
+    transform: translate(1px, -1px) scale(1.03);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes svcIconShareBounce {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  24% {
+    transform: scale(0.88) rotate(0deg);
+  }
+  58% {
+    transform: scale(1.18) rotate(-8deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes svcIconClapSnap {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  34% {
+    transform: translateY(-1px) rotate(-12deg);
+  }
+  62% {
+    transform: translateY(0) rotate(3deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.svc-icon-digital-development,
+.svc-icon-mobile-applications,
+.svc-icon-ai-creative-advertising,
+.svc-icon-performance-marketing,
+.svc-icon-social-media-management,
+.svc-icon-creative-production {
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.group:hover .svc-icon-digital-development {
+  animation: svcIconCodeSnap 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .svc-icon-mobile-applications {
+  animation: svcIconPhoneHaptic 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .svc-icon-ai-creative-advertising {
+  animation: svcIconSparkTwinkle 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .svc-icon-performance-marketing {
+  animation: svcIconTrendSurge 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .svc-icon-social-media-management {
+  animation: svcIconShareBounce 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .svc-icon-creative-production {
+  animation: svcIconClapSnap 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }

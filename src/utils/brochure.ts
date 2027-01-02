@@ -20,7 +20,7 @@ export function downloadAgencyBrochure() {
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>SRATO me — Agency Brochure</title>
+  <title>Sratome — Agency Brochure</title>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:#fef4e4; color:#0e1324; margin:0; padding:48px 24px; }
     .sheet { max-width:780px; margin:0 auto; background:#ffffff; border:1px solid #eadbc3; padding:48px; }
@@ -49,8 +49,9 @@ export function downloadAgencyBrochure() {
     ${serviceRows}
     <div style="margin-top:32px;padding:24px;background:#fef4e4;border:1px solid #eadbc3;">
       <p style="margin:0 0 6px;font-size:14px;"><strong>Email:</strong> ${SITE_CONFIG.contact.email}</p>
+      <p style="margin:0 0 6px;font-size:14px;"><strong>X / Twitter:</strong> <a href="https://x.com/Sratome" style="color:#0e1324;">@Sratome</a></p>
       <p style="margin:0 0 6px;font-size:14px;"><strong>Phone:</strong> ${SITE_CONFIG.contact.phone}</p>
-      <p style="margin:0;font-size:13px;color:#555c6e;">Contact details are configurable placeholders — update in src/data/siteConfig.ts.</p>
+      <p style="margin:0;font-size:13px;color:#555c6e;">Reach us directly for websites, apps, AI creative, and growth.</p>
     </div>
   </div>
 </body>
@@ -60,7 +61,7 @@ export function downloadAgencyBrochure() {
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = url;
-  anchor.download = 'SRATO-me-Agency-Brochure.html';
+  anchor.download = 'Sratome-Agency-Brochure.html';
   document.body.appendChild(anchor);
   anchor.click();
   document.body.removeChild(anchor);

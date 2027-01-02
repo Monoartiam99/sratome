@@ -1,5 +1,5 @@
 export const SITE_CONFIG = {
-  brandName: 'SRATO me',
+  brandName: 'Sratome',
   wordmarkPrimary: 'SRATO',
   wordmarkSecondary: 'me',
   tagline: 'Websites, Apps, AI and Growth.',
@@ -8,8 +8,8 @@ export const SITE_CONFIG = {
   copyrightYear: 2027,
   // Configurable business contact placeholders — replace with verified agency details
   contact: {
-    email: 'hello@stratome.example',
-    emailLabel: 'hello@stratome.example (Configurable Placeholder)',
+    email: 'sratome27@gmail.com',
+    emailLabel: 'sratome27@gmail.com',
     phone: '+00 000 000 0000',
     phoneLabel: 'Phone placeholder — update in siteConfig.ts',
     location: 'Global Remote Studio — Location Placeholder',
@@ -21,7 +21,7 @@ export const SITE_CONFIG = {
     {label: 'LinkedIn', handle: 'linkedin.com/company/srato-me', href: ''},
     {label: 'Instagram', handle: '@srato.me', href: ''},
     {label: 'Facebook', handle: 'facebook.com/stratome', href: ''},
-    {label: 'X / Twitter', handle: '@srato_me', href: ''},
+    {label: 'X / Twitter', handle: '@Sratome', href: 'https://x.com/Sratome'},
   ],
 };
 
@@ -38,7 +38,7 @@ export const TESTIMONIAL_PLACEHOLDERS: TestimonialSlot[] = [
     id: 'slot-1',
     label: 'Client Testimonial Slot 01',
     prompt:
-      'Reserved for a verified quote describing the business challenge, how SRATO me approached the engagement, and the observed outcome.',
+      'Reserved for a verified quote describing the business challenge, how Sratome approached the engagement, and the observed outcome.',
     attributionPlaceholder: 'Client Name · Role · Company',
     engagementType: 'Website & Digital Presence',
   },
@@ -108,7 +108,7 @@ export interface FaqItem {
 export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'faq-services',
-    question: 'What services does SRATO me provide?',
+    question: 'What services does Sratome provide?',
     answer:
       'We operate across six connected capabilities: Digital Development (websites, e-commerce, and technical management), Mobile Applications (Android, iOS, and custom business apps), AI Creative & Advertising, Performance Marketing (Facebook and Instagram advertising), Social Media Management, and Creative Production (video editing, reels, and graphic design).',
   },
@@ -140,7 +140,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-international',
     question: 'Do you work with international clients?',
     answer:
-      'Yes. SRATO me is structured as a global digital agency collaborating remotely with startups, growing businesses, e-commerce brands, and established organizations across international markets and time zones.',
+      'Yes. Sratome is structured as a global digital agency collaborating remotely with startups, growing businesses, e-commerce brands, and established organizations across international markets and time zones.',
   },
   {
     id: 'faq-quotation',

@@ -68,7 +68,7 @@ export const PROJECTS: ProjectItem[] = [
       'Editorial product detail templates',
     ],
     resultsNote:
-      'This is a self-initiated concept project created to illustrate SRATO me design standards. Verified commercial metrics are published only for actual commissioned client work.',
+      'This is a self-initiated concept project created to illustrate Sratome design standards. Verified commercial metrics are published only for actual commissioned client work.',
     visualType: 'photo-arch',
     imageSrc: '/images/portfolio_showcase_arch_1798630566506.jpg',
     imageAlt: 'Minimalist white concrete gallery interior displaying sculptural ceramic vessels and brushed aluminum tables',

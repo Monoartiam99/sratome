@@ -1,6 +1,6 @@
 'use client';
 
-import React, {useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {SratoLogo} from './SratoLogo';
 
 interface BrandPreloaderProps {
@@ -14,6 +14,25 @@ interface BrandPreloaderProps {
  */
 export function BrandPreloader({onComplete}: BrandPreloaderProps) {
   const [phase, setPhase] = useState<'loading' | 'exiting' | 'done'>('loading');
+  const timersRef = useRef<number[]>([]);
+  const finishedRef = useRef(false);
+
+  const clearTimers = useCallback(() => {
+    timersRef.current.forEach((id) => window.clearTimeout(id));
+    timersRef.current = [];
+  }, []);
+
+  const startExit = useCallback(() => {
+    if (finishedRef.current) return;
+    finishedRef.current = true;
+    clearTimers();
+    setPhase('exiting');
+    const doneId = window.setTimeout(() => {
+      setPhase('done');
+      onComplete?.();
+    }, 420);
+    timersRef.current.push(doneId);
+  }, [clearTimers, onComplete]);
 
   useEffect(() => {
     const prefersReduced =
@@ -21,39 +40,29 @@ export function BrandPreloader({onComplete}: BrandPreloaderProps) {
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReduced) {
+      finishedRef.current = true;
       setPhase('done');
       onComplete?.();
       return;
     }
 
     const exitTimer = window.setTimeout(() => {
-      setPhase('exiting');
+      startExit();
     }, 1850);
-
-    const doneTimer = window.setTimeout(() => {
-      setPhase('done');
-      onComplete?.();
-    }, 2380);
+    timersRef.current.push(exitTimer);
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        window.clearTimeout(exitTimer);
-        window.clearTimeout(doneTimer);
-        setPhase('exiting');
-        window.setTimeout(() => {
-          setPhase('done');
-          onComplete?.();
-        }, 420);
+        startExit();
       }
     };
 
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      window.clearTimeout(exitTimer);
-      window.clearTimeout(doneTimer);
+      clearTimers();
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [onComplete]);
+  }, [clearTimers, onComplete, startExit]);
 
   if (phase === 'done') {
     return null;
@@ -61,33 +70,19 @@ export function BrandPreloader({onComplete}: BrandPreloaderProps) {
 
   const handleSkip = () => {
     if (phase === 'loading') {
-      setPhase('exiting');
-      window.setTimeout(() => {
-        setPhase('done');
-        onComplete?.();
-      }, 420);
+      startExit();
     }
   };
 
   return (
     <div
       role="status"
-      aria-label="Loading SRATO me"
+      aria-label="Loading Sratome"
       onClick={handleSkip}
       className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#FEF4E4] cursor-pointer overflow-hidden ${
         phase === 'exiting' ? 'loader-exit pointer-events-none' : ''
       }`}
     >
-      {/* Subtle warm radial glows */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute w-[420px] h-[420px] rounded-full bg-[#F4B938]/22 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -left-24 w-[360px] h-[360px] rounded-full bg-[#F95A2C]/14 blur-3xl"
-      />
-
       {/* Same exact hand-coded animated SratoLogo */}
       <div className="relative z-10 flex flex-col items-center px-6">
         <SratoLogo
@@ -99,16 +94,16 @@ export function BrandPreloader({onComplete}: BrandPreloaderProps) {
           className="w-[min(88vw,460px)] h-auto"
         />
 
-        {/* Synced tri-color loading bar */}
-        <div className="mt-7 w-[220px] sm:w-[280px] h-[3px] bg-[#0E1324]/10 overflow-hidden rounded-full">
-          <div className="loader-bar-fill w-full h-full bg-gradient-to-r from-[#0E1324] via-[#D9232E] to-[#F4B938]" />
+        {/* Quiet single-accent loading bar */}
+        <div className="mt-8 w-[240px] sm:w-[280px] h-[2px] bg-[#0E1324]/10 overflow-hidden rounded-full">
+          <div className="loader-bar-fill w-full h-full bg-[#D9232E]" />
         </div>
       </div>
 
-      {/* Bottom brand accent stripe */}
+      {/* Bottom brand hairline */}
       <div
         aria-hidden="true"
-        className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#F95A2C] via-[#D9232E] to-[#F4B938]"
+        className="absolute bottom-0 left-0 right-0 h-1 bg-[#D9232E]"
       />
     </div>
   );

@@ -1,5 +1,5 @@
 import {NextResponse} from 'next/server';
-import {getAgencyStats} from '../../../db/queries.ts';
+import {DEFAULT_AGENCY_STATS, getAgencyStats} from '../../../db/queries.ts';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -11,8 +11,12 @@ export async function GET() {
       clientsCount: stats.clientsCount,
       revenueLakhs: stats.revenueLakhs,
     });
-  } catch (error) {
-    console.error('Failed to read agency stats:', error);
-    return NextResponse.json({error: 'Unable to load agency stats right now.'}, {status: 500});
+  } catch {
+    console.warn('Agency stats DB unavailable; serving default verified stats.');
+    return NextResponse.json({
+      clientsCount: DEFAULT_AGENCY_STATS.clientsCount,
+      revenueLakhs: DEFAULT_AGENCY_STATS.revenueLakhs,
+      fallback: true,
+    });
   }
 }

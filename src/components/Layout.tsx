@@ -29,7 +29,7 @@ export function Layout({children}: LayoutProps) {
       <BrandPreloader />
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:bg-[#D9232E] focus:text-white focus:rounded-[4px] focus:text-sm focus:font-medium"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:bg-[#D9232E] focus:text-white focus:rounded-[8px] focus:text-sm focus:font-medium"
       >
         Skip to main content
       </a>

@@ -37,16 +37,16 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full h-[68px] transition-all duration-200 ${
+      className={`sticky top-0 z-50 w-full h-16 transition-[background-color,border-color,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         scrolled || mobileOpen
-          ? 'bg-[#FEF4E4]/95 backdrop-blur-md border-b border-[#EADBC3] shadow-[0_2px_16px_rgba(14,19,36,0.05)]'
-          : 'bg-[#FEF4E4] border-b border-[#EADBC3]/80'
+          ? 'bg-[#FEF4E4]/95 backdrop-blur-md border-b border-[#0E1324]/10 shadow-[0_1px_2px_rgba(14,19,36,0.05)]'
+          : 'bg-[#FEF4E4] border-b border-[#0E1324]/8'
       }`}
     >
-      <div className="max-w-[1280px] mx-auto h-full px-5 sm:px-6 md:px-10 flex items-center justify-between gap-6">
+      <div className="max-w-[1280px] mx-auto h-full px-6 md:px-10 flex items-center justify-between gap-6">
         <Link
           href="/"
-          aria-label="SRATO me Home"
+          aria-label="Sratome Home"
           className="srato-header-logo inline-flex items-center shrink-0 whitespace-nowrap focus-visible:rounded-sm"
         >
           <SratoLogo
@@ -54,7 +54,7 @@ export function Navbar() {
             tone="light"
             drawOnMount
             waveFlag
-            className="h-[44px] sm:h-[48px] w-auto"
+            className="h-11 sm:h-12 w-auto"
           />
         </Link>
 
@@ -88,7 +88,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-[4px] border border-[#EADBC3] bg-white/80 text-[#0E1324] hover:bg-white transition-colors cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-[8px] border border-[#0E1324]/10 bg-white/80 text-[#0E1324] hover:bg-white transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -98,9 +98,9 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="md:hidden bg-[#FEF4E4] border-b border-[#EADBC3] shadow-sm"
+          className="md:hidden bg-[#FEF4E4] border-b border-[#0E1324]/10 shadow-[0_8px_24px_rgba(14,19,36,0.06)]"
         >
-          <nav aria-label="Mobile Navigation" className="px-6 py-5 flex flex-col gap-1">
+          <nav aria-label="Mobile Navigation" className="px-6 py-4 flex flex-col gap-1">
             {NAV_LINKS.map((item) => {
               const active = isActive(item.to);
               return (
@@ -108,7 +108,7 @@ export function Navbar() {
                   key={item.to}
                   href={item.to}
                   onClick={() => setMobileOpen(false)}
-                  className={`flex items-center min-h-[46px] px-2 text-[16px] font-medium border-b border-[#EADBC3]/60 transition-colors ${
+                  className={`flex items-center min-h-[44px] px-2 text-[15px] font-medium border-b border-[#0E1324]/8 transition-colors ${
                     active ? 'text-[#D9232E]' : 'text-[#0E1324] hover:text-[#D9232E]'
                   }`}
                 >

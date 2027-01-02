@@ -304,14 +304,14 @@ export function AdminPage() {
 
   return (
     <div className="bg-[#FEF4E4] min-h-[75vh]">
-      <section className="border-b border-[#EADBC3] py-12 md:py-16">
+      <section className="border-b border-[#0E1324]/10 py-12 md:py-16">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#D9232E]">
+            <div className="inline-flex items-center gap-2 text-[12px] font-semibold text-[#D9232E]">
               <ShieldCheck className="w-4 h-4" />
               Admin Workspace
             </div>
-            <h1 className="font-display text-[clamp(2rem,3.6vw,3rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#0E1324]">
+            <h1 className="font-display text-[clamp(2rem,3.6vw,3rem)] font-medium leading-[1.06] tracking-[-0.02em] text-[#0E1324]">
               Inquiries &amp; Track Record
             </h1>
           </div>
@@ -337,17 +337,17 @@ export function AdminPage() {
       <section className="py-12 md:py-16">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           {!authReady ? (
-            <div className="bg-white border border-[#EADBC3] rounded-[8px] p-12 text-center text-[#555C6E]">
+            <div className="bg-white border border-[#0E1324]/10 rounded-[8px] p-12 text-center text-[#555C6E]">
               Checking sign-in state...
             </div>
           ) : !firebaseUser ? (
-            <div className="max-w-lg mx-auto bg-white border border-[#EADBC3] rounded-[10px] p-8 md:p-10 text-center space-y-6 shadow-[0_12px_36px_rgba(14,19,36,0.05)]">
+            <div className="max-w-lg mx-auto bg-white border border-[#0E1324]/10 rounded-[10px] p-8 md:p-10 text-center space-y-6 shadow-[0_12px_36px_rgba(14,19,36,0.05)]">
               <div className="flex justify-center">
                 <SratoLogo variant="symbol" tone="light" waveFlag className="w-16 h-20" />
               </div>
               <div className="space-y-2">
-                <h2 className="font-display text-[24px] font-bold text-[#0E1324]">
-                  Sign in to manage SRATO me
+                <h2 className="font-display text-[24px] font-medium text-[#0E1324]">
+                  Sign in to manage Sratome
                 </h2>
                 <p className="text-[15px] leading-relaxed text-[#555C6E]">
                   Use your authorized Google account to review incoming project briefs and update
@@ -357,7 +357,7 @@ export function AdminPage() {
               {authError && (
                 <div
                   role="alert"
-                  className="border border-red-200 bg-red-50 rounded-[6px] p-3.5 text-[13.5px] text-red-800"
+                  className="border border-red-200 bg-red-50 rounded-[8px] p-3.5 text-[13.5px] text-red-800"
                 >
                   {authError}
                 </div>
@@ -374,13 +374,13 @@ export function AdminPage() {
               </ActionButton>
             </div>
           ) : loadingData ? (
-            <div className="bg-white border border-[#EADBC3] rounded-[8px] p-12 text-center text-[#555C6E]">
+            <div className="bg-white border border-[#0E1324]/10 rounded-[8px] p-12 text-center text-[#555C6E]">
               Loading workspace...
             </div>
           ) : userRole === 'member' ? (
-            <div className="max-w-lg mx-auto bg-white border border-[#EADBC3] rounded-[10px] p-8 md:p-10 text-center space-y-5">
+            <div className="max-w-lg mx-auto bg-white border border-[#0E1324]/10 rounded-[10px] p-8 md:p-10 text-center space-y-5">
               <AlertCircle className="w-8 h-8 text-[#D9232E] mx-auto" />
-              <h2 className="font-display text-[22px] font-bold text-[#0E1324]">
+              <h2 className="font-display text-[22px] font-medium text-[#0E1324]">
                 Admin access required
               </h2>
               <p className="text-[15px] text-[#555C6E] leading-relaxed">
@@ -401,7 +401,7 @@ export function AdminPage() {
               {dataError && (
                 <div
                   role="alert"
-                  className="border border-red-200 bg-red-50 rounded-[6px] p-4 flex items-start gap-3 text-[14px] text-red-900"
+                  className="border border-red-200 bg-red-50 rounded-[8px] p-4 flex items-start gap-3 text-[14px] text-red-900"
                 >
                   <AlertCircle className="w-5 h-5 text-red-700 shrink-0 mt-0.5" />
                   <p>{dataError}</p>
@@ -409,13 +409,13 @@ export function AdminPage() {
               )}
 
               {/* Homepage Track Record Editor */}
-              <div className="bg-white border border-[#EADBC3] rounded-[8px] p-6 md:p-8">
+              <div className="bg-white border border-[#0E1324]/10 rounded-[8px] p-6 md:p-8">
                 <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
                   <div>
-                    <p className="font-display text-[12px] font-semibold uppercase tracking-[0.14em] text-[#D9232E] mb-1">
+                    <p className="font-display text-[12px] font-semibold text-[#D9232E] mb-1">
                       Live Homepage Metrics
                     </p>
-                    <h2 className="font-display text-[22px] font-bold text-[#0E1324]">
+                    <h2 className="font-display text-[22px] font-medium text-[#0E1324]">
                       Update clients &amp; revenue
                     </h2>
                   </div>
@@ -442,7 +442,7 @@ export function AdminPage() {
                       step={1}
                       value={clientsInput}
                       onChange={(e) => setClientsInput(e.target.value)}
-                      className="w-full bg-[#FFF9F0] border border-[#EADBC3] px-4 py-2.5 text-[15px] text-[#0E1324] rounded-[4px] focus:border-[#D9232E] focus:outline-none tabular-nums"
+                      className="w-full bg-[#FFF9F0] border border-[#0E1324]/10 px-4 py-2.5 text-[15px] text-[#0E1324] rounded-[8px] focus:border-[#D9232E] focus:outline-none tabular-nums"
                     />
                   </div>
                   <div className="md:col-span-5">
@@ -459,7 +459,7 @@ export function AdminPage() {
                       value={revenueInput}
                       onChange={(e) => setRevenueInput(e.target.value)}
                       placeholder="2.5"
-                      className="w-full bg-[#FFF9F0] border border-[#EADBC3] px-4 py-2.5 text-[15px] text-[#0E1324] rounded-[4px] focus:border-[#D9232E] focus:outline-none tabular-nums"
+                      className="w-full bg-[#FFF9F0] border border-[#0E1324]/10 px-4 py-2.5 text-[15px] text-[#0E1324] rounded-[8px] focus:border-[#D9232E] focus:outline-none tabular-nums"
                     />
                   </div>
                   <div className="md:col-span-3">
@@ -509,20 +509,20 @@ export function AdminPage() {
                     key={key}
                     type="button"
                     onClick={() => setStatusFilter(key)}
-                    className={`text-left rounded-[6px] border p-4 transition-colors cursor-pointer ${
+                    className={`text-left rounded-[8px] border p-4 transition-colors cursor-pointer ${
                       statusFilter === key
                         ? 'bg-[#0E1324] border-[#0E1324] text-white'
-                        : 'bg-white border-[#EADBC3] text-[#0E1324] hover:border-[#0E1324]/40'
+                        : 'bg-white border-[#0E1324]/10 text-[#0E1324] hover:border-[#0E1324]/40'
                     }`}
                   >
                     <p
-                      className={`text-[12px] font-medium uppercase tracking-[0.08em] ${
+                      className={`text-[12px] font-medium ${
                         statusFilter === key ? 'text-[#F4B938]' : 'text-[#555C6E]'
                       }`}
                     >
                       {label}
                     </p>
-                    <p className="font-display text-[26px] font-bold tabular-nums mt-1">
+                    <p className="font-display text-[26px] font-medium tabular-nums mt-1">
                       {counts[key]}
                     </p>
                   </button>
@@ -530,10 +530,10 @@ export function AdminPage() {
               </div>
 
               {/* Inquiries Inbox */}
-              <div className="bg-white border border-[#EADBC3] rounded-[8px] overflow-hidden">
-                <div className="p-6 border-b border-[#EADBC3] flex items-center justify-between gap-4">
+              <div className="bg-white border border-[#0E1324]/10 rounded-[8px] overflow-hidden">
+                <div className="p-6 border-b border-[#0E1324]/10 flex items-center justify-between gap-4">
                   <div>
-                    <h2 className="font-display text-[21px] font-bold text-[#0E1324]">
+                    <h2 className="font-display text-[21px] font-medium text-[#0E1324]">
                       Project Inquiries
                     </h2>
                     <p className="text-[13.5px] text-[#555C6E]">
@@ -562,7 +562,7 @@ export function AdminPage() {
                     </p>
                   </div>
                 ) : (
-                  <div className="divide-y divide-[#EADBC3]">
+                  <div className="divide-y divide-[#0E1324]/10">
                     {filteredInquiries.map((item) => {
                       const isExpanded = expandedId === item.id;
                       return (
@@ -570,7 +570,7 @@ export function AdminPage() {
                           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                             <div className="space-y-1">
                               <div className="flex flex-wrap items-center gap-3">
-                                <span className="font-display text-[17px] font-bold text-[#0E1324]">
+                                <span className="font-display text-[17px] font-medium text-[#0E1324]">
                                   {item.businessName}
                                 </span>
                                 <span
@@ -596,7 +596,7 @@ export function AdminPage() {
                               <button
                                 type="button"
                                 onClick={() => setExpandedId(isExpanded ? null : item.id)}
-                                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-[13px] font-medium border border-[#EADBC3] bg-[#FFF9F0] rounded-[4px] text-[#0E1324] hover:border-[#0E1324] transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-[13px] font-medium border border-[#0E1324]/10 bg-[#FFF9F0] rounded-[8px] text-[#0E1324] hover:border-[#0E1324] transition-colors cursor-pointer"
                               >
                                 {isExpanded ? 'Hide Details' : 'Manage'}
                                 {isExpanded ? (
@@ -609,12 +609,12 @@ export function AdminPage() {
                           </div>
 
                           {isExpanded && (
-                            <div className="pt-4 border-t border-[#EADBC3]/70 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                            <div className="pt-4 border-t border-[#0E1324]/10/70 grid grid-cols-1 lg:grid-cols-12 gap-6">
                               <div className="lg:col-span-7 space-y-3">
-                                <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#555C6E]">
+                                <p className="text-[12px] font-semibold text-[#555C6E]">
                                   Project Brief
                                 </p>
-                                <p className="text-[14.5px] leading-relaxed text-[#0E1324] whitespace-pre-line bg-[#FFF9F0] border border-[#EADBC3] rounded-[6px] p-4">
+                                <p className="text-[14.5px] leading-relaxed text-[#0E1324] whitespace-pre-line bg-[#FFF9F0] border border-[#0E1324]/10 rounded-[8px] p-4">
                                   {item.description}
                                 </p>
                                 {item.phone && (
@@ -628,7 +628,7 @@ export function AdminPage() {
                                 <div>
                                   <label
                                     htmlFor={`status-${item.id}`}
-                                    className="block text-[12px] font-semibold uppercase tracking-[0.1em] text-[#555C6E] mb-1.5"
+                                    className="block text-[12px] font-semibold text-[#555C6E] mb-1.5"
                                   >
                                     Status
                                   </label>
@@ -641,7 +641,7 @@ export function AdminPage() {
                                         [item.id]: e.target.value as InquiryStatus,
                                       }))
                                     }
-                                    className="w-full bg-white border border-[#EADBC3] px-3 py-2 text-[14px] text-[#0E1324] rounded-[4px] focus:border-[#D9232E] focus:outline-none"
+                                    className="w-full bg-white border border-[#0E1324]/10 px-3 py-2 text-[14px] text-[#0E1324] rounded-[8px] focus:border-[#D9232E] focus:outline-none"
                                   >
                                     {STATUS_OPTIONS.map((opt) => (
                                       <option key={opt.value} value={opt.value}>
@@ -654,7 +654,7 @@ export function AdminPage() {
                                 <div>
                                   <label
                                     htmlFor={`notes-${item.id}`}
-                                    className="block text-[12px] font-semibold uppercase tracking-[0.1em] text-[#555C6E] mb-1.5"
+                                    className="block text-[12px] font-semibold text-[#555C6E] mb-1.5"
                                   >
                                     Internal Notes
                                   </label>
@@ -669,7 +669,7 @@ export function AdminPage() {
                                       }))
                                     }
                                     placeholder="Follow-up notes, call summary, next action..."
-                                    className="w-full bg-white border border-[#EADBC3] px-3 py-2 text-[14px] text-[#0E1324] rounded-[4px] focus:border-[#D9232E] focus:outline-none resize-y"
+                                    className="w-full bg-white border border-[#0E1324]/10 px-3 py-2 text-[14px] text-[#0E1324] rounded-[8px] focus:border-[#D9232E] focus:outline-none resize-y"
                                   />
                                 </div>
 
@@ -698,7 +698,7 @@ export function AdminPage() {
                                         type="button"
                                         onClick={() => void handleDeleteInquiry(item.id)}
                                         disabled={deletingId === item.id}
-                                        className="px-3 py-1.5 text-[12.5px] font-semibold bg-[#D9232E] text-white rounded-[4px] hover:bg-[#A61720] cursor-pointer"
+                                        className="px-3 py-1.5 text-[12.5px] font-semibold bg-[#D9232E] text-white rounded-[8px] hover:bg-[#A61720] cursor-pointer"
                                       >
                                         {deletingId === item.id ? 'Deleting...' : 'Confirm Delete'}
                                       </button>

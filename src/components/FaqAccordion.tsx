@@ -1,7 +1,6 @@
 'use client';
 
 import React, {useState} from 'react';
-import {Plus, Minus} from 'lucide-react';
 import {FaqItem} from '../data/siteConfig';
 
 interface FaqAccordionProps {
@@ -16,11 +15,15 @@ export function FaqAccordion({items}: FaqAccordionProps) {
   };
 
   return (
-    <div className="divide-y divide-[#EADBC3] border-y border-[#EADBC3]">
+    <div className="divide-y divide-[#0E1324]/10 border-y border-[#0E1324]/10">
       {items.map((item) => {
         const isOpen = openId === item.id;
         return (
-          <div key={item.id}>
+          <div
+            key={item.id}
+            className="t-acc"
+            data-open={isOpen ? 'true' : 'false'}
+          >
             <h3 className="m-0">
               <button
                 type="button"
@@ -35,28 +38,38 @@ export function FaqAccordion({items}: FaqAccordionProps) {
                 </span>
                 <span
                   aria-hidden="true"
-                  className={`shrink-0 mt-0.5 w-7 h-7 flex items-center justify-center border transition-colors rounded-[3px] ${
+                  className={`shrink-0 mt-0.5 w-7 h-7 flex items-center justify-center border transition-colors rounded-[6px] ${
                     isOpen
                       ? 'border-[#D9232E] bg-[#D9232E] text-white'
-                      : 'border-[#EADBC3] bg-white text-[#0E1324] group-hover:border-[#D9232E] group-hover:text-[#D9232E]'
+                      : 'border-[#0E1324]/15 bg-white text-[#0E1324] group-hover:border-[#D9232E] group-hover:text-[#D9232E]'
                   }`}
                 >
-                  {isOpen ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+                  <span className="t-acc-chevron">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="M4 6.5L8 10.5L12 6.5"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
                 </span>
               </button>
             </h3>
-            {isOpen && (
-              <div
-                id={`faq-panel-${item.id}`}
-                role="region"
-                aria-labelledby={`faq-trigger-${item.id}`}
-                className="pb-6 pr-12"
-              >
-                <p className="text-[15px] leading-[1.7] text-[#555C6E] max-w-[68ch]">
+            <div
+              id={`faq-panel-${item.id}`}
+              role="region"
+              aria-labelledby={`faq-trigger-${item.id}`}
+              className="t-acc-panel"
+            >
+              <div className="t-acc-panel-inner">
+                <p className="pb-6 pr-12 text-[15px] leading-[1.7] text-[#555C6E] max-w-[68ch]">
                   {item.answer}
                 </p>
               </div>
-            )}
+            </div>
           </div>
         );
       })}

@@ -1,10 +1,10 @@
 'use client';
 
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import Link from 'next/link';
 import {
+  ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   Clapperboard,
   Code2,
   Download,
@@ -14,16 +14,19 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import {SERVICES} from '../data/services';
-import {PROJECTS, PROJECT_CATEGORIES, ProjectCategory} from '../data/projects';
+import {PROJECTS} from '../data/projects';
 import {FAQ_ITEMS, TESTIMONIAL_PLACEHOLDERS} from '../data/siteConfig';
 import {downloadAgencyBrochure} from '../utils/brochure';
 import {ActionButton, LinkButton} from '../components/Button';
 import {AgencyGeometryArtwork} from '../components/MediaFrame';
 import {SratoLogo} from '../components/SratoLogo';
 import {ServiceVisual} from '../components/ServiceVisual';
+import {InteractiveGlobe} from '../components/InteractiveGlobe';
 import {ProjectCard} from '../components/ProjectCard';
 import {FaqAccordion} from '../components/FaqAccordion';
 import {Reveal} from '../components/Reveal';
+import {IncursionEasterEgg} from '../components/IncursionEasterEgg';
+import {RareAchievementToast} from '../components/RareAchievementToast';
 
 const SERVICE_ICONS = [Code2, Smartphone, Sparkles, TrendingUp, Share2, Clapperboard];
 
@@ -38,7 +41,7 @@ const MARQUEE_ITEMS = [
 
 const STATIC_PILLARS = [
   {
-    label: '06 Disciplines',
+    label: '6 Disciplines',
     detail: 'Web, apps, AI creative, ads, social, and video under one roof.',
     accent: false,
   },
@@ -98,14 +101,46 @@ export interface HomePageProps {
 }
 
 export function HomePage({initialStats}: HomePageProps = {}) {
-  const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All');
-  const [spotlightIndex, setSpotlightIndex] = useState(0);
+  const workTrackRef = useRef<HTMLDivElement | null>(null);
+  const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [launchClicks, setLaunchClicks] = useState(0);
+  const [incursionActive, setIncursionActive] = useState(false);
+  const [showAchievement, setShowAchievement] = useState(false);
   const [stats, setStats] = useState({
     clientsCount: initialStats?.clientsCount ?? 12,
     revenueLakhs: initialStats?.revenueLakhs ?? '2.5',
   });
 
   useEffect(() => {
+    return () => {
+      if (resetTimerRef.current) {
+        clearTimeout(resetTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleLaunchClick = () => {
+    if (resetTimerRef.current) {
+      clearTimeout(resetTimerRef.current);
+      resetTimerRef.current = null;
+    }
+    const next = launchClicks + 1;
+    if (next >= 7) {
+      setLaunchClicks(0);
+      setIncursionActive(true);
+      return;
+    }
+    setLaunchClicks(next);
+    resetTimerRef.current = setTimeout(() => {
+      setLaunchClicks(0);
+      resetTimerRef.current = null;
+    }, 6000);
+  };
+
+  useEffect(() => {
+    // Skip redundant client fetch when fresh SSR stats were already passed in.
+    if (initialStats) return;
+
     let active = true;
     fetch('/api/stats')
       .then((res) => (res.ok ? res.json() : null))
@@ -121,7 +156,7 @@ export function HomePage({initialStats}: HomePageProps = {}) {
     return () => {
       active = false;
     };
-  }, []);
+  }, [initialStats]);
 
   const upfrontPillars = [
     {
@@ -137,35 +172,25 @@ export function HomePage({initialStats}: HomePageProps = {}) {
     ...STATIC_PILLARS,
   ];
 
-  const filteredProjects =
-    activeCategory === 'All'
-      ? PROJECTS.slice(0, 4)
-      : PROJECTS.filter((p) => p.category === activeCategory);
-
-  const activeService = SERVICES[spotlightIndex];
+  const scrollWork = (dir: -1 | 1) => {
+    const el = workTrackRef.current;
+    if (!el) return;
+    el.scrollBy({left: dir * Math.round(el.clientWidth * 0.72), behavior: 'smooth'});
+  };
 
   return (
     <div className="bg-[#FEF4E4]">
-      {/* HERO — Inspired by markitup.in's bold conversational greeting + crisp dual CTA + interactive capability showcase */}
-      <section className="relative overflow-hidden bg-[#FEF4E4] border-b border-[#EADBC3]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-28 right-[12%] w-[480px] h-[480px] rounded-full bg-[#F4B938]/20 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 left-[4%] w-[360px] h-[360px] rounded-full bg-[#F95A2C]/14 blur-3xl"
-        />
-
+      {/* HERO — Clean warm-print surface with calm copy and one focused showcase card */}
+      <section className="relative overflow-hidden bg-[#FEF4E4] border-b border-[#0E1324]/8">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10 pt-12 pb-16 md:pt-16 md:pb-24 lg:py-20 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-            {/* Left Dominant Copy + Animated Hand-Coded SRATO me Logo */}
+            {/* Left Dominant Copy + Animated Hand-Coded Sratome Logo */}
             <div className="lg:col-span-7 space-y-6">
-              <p className="font-display text-[15px] md:text-[17px] font-medium text-[#555C6E]">
-                Hello world, we are
+              <p className="font-display text-[14px] font-medium text-[#555C6E]">
+                Global digital growth agency
               </p>
 
-              <h1 className="sr-only">SRATO me — Websites, Apps, AI and Growth</h1>
+              <h1 className="sr-only">Sratome — Websites, Apps, AI and Growth</h1>
               <div className="w-full max-w-[490px]">
                 <SratoLogo
                   variant="full"
@@ -177,8 +202,8 @@ export function HomePage({initialStats}: HomePageProps = {}) {
                 />
               </div>
 
-              <p className="font-display text-[24px] sm:text-[28px] md:text-[34px] font-bold leading-[1.14] tracking-[-0.028em] text-[#0E1324] max-w-[26ch]">
-                A creative digital agency built to move ambitious brands forward.
+              <p className="font-display text-[24px] sm:text-[28px] md:text-[34px] font-medium leading-[1.14] tracking-[-0.02em] text-[#0E1324] max-w-[26ch]">
+                A creative digital agency built to move ambitious brands forward
               </p>
 
               <p className="text-[16px] leading-[1.7] text-[#555C6E] max-w-[52ch]">
@@ -187,7 +212,7 @@ export function HomePage({initialStats}: HomePageProps = {}) {
                 momentum.
               </p>
 
-              <div className="pt-2 flex flex-wrap items-center gap-3.5">
+              <div className="pt-2 flex flex-wrap items-center gap-4">
                 <LinkButton to="/contact" variant="primary" size="lg">
                   Contact Us
                   <ArrowRight className="w-4 h-4" />
@@ -204,121 +229,51 @@ export function HomePage({initialStats}: HomePageProps = {}) {
               </div>
             </div>
 
-            {/* Right Interactive Capability Spotlight Card (zero copy-pasted logos, pure coded interactive switcher) */}
-            <div className="lg:col-span-5">
-              <div className="bg-[#0E1324] text-white rounded-[10px] border border-[#0E1324] shadow-[0_24px_60px_rgba(14,19,36,0.16)] overflow-hidden">
-                <div className="p-6 sm:p-7 border-b border-white/10 flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <SratoLogo variant="symbol" tone="dark" waveFlag className="w-8 h-9 shrink-0" />
-                    <div>
-                      <p className="font-display text-[12px] font-semibold uppercase tracking-[0.14em] text-[#F4B938]">
-                        Capability Preview
-                      </p>
-                      <p className="text-[13px] text-white/70">Select a service to explore</p>
-                    </div>
-                  </div>
-                  <span className="font-display text-[13px] font-bold text-[#F4B938] tabular-nums">
-                    {activeService.number}/06
-                  </span>
-                </div>
-
-                {/* Preview Visual */}
-                <div className="border-b border-white/10">
-                  <ServiceVisual service={activeService} aspectClass="aspect-[16/9]" />
-                </div>
-
-                {/* Active Service Detail */}
-                <div className="p-6 sm:p-7 space-y-4">
-                  <h2 className="font-display text-[22px] font-semibold text-white">
-                    {activeService.title}
-                  </h2>
-                  <p className="text-[14px] leading-relaxed text-white/75">
-                    {activeService.summary}
-                  </p>
-
-                  {/* Interactive 6-service selector buttons */}
-                  <div className="pt-2 grid grid-cols-3 sm:grid-cols-6 gap-1.5">
-                    {SERVICES.map((svc, idx) => {
-                      const Icon = SERVICE_ICONS[idx];
-                      const active = idx === spotlightIndex;
-                      return (
-                        <button
-                          key={svc.id}
-                          type="button"
-                          onClick={() => setSpotlightIndex(idx)}
-                          aria-label={`Preview ${svc.title}`}
-                          aria-pressed={active}
-                          className={`flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-[4px] border text-[11px] font-medium transition-colors cursor-pointer ${
-                            active
-                              ? 'bg-[#D9232E] border-[#D9232E] text-white'
-                              : 'bg-white/5 border-white/10 text-white/65 hover:bg-white/10 hover:text-white'
-                          }`}
-                        >
-                          <Icon className="w-4 h-4" />
-                          <span className="tabular-nums">{svc.number}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <div className="pt-2 flex items-center justify-between border-t border-white/10">
-                    <span className="text-[12.5px] text-white/60">
-                      {activeService.deliverables.length} core deliverables
-                    </span>
-                    <Link
-                      href={`/services/${activeService.slug}`}
-                      className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-[#F4B938] hover:text-white transition-colors"
-                    >
-                      Explore
-                      <ArrowUpRight className="w-4 h-4" />
-                    </Link>
-                  </div>
-                </div>
-              </div>
+            {/* Right Interactive 3D Globe (mouse-drag rotation, zero extra dependencies) */}
+            <div className="lg:col-span-5 flex items-center justify-center">
+              <InteractiveGlobe />
             </div>
           </div>
         </div>
       </section>
 
-      {/* KINETIC TICKER */}
-      <div className="bg-[#0E1324] text-[#FEF4E4] py-4 overflow-hidden border-b border-[#0E1324]">
-        <div className="marquee-track">
-          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map(
-            (item, idx) => (
+      {/* QUIET DISCIPLINES STRIP (no infinite looping marquee) */}
+      <div className="bg-[#0E1324] text-[#FEF4E4] py-4 border-b border-[#0E1324]">
+        <div className="max-w-[1280px] mx-auto px-6 md:px-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+          {MARQUEE_ITEMS.map((item, idx) => (
+            <span
+              key={item}
+              className="inline-flex items-center gap-2 text-[13px] font-medium text-[#FEF4E4]/85 whitespace-nowrap"
+            >
               <span
-                key={`${item}-${idx}`}
-                className="inline-flex items-center gap-7 px-7 font-display text-[13.5px] font-medium tracking-[0.08em] uppercase whitespace-nowrap"
-              >
-                <span>{item}</span>
-                <span
-                  aria-hidden="true"
-                  className={`w-2 h-2 rounded-full ${
-                    idx % 3 === 0
-                      ? 'bg-[#F95A2C]'
-                      : idx % 3 === 1
-                        ? 'bg-[#D9232E]'
-                        : 'bg-[#F4B938]'
-                  }`}
-                />
-              </span>
-            ),
-          )}
+                aria-hidden="true"
+                className={`w-1.5 h-1.5 rounded-full ${
+                  idx % 3 === 0
+                    ? 'bg-[#F95A2C]'
+                    : idx % 3 === 1
+                      ? 'bg-[#D9232E]'
+                      : 'bg-[#F4B938]'
+                }`}
+              />
+              {item}
+            </span>
+          ))}
         </div>
       </div>
 
       {/* UPFRONT TRACK RECORD & AGENCY FOCUS STRIP */}
-      <section className="bg-white border-b border-[#EADBC3]">
-        <div className="max-w-[1280px] mx-auto px-6 md:px-10 py-12 md:py-14">
+      <section className="bg-white border-b border-[#0E1324]/8">
+        <div className="max-w-[1280px] mx-auto px-6 md:px-10 py-12 md:py-16">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
             {upfrontPillars.map((item, idx) => (
               <div
                 key={item.label}
                 className={`space-y-1.5 ${
-                  idx > 0 ? 'lg:border-l lg:border-[#EADBC3] lg:pl-7' : ''
+                  idx > 0 ? 'lg:border-l lg:border-[#0E1324]/10 lg:pl-7' : ''
                 }`}
               >
                 <p
-                  className={`font-display text-[26px] md:text-[30px] font-bold tracking-[-0.025em] tabular-nums ${
+                  className={`font-display text-[28px] md:text-[32px] font-medium tabular-nums ${
                     item.accent ? 'text-[#D9232E]' : 'text-[#0E1324]'
                   }`}
                 >
@@ -331,66 +286,88 @@ export function HomePage({initialStats}: HomePageProps = {}) {
         </div>
       </section>
 
-      {/* SERVICES — Bold Modern Agency Grid */}
-      <section id="services" className="py-20 md:py-28 bg-[#FEF4E4] border-b border-[#EADBC3]">
+      {/* SERVICES — 8pt asymmetric editorial grid */}
+      <section id="services" className="py-16 md:py-24 bg-[#FEF4E4] border-b border-[#0E1324]/8">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
               <div className="max-w-2xl">
-                <p className="font-display text-[12px] font-semibold tracking-[0.16em] uppercase text-[#D9232E] mb-3">
-                  What We Do
+                <p className="font-display text-[13px] font-medium text-[#D9232E] mb-3">
+                  What we do
                 </p>
-                <h2 className="font-display text-[clamp(2rem,3.6vw,3.15rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#0E1324] mb-3">
-                  Everything you need to grow online.
+                <h2 className="font-display text-[clamp(2rem,3.6vw,3.15rem)] font-medium leading-[1.08] tracking-[-0.02em] text-[#0E1324] mb-3">
+                  Everything you need to grow online
                 </h2>
-                <p className="text-[16px] leading-[1.65] text-[#555C6E]">
-                  One digital partner. Six connected capabilities built to move your business forward.
+                <p className="text-[16px] leading-[1.6] text-[#555C6E]">
+                  Six sharp capabilities. One partner built for growth.
                 </p>
               </div>
               <Link
                 href="/services"
-                className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0E1324] hover:text-[#D9232E] transition-colors whitespace-nowrap shrink-0"
+                className="micro-link inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0E1324] hover:text-[#D9232E] transition-colors whitespace-nowrap shrink-0"
               >
                 All service details
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
               </Link>
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
             {SERVICES.map((service, idx) => {
               const Icon = SERVICE_ICONS[idx];
               const isDark = service.surface === 'dark';
+              const spanClass =
+                idx === 0 || idx === 3
+                  ? 'lg:col-span-7'
+                  : idx === 1 || idx === 2
+                    ? 'lg:col-span-5'
+                    : 'lg:col-span-6';
+              const isWideRow = idx === 0;
               return (
-                <Reveal key={service.id} delayMs={idx * 45}>
+                <Reveal key={service.id} delayMs={idx * 45} className={spanClass}>
                   <article
-                    className={`group h-full rounded-[8px] border flex flex-col overflow-hidden transition-all duration-300 ${
+                    className={`micro-card group h-full rounded-[12px] border flex flex-col overflow-hidden ${
+                      isWideRow ? 'lg:grid lg:grid-cols-12' : ''
+                    } ${
                       isDark
-                        ? 'bg-[#0E1324] text-white border-[#0E1324] hover:shadow-[0_18px_40px_rgba(14,19,36,0.18)]'
-                        : 'bg-white text-[#0E1324] border-[#EADBC3] hover:border-[#0E1324]/30 hover:shadow-[0_18px_40px_rgba(14,19,36,0.06)]'
+                        ? 'bg-[#0E1324] text-white border-[#0E1324] hover:shadow-[0_8px_24px_rgba(14,19,36,0.12)]'
+                        : idx === 5
+                          ? 'bg-[#FFF9F0] text-[#0E1324] border-[#0E1324]/10 hover:border-[#0E1324]/25 hover:shadow-[0_8px_24px_rgba(14,19,36,0.06)]'
+                          : 'bg-white text-[#0E1324] border-[#0E1324]/10 hover:border-[#0E1324]/25 hover:shadow-[0_8px_24px_rgba(14,19,36,0.06)]'
                     }`}
                   >
                     <ServiceVisual
                       service={service}
-                      aspectClass="aspect-[16/10]"
-                      className={isDark ? 'border-b border-white/10' : 'border-b border-[#EADBC3]'}
+                      aspectClass={isWideRow ? 'aspect-[16/10] lg:aspect-auto lg:h-full' : idx === 3 ? 'aspect-[16/8]' : 'aspect-[16/10]'}
+                      className={
+                        isWideRow
+                          ? 'lg:col-span-6 border-b lg:border-b-0 lg:border-r border-[#0E1324]/8'
+                          : isDark
+                            ? 'border-b border-white/10'
+                            : 'border-b border-[#0E1324]/8'
+                      }
                     />
-                    <div className="p-7 flex flex-col flex-1">
+                    <div className={`p-6 flex flex-col flex-1 ${isWideRow ? 'lg:col-span-6 lg:p-7' : ''}`}>
                       <div className="flex items-center justify-between mb-4">
                         <span
-                          className={`font-display text-[13px] font-bold tabular-nums ${
+                          className={`font-display text-[13px] font-medium tabular-nums ${
                             isDark ? 'text-[#F4B938]' : 'text-[#D9232E]'
                           }`}
                         >
-                          {service.number}. {service.shortTitle}
+                          {service.number} · {service.shortTitle}
                         </span>
-                        <Icon
-                          className={`w-4 h-4 ${isDark ? 'text-[#F4B938]' : 'text-[#0E1324]/60'}`}
-                        />
+                        <span
+                          className={`inline-flex items-center justify-center svc-icon-${service.id}`}
+                        >
+                          <Icon
+                            className={`w-4 h-4 ${isDark ? 'text-[#F4B938]' : 'text-[#555C6E]'}`}
+                            strokeWidth={1.5}
+                          />
+                        </span>
                       </div>
 
                       <h3
-                        className={`font-display text-[22px] font-semibold tracking-[-0.02em] mb-2.5 ${
+                        className={`font-display text-[22px] font-medium mb-2 ${
                           isDark ? 'text-white' : 'text-[#0E1324]'
                         }`}
                       >
@@ -416,14 +393,33 @@ export function HomePage({initialStats}: HomePageProps = {}) {
                       <div className="mt-auto">
                         <Link
                           href={`/services/${service.slug}`}
-                          className={`inline-flex items-center gap-1.5 text-[14px] font-semibold transition-colors ${
+                          className={`t-learn inline-flex items-center gap-1.5 text-[14px] font-medium transition-colors ${
                             isDark
                               ? 'text-[#F4B938] group-hover:text-white'
                               : 'text-[#0E1324] group-hover:text-[#D9232E]'
                           }`}
                         >
                           Learn More
-                          <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          <span className="t-learn-chevron" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                              <path
+                                className="t-learn-arm t-learn-arm-top"
+                                d="M6 4L10 8"
+                                stroke="currentColor"
+                                strokeWidth="1.5"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
+                              <path
+                                className="t-learn-arm t-learn-arm-bot"
+                                d="M10 8L6 12"
+                                stroke="currentColor"
+                                strokeWidth="1.5"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
+                            </svg>
+                          </span>
                         </Link>
                       </div>
                     </div>
@@ -435,80 +431,73 @@ export function HomePage({initialStats}: HomePageProps = {}) {
         </div>
       </section>
 
-      {/* SELECTED WORK — Editorial Concept Portfolio */}
-      <section className="py-20 md:py-28 border-b border-[#EADBC3] bg-white">
+      {/* SELECTED WORK — Compact horizontal scroll showcase linking to /work */}
+      <section className="py-16 md:py-20 border-b border-[#0E1324]/10 bg-white">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <Reveal>
-            <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-10">
-              <div className="max-w-2xl">
-                <p className="font-display text-[12px] font-semibold tracking-[0.16em] uppercase text-[#D9232E] mb-3">
-                  Selected Work
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+              <div className="max-w-xl">
+                <p className="font-display text-[13px] font-medium text-[#D9232E] mb-2">
+                  Selected work
                 </p>
-                <h2 className="font-display text-[clamp(2rem,3.6vw,3.1rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#0E1324] mb-3">
-                  Good ideas deserve exceptional execution.
+                <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[#0E1324]">
+                  Good ideas deserve exceptional execution
                 </h2>
-                <p className="text-[14.5px] text-[#555C6E]">
-                  These concept demonstrations illustrate our craft and capability. Verified
-                  client outcomes are added only for commissioned engagements.
-                </p>
               </div>
-              <Link
-                href="/work"
-                className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0E1324] hover:text-[#D9232E] transition-colors whitespace-nowrap shrink-0"
-              >
-                Explore all work
+              <LinkButton to="/work" variant="secondary" size="md">
+                View all work
                 <ArrowRight className="w-4 h-4" />
-              </Link>
+              </LinkButton>
             </div>
           </Reveal>
 
-          <div
-            role="tablist"
-            aria-label="Filter concept projects by category"
-            className="flex items-center gap-2 overflow-x-auto pb-2 mb-12 border-b border-[#EADBC3]"
-          >
-            {PROJECT_CATEGORIES.map((category) => {
-              const active = activeCategory === category;
-              return (
-                <button
-                  key={category}
-                  role="tab"
-                  type="button"
-                  aria-selected={active}
-                  onClick={() => setActiveCategory(category)}
-                  className={`px-4 py-2.5 text-[13.5px] font-semibold whitespace-nowrap shrink-0 border-b-2 transition-colors cursor-pointer min-h-[40px] ${
-                    active
-                      ? 'border-[#D9232E] text-[#0E1324]'
-                      : 'border-transparent text-[#555C6E] hover:text-[#0E1324]'
-                  }`}
-                >
-                  {category}
-                </button>
-              );
-            })}
-          </div>
+          <div className="relative">
+            <button
+              type="button"
+              aria-label="Scroll projects left"
+              onClick={() => scrollWork(-1)}
+              className="t-press hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-full border border-[#0E1324]/15 bg-white/95 text-[#0E1324] shadow-[0_6px_20px_rgba(14,19,36,0.12)] hover:bg-[#FEF4E4] hover:border-[#0E1324]/30 cursor-pointer absolute -left-5 top-[118px] z-10"
+            >
+              <ArrowLeft className="w-4 h-4" strokeWidth={1.75} />
+            </button>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14">
-            {filteredProjects.map((project, idx) => (
-              <Reveal key={project.id} delayMs={idx * 60}>
-                <ProjectCard project={project} aspectClass="aspect-[16/10]" />
-              </Reveal>
-            ))}
+            <button
+              type="button"
+              aria-label="Scroll projects right"
+              onClick={() => scrollWork(1)}
+              className="t-press hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-full border border-[#0E1324]/15 bg-white/95 text-[#0E1324] shadow-[0_6px_20px_rgba(14,19,36,0.12)] hover:bg-[#FEF4E4] hover:border-[#0E1324]/30 cursor-pointer absolute -right-5 top-[118px] z-10"
+            >
+              <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
+            </button>
+
+            <div
+              ref={workTrackRef}
+              className="no-scrollbar flex gap-6 overflow-x-auto snap-x snap-mandatory pb-2 -mx-6 px-6 md:-mx-10 md:px-10"
+            >
+              {PROJECTS.map((project) => (
+                <div
+                  key={project.id}
+                  className="w-[82vw] sm:w-[400px] lg:w-[420px] shrink-0 snap-start"
+                >
+                  <ProjectCard project={project} aspectClass="aspect-[16/9]" />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* WHY SRATO me — Bold Ink Navy Contrast Split */}
-      <section className="py-20 md:py-28 bg-[#0E1324] text-white border-b border-[#1E2640]">
+      {/* WHY Sratome — 30% Ink Navy secondary band */}
+      <section className="py-16 md:py-24 bg-[#0E1324] text-white border-b border-[#1E2640]">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
             <div className="lg:col-span-5 flex flex-col">
               <Reveal>
-                <p className="font-display text-[12px] font-semibold tracking-[0.16em] uppercase text-[#F4B938] mb-3">
-                  Why SRATO me
+                <p className="font-display text-[13px] font-medium text-[#F4B938] mb-3">
+                  Why Sratome
                 </p>
-                <h2 className="font-display text-[clamp(2rem,3.4vw,2.9rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white mb-5">
-                  Built around your ambition.
+                <h2 className="font-display text-[clamp(2rem,3.4vw,2.9rem)] font-medium leading-[1.08] tracking-[-0.02em] text-white mb-5">
+                  Built around your ambition
                 </h2>
                 <p className="text-[15.5px] leading-[1.7] text-white/75 mb-10 max-w-[44ch]">
                   One winding path from first idea to planted flag—clear strategy, coordinated
@@ -525,7 +514,7 @@ export function HomePage({initialStats}: HomePageProps = {}) {
                 {ADVANTAGES.map((adv, index) => (
                   <Reveal key={adv.number} delayMs={index * 50}>
                     <div className="py-7 grid grid-cols-12 gap-4 items-start">
-                      <span className="col-span-2 sm:col-span-1 font-display text-[14px] font-bold text-[#F4B938] tabular-nums pt-1">
+                      <span className="col-span-2 sm:col-span-1 font-display text-[14px] font-medium text-[#F4B938] tabular-nums pt-1">
                         {adv.number}.
                       </span>
                       <div className="col-span-10 sm:col-span-11 space-y-2">
@@ -546,16 +535,16 @@ export function HomePage({initialStats}: HomePageProps = {}) {
       </section>
 
       {/* PROCESS — Signature Golden Marigold Band */}
-      <section className="py-20 md:py-28 border-b border-[#0E1324]/15 bg-[#F4B938] text-[#0E1324]">
+      <section className="py-16 md:py-24 border-b border-[#0E1324]/15 bg-[#F4B938] text-[#0E1324]">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
               <div className="max-w-2xl">
-                <p className="font-display text-[12px] font-semibold tracking-[0.16em] uppercase text-[#0E1324]/75 mb-3">
-                  Our Process
+                <p className="font-display text-[13px] font-medium text-[#0E1324]/75 mb-3">
+                  Our process
                 </p>
-                <h2 className="font-display text-[clamp(2rem,3.6vw,3.15rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#0E1324]">
-                  From first idea to lasting impact.
+                <h2 className="font-display text-[clamp(2rem,3.6vw,3.15rem)] font-medium leading-[1.08] tracking-[-0.02em] text-[#0E1324]">
+                  From first idea to lasting impact
                 </h2>
               </div>
               <SratoLogo variant="symbol" tone="gold" waveFlag className="w-12 h-14 shrink-0" />
@@ -568,37 +557,55 @@ export function HomePage({initialStats}: HomePageProps = {}) {
               className="hidden lg:block absolute top-[21px] left-0 right-0 h-[1.5px] bg-[#0E1324]/25"
             />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-6">
-              {PROCESS_STAGES.map((stage, index) => (
-                <Reveal key={stage.number} delayMs={index * 65}>
-                  <div className="relative flex flex-col">
-                    <div className="relative z-10 inline-flex items-center justify-center w-11 h-11 bg-[#0E1324] text-[#FEF4E4] font-display text-[13px] font-bold tabular-nums rounded-[4px] mb-6">
-                      {stage.number}
+              {PROCESS_STAGES.map((stage, index) => {
+                const isLaunch = stage.number === '04';
+                const isWarming = isLaunch && launchClicks >= 4 && launchClicks <= 6;
+                return (
+                  <Reveal key={stage.number} delayMs={index * 65}>
+                    <div className="relative flex flex-col">
+                      {isLaunch ? (
+                        <button
+                          type="button"
+                          onClick={handleLaunchClick}
+                          aria-label="04 Launch"
+                          style={{
+                            transform: isWarming ? 'scale(1.06)' : undefined,
+                          }}
+                          className="relative z-10 inline-flex items-center justify-center w-11 h-11 bg-[#0E1324] text-[#FEF4E4] font-display text-[13px] font-medium tabular-nums rounded-[8px] mb-6 cursor-pointer transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E1324]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F4B938]"
+                        >
+                          {stage.number}
+                        </button>
+                      ) : (
+                        <div className="relative z-10 inline-flex items-center justify-center w-11 h-11 bg-[#0E1324] text-[#FEF4E4] font-display text-[13px] font-medium tabular-nums rounded-[8px] mb-6">
+                          {stage.number}
+                        </div>
+                      )}
+                      <h3 className="font-display text-[21px] font-medium tracking-[-0.02em] text-[#0E1324] mb-2">
+                        {stage.title}
+                      </h3>
+                      <p className="text-[14.5px] leading-[1.6] text-[#0E1324]/80">
+                        {stage.description}
+                      </p>
                     </div>
-                    <h3 className="font-display text-[21px] font-bold tracking-[-0.02em] text-[#0E1324] mb-2">
-                      {stage.title}
-                    </h3>
-                    <p className="text-[14.5px] leading-[1.6] text-[#0E1324]/80">
-                      {stage.description}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
+                  </Reveal>
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
 
-      {/* TESTIMONIALS (Honest Clearly Marked Placeholders) */}
-      <section className="py-20 md:py-28 border-b border-[#EADBC3] bg-white">
+      {/* TESTIMONIALS (Skeleton loader cards — coming soon) */}
+      <section className="py-16 md:py-24 border-b border-[#0E1324]/10 bg-white">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <Reveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
               <div className="lg:col-span-7">
-                <p className="font-display text-[12px] font-semibold tracking-[0.16em] uppercase text-[#D9232E] mb-3">
-                  Client Voices
+                <p className="font-display text-[13px] font-medium text-[#D9232E] mb-3">
+                  Client voices
                 </p>
-                <h2 className="font-display text-[clamp(2rem,3.4vw,2.9rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#0E1324]">
-                  Good work speaks through the people behind it.
+                <h2 className="font-display text-[clamp(2rem,3.4vw,2.9rem)] font-medium leading-[1.08] tracking-[-0.02em] text-[#0E1324]">
+                  Good work speaks through the people behind it
                 </h2>
               </div>
               <div className="lg:col-span-5">
@@ -613,17 +620,50 @@ export function HomePage({initialStats}: HomePageProps = {}) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {TESTIMONIAL_PLACEHOLDERS.map((slot, index) => (
               <Reveal key={slot.id} delayMs={index * 60}>
-                <div className="h-full border border-dashed border-[#D8C7AB] bg-[#FEF4E4]/60 rounded-[8px] p-7 md:p-8 flex flex-col">
+                <div
+                  aria-label={`${slot.label} — verified review coming soon`}
+                  className="h-full border border-[#0E1324]/10 bg-[#FEF4E4]/50 rounded-[12px] p-6 md:p-8 flex flex-col"
+                >
                   <div className="flex items-center justify-between text-[12px] text-[#555C6E] mb-6">
-                    <span>{slot.label}</span>
-                    <span>Placeholder</span>
+                    <span>{slot.engagementType}</span>
+                    <span>Coming soon</span>
                   </div>
-                  <blockquote className="text-[15px] leading-[1.7] text-[#0E1324]/85 mb-8 flex-1">
-                    “{slot.prompt}”
-                  </blockquote>
-                  <div className="pt-5 border-t border-[#EADBC3] text-[13px]">
-                    <p className="font-semibold text-[#0E1324]">{slot.attributionPlaceholder}</p>
-                    <p className="text-[#555C6E] mt-0.5">{slot.engagementType}</p>
+
+                  {/* Skeleton loader quote bars */}
+                  <div aria-hidden="true" className="space-y-3 mb-8 flex-1">
+                    <div
+                      className="t-skel-bar h-3.5 w-full rounded-[4px]"
+                      style={{animationDelay: `${index * 180}ms`}}
+                    />
+                    <div
+                      className="t-skel-bar h-3.5 w-[92%] rounded-[4px]"
+                      style={{animationDelay: `${index * 180 + 80}ms`}}
+                    />
+                    <div
+                      className="t-skel-bar h-3.5 w-[76%] rounded-[4px]"
+                      style={{animationDelay: `${index * 180 + 160}ms`}}
+                    />
+                  </div>
+
+                  {/* Skeleton loader avatar + attribution */}
+                  <div
+                    aria-hidden="true"
+                    className="pt-5 border-t border-[#0E1324]/10 flex items-center gap-3"
+                  >
+                    <div
+                      className="t-skel-bar w-9 h-9 rounded-full shrink-0"
+                      style={{animationDelay: `${index * 180}ms`}}
+                    />
+                    <div className="space-y-2 flex-1">
+                      <div
+                        className="t-skel-bar h-3 w-28 rounded-[4px]"
+                        style={{animationDelay: `${index * 180 + 60}ms`}}
+                      />
+                      <div
+                        className="t-skel-bar h-2.5 w-20 rounded-[4px]"
+                        style={{animationDelay: `${index * 180 + 120}ms`}}
+                      />
+                    </div>
                   </div>
                 </div>
               </Reveal>
@@ -633,16 +673,16 @@ export function HomePage({initialStats}: HomePageProps = {}) {
       </section>
 
       {/* FAQ */}
-      <section className="py-20 md:py-28 border-b border-[#EADBC3] bg-[#FEF4E4]">
+      <section className="py-16 md:py-24 border-b border-[#0E1324]/10 bg-[#FEF4E4]">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             <div className="lg:col-span-4">
               <Reveal>
-                <p className="font-display text-[12px] font-semibold tracking-[0.16em] uppercase text-[#D9232E] mb-3">
-                  Frequently Asked
+                <p className="font-display text-[13px] font-medium text-[#D9232E] mb-3">
+                  Frequently asked
                 </p>
-                <h2 className="font-display text-[clamp(1.85rem,3vw,2.5rem)] font-bold leading-[1.1] tracking-[-0.03em] text-[#0E1324] mb-4">
-                  Clear answers before we begin.
+                <h2 className="font-display text-[clamp(1.85rem,3vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[#0E1324] mb-4">
+                  Clear answers before we begin
                 </h2>
                 <p className="text-[15px] leading-[1.65] text-[#555C6E] mb-7">
                   Have a specific question about scope, timelines, or international collaboration?
@@ -663,28 +703,26 @@ export function HomePage({initialStats}: HomePageProps = {}) {
 
       {/* FINAL CTA */}
       <section className="bg-[#D9232E] text-white relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-24 w-[420px] h-[420px] rounded-full bg-[#F4B938]/20 blur-3xl"
-        />
-        <div className="max-w-[1280px] mx-auto px-6 md:px-10 py-20 md:py-28 relative z-10">
+        <div className="max-w-[1280px] mx-auto px-6 md:px-10 py-16 md:py-24 relative z-10">
           <Reveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-8 space-y-5">
-                <SratoLogo
-                  variant="full"
-                  tone="dark"
-                  waveFlag
-                  className="w-[240px] h-auto"
-                />
-                <h2 className="font-display text-[clamp(2.3rem,4.5vw,3.8rem)] font-bold leading-[1.04] tracking-[-0.035em] text-white">
-                  Let&apos;s build what&apos;s next.
-                </h2>
+                <div className="space-y-4">
+                  <div className="overflow-hidden">
+                    <h2 className="cta-line-rise font-display text-[clamp(2.1rem,4.8vw,4.25rem)] font-medium leading-[1.04] tracking-[-0.03em] text-white sm:whitespace-nowrap">
+                      Let&apos;s build what&apos;s next
+                    </h2>
+                  </div>
+                  <div
+                    aria-hidden="true"
+                    className="cta-rule-draw h-[2px] w-full max-w-[360px] bg-[#F4B938]/90 origin-left"
+                  />
+                </div>
                 <p className="text-[17px] leading-[1.65] text-white/90 max-w-[50ch]">
                   Ready to launch a website, app, creative campaign, or full growth partnership?
                 </p>
               </div>
-              <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-3.5">
+              <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-4">
                 <LinkButton to="/contact" variant="dark" size="lg">
                   Start a Project
                   <ArrowRight className="w-4 h-4" />
@@ -703,6 +741,17 @@ export function HomePage({initialStats}: HomePageProps = {}) {
           </Reveal>
         </div>
       </section>
+      {incursionActive && (
+        <IncursionEasterEgg
+          onComplete={() => {
+            setIncursionActive(false);
+            setShowAchievement(true);
+          }}
+        />
+      )}
+      {showAchievement && (
+        <RareAchievementToast onComplete={() => setShowAchievement(false)} />
+      )}
     </div>
   );
 }

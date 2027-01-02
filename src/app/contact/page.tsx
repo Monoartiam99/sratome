@@ -5,7 +5,7 @@ import {ContactPage} from '../../views/ContactPage';
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Start a conversation with SRATO me. Share your project brief to discuss websites, mobile apps, AI creative, performance marketing, social media, or video production.',
+    'Start a conversation with Sratome. Share your project brief to discuss websites, mobile apps, AI creative, performance marketing, social media, or video production.',
 };
 
 export default function Page() {

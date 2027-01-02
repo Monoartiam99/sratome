@@ -12,7 +12,7 @@ export function ServiceDetailPage({service}: {service: ServiceItem}) {
 
   return (
     <div className="bg-[#FEF4E4]">
-      <section className="border-b border-[#EADBC3] pt-12 pb-16 md:pt-16 md:pb-24 bg-[#FEF4E4]">
+      <section className="border-b border-[#0E1324]/10 pt-12 pb-16 md:pt-16 md:pb-24 bg-[#FEF4E4]">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
           <Link
             href="/services"
@@ -27,10 +27,10 @@ export function ServiceDetailPage({service}: {service: ServiceItem}) {
               <div className="flex items-center">
                 <SratoLogo variant="full" tone="light" drawOnMount waveFlag className="w-[190px] h-auto" />
               </div>
-              <p className="font-display text-[13px] font-bold text-[#D9232E] tabular-nums">
+              <p className="font-display text-[13px] font-medium text-[#D9232E] tabular-nums">
                 Service {service.number} · {service.shortTitle}
               </p>
-              <h1 className="font-display text-[clamp(2.3rem,4.4vw,3.7rem)] font-bold leading-[1.06] tracking-[-0.035em] text-[#0E1324]">
+              <h1 className="font-display text-[clamp(2.3rem,4.4vw,3.7rem)] font-medium leading-[1.06] tracking-[-0.02em] text-[#0E1324]">
                 {service.title}
               </h1>
               <p className="text-[16.5px] leading-[1.7] text-[#555C6E] max-w-[54ch]">
@@ -48,7 +48,7 @@ export function ServiceDetailPage({service}: {service: ServiceItem}) {
               </div>
             </div>
             <div className="lg:col-span-6">
-              <div className="border border-[#EADBC3] rounded-[8px] overflow-hidden bg-white">
+              <div className="border border-[#0E1324]/10 rounded-[8px] overflow-hidden bg-white">
                 <ServiceVisual service={service} aspectClass="aspect-[4/3]" />
               </div>
             </div>
@@ -56,9 +56,9 @@ export function ServiceDetailPage({service}: {service: ServiceItem}) {
         </div>
       </section>
 
-      <section className="py-20 md:py-24 border-b border-[#EADBC3] bg-white">
+      <section className="py-20 md:py-24 border-b border-[#0E1324]/10 bg-white">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10 grid grid-cols-1 md:grid-cols-2 gap-10">
-          <div className="bg-[#FEF4E4]/60 border border-[#EADBC3] rounded-[8px] p-8 md:p-10">
+          <div className="bg-[#FEF4E4]/60 border border-[#0E1324]/10 rounded-[8px] p-8 md:p-10">
             <h2 className="font-display text-[22px] font-semibold text-[#0E1324] mb-6">
               Included Deliverables
             </h2>
@@ -72,14 +72,14 @@ export function ServiceDetailPage({service}: {service: ServiceItem}) {
             </ul>
           </div>
 
-          <div className="bg-[#FEF4E4]/60 border border-[#EADBC3] rounded-[8px] p-8 md:p-10">
+          <div className="bg-[#FEF4E4]/60 border border-[#0E1324]/10 rounded-[8px] p-8 md:p-10">
             <h2 className="font-display text-[22px] font-semibold text-[#0E1324] mb-6">
               Why It Matters
             </h2>
             <ul className="space-y-4">
               {service.benefits.map((benefit, idx) => (
                 <li key={benefit} className="space-y-1">
-                  <span className="font-display text-[12px] font-bold text-[#D9232E] tabular-nums">
+                  <span className="font-display text-[12px] font-medium text-[#D9232E] tabular-nums">
                     0{idx + 1}.
                   </span>
                   <p className="text-[15px] leading-[1.65] text-[#555C6E]">{benefit}</p>
@@ -90,20 +90,20 @@ export function ServiceDetailPage({service}: {service: ServiceItem}) {
         </div>
       </section>
 
-      <section className="py-20 md:py-24 border-b border-[#EADBC3] bg-[#FEF4E4]">
+      <section className="py-20 md:py-24 border-b border-[#0E1324]/10 bg-[#FEF4E4]">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10">
-          <h2 className="font-display text-[clamp(1.75rem,3vw,2.4rem)] font-bold tracking-[-0.025em] text-[#0E1324] mb-12">
+          <h2 className="font-display text-[clamp(1.75rem,3vw,2.4rem)] font-medium tracking-[-0.02em] text-[#0E1324] mb-12">
             How we deliver {service.title}.
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-[#EADBC3]">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-[#0E1324]/10">
             {service.process.map((phase, idx) => (
               <div
                 key={phase.step}
                 className={`py-8 ${
-                  idx > 0 ? 'border-t lg:border-t-0 lg:border-l border-[#EADBC3] lg:pl-7' : ''
+                  idx > 0 ? 'border-t lg:border-t-0 lg:border-l border-[#0E1324]/10 lg:pl-7' : ''
                 } ${idx < 3 ? 'lg:pr-7' : ''}`}
               >
-                <span className="font-display text-[13px] font-bold text-[#D9232E] tabular-nums block mb-3">
+                <span className="font-display text-[13px] font-medium text-[#D9232E] tabular-nums block mb-3">
                   0{idx + 1}.
                 </span>
                 <h3 className="font-display text-[18px] font-semibold text-[#0E1324] mb-2">

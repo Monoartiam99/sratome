@@ -14,7 +14,7 @@ export function Footer() {
       <div className="max-w-[1280px] mx-auto px-6 md:px-10 py-16 md:py-20">
         <div className="pb-14 border-b border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-4 space-y-5">
-            <Link href="/" aria-label="SRATO me Home" className="srato-header-logo inline-block">
+            <Link href="/" aria-label="Sratome Home" className="srato-header-logo inline-block">
               <SratoLogo
                 variant="full"
                 tone="dark"
@@ -38,7 +38,7 @@ export function Footer() {
 
           <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-10">
             <div className="space-y-4">
-              <h3 className="font-display text-[13px] font-semibold uppercase tracking-[0.12em] text-[#F4B938]">
+              <h3 className="font-display text-[13px] font-medium text-[#F4B938]">
                 Company
               </h3>
               <ul className="space-y-2.5 text-[14px] text-white/75">
@@ -71,7 +71,7 @@ export function Footer() {
             </div>
 
             <div className="space-y-4">
-              <h3 className="font-display text-[13px] font-semibold uppercase tracking-[0.12em] text-[#F4B938]">
+              <h3 className="font-display text-[13px] font-medium text-[#F4B938]">
                 Services
               </h3>
               <ul className="space-y-2.5 text-[14px] text-white/75">
@@ -89,7 +89,7 @@ export function Footer() {
             </div>
 
             <div className="space-y-4 col-span-2 sm:col-span-1">
-              <h3 className="font-display text-[13px] font-semibold uppercase tracking-[0.12em] text-[#F4B938]">
+              <h3 className="font-display text-[13px] font-medium text-[#F4B938]">
                 Contact
               </h3>
               <div className="space-y-2.5 text-[14px] text-white/75">
@@ -134,7 +134,7 @@ export function Footer() {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-[13px] text-white/55">
-          <p>© {SITE_CONFIG.copyrightYear} SRATO me. All rights reserved.</p>
+          <p>© {SITE_CONFIG.copyrightYear} Sratome. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link href="/admin" className="hover:text-[#F4B938] transition-colors">
               Admin

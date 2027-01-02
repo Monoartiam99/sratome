@@ -20,7 +20,7 @@ const contactPayloadSchema = z.object({
       (val) => val === '' || /^[+\d\s\-()]{6,40}$/.test(val),
       'Please enter a valid phone number.',
     ),
-  service: z.string().trim().min(1, 'Please select a service.').max(160),
+  service: z.string().trim().min(1, 'Please select at least one service.').max(400),
   budget: z.string().trim().min(1, 'Please select an estimated budget.').max(100),
   description: z
     .string()
@@ -174,7 +174,7 @@ export async function POST(req: Request) {
   const resendApiKey = process.env['RESEND_API_KEY']?.trim();
   const contactToEmail = process.env['CONTACT_TO_EMAIL']?.trim();
   const contactFromEmail =
-    process.env['CONTACT_FROM_EMAIL']?.trim() || 'SRATO me <onboarding@resend.dev>';
+    process.env['CONTACT_FROM_EMAIL']?.trim() || 'Sratome <onboarding@resend.dev>';
   const webhookUrl = process.env['CONTACT_WEBHOOK_URL']?.trim();
 
   let emailDelivered = false;
@@ -204,7 +204,7 @@ export async function POST(req: Request) {
           from: contactFromEmail,
           to: [contactToEmail],
           reply_to: data.email,
-          subject: `[SRATO me Inquiry ${referenceId}] ${data.businessName} — ${data.service}`,
+          subject: `[Sratome Inquiry ${referenceId}] ${data.businessName} — ${data.service}`,
           html: emailHtml,
         }),
       });
