@@ -256,14 +256,9 @@ export function HomePage({initialStats}: HomePageProps = {}) {
 
   const upfrontMetrics = [
     {
-      value: `${stats.clientsCount} Clients`,
+      value: `${stats.clientsCount}+ Clients`,
       label: 'Brands and businesses we have already worked with.',
       accent: 'text-[#EE5836]',
-    },
-    {
-      value: `₹${stats.revenueLakhs} Lakhs`,
-      label: 'Total revenue generated till now.',
-      accent: 'text-[#2644FF]',
     },
     {
       value: '6 Disciplines',
@@ -393,10 +388,7 @@ export function HomePage({initialStats}: HomePageProps = {}) {
                             : ''
                         }`}
                       >
-                        <div className={`px-3 py-3.5 rounded-[8px] flex items-center justify-between ${tone.bg} ${tone.text}`}>
-                          <span className={`font-mono text-[11px] font-semibold px-2 py-0.5 rounded-[4px] ${tone.chipBg}`}>
-                            {service.number}
-                          </span>
+                        <div className={`px-3 py-3.5 rounded-[8px] flex items-center justify-end ${tone.bg} ${tone.text}`}>
                           <Icon className="w-5 h-5" strokeWidth={2} />
                         </div>
                         <div className="grid gap-1 min-w-0">
@@ -422,7 +414,7 @@ export function HomePage({initialStats}: HomePageProps = {}) {
             <div className="p-5 sm:p-6 bg-white flex flex-col gap-4">
               <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#DDD6C5]">
                 <span className="font-mono text-[11px] font-semibold px-2 py-1 rounded-[4px] bg-[#FDEAE5] text-[#B72E11]">
-                  {deckTab === 'services' ? `Module ${activeService.number}` : 'Global Delivery'}
+                  {deckTab === 'services' ? activeService.shortTitle : 'Global Delivery'}
                 </span>
                 {deckTab === 'services' ? (
                   <ActiveServiceIcon className="w-4 h-4 text-[#5D5B54]" />
@@ -513,7 +505,7 @@ export function HomePage({initialStats}: HomePageProps = {}) {
       {/* TRACK RECORD METRICS BAR */}
       <section className="bg-white border-y border-[#DDD6C5]">
         <div className="max-w-[1240px] mx-auto px-5 sm:px-6 md:px-10 py-10 md:py-12">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 lg:gap-6">
             {upfrontMetrics.map((metric, idx) => (
               <div
                 key={metric.value}
@@ -744,7 +736,7 @@ export function HomePage({initialStats}: HomePageProps = {}) {
             <div className="p-6 sm:p-7 rounded-[18px] bg-[#181411]/95 border border-[#4A3A2D] shadow-[0_28px_70px_rgba(0,0,0,0.55)] grid gap-5">
               <div className="flex items-center justify-between gap-3">
                 <span className="font-mono text-[11.5px] font-semibold px-2.5 py-1 rounded-[5px] bg-[#2F251D] text-[#F2A65A]">
-                  Stage {activeStage.number} · {activeStage.state}
+                  {activeStage.state}
                 </span>
                 <span className="font-mono text-[11.5px] text-[#A9A498] tabular-nums">
                   {activeStageIdx + 1} / {PROCESS_STAGES.length}
@@ -943,15 +935,15 @@ export function HomePage({initialStats}: HomePageProps = {}) {
                           Clients served
                         </span>
                         <strong className="font-display text-[26px] font-extrabold text-white tabular-nums">
-                          {stats.clientsCount}
+                          {stats.clientsCount}+
                         </strong>
                       </div>
                       <div className="p-3 rounded-[8px] bg-[#1F1F1C]">
                         <span className="font-mono text-[10.5px] text-[#A3A098] block">
-                          Revenue generated
+                          Core disciplines
                         </span>
                         <strong className="font-display text-[24px] font-extrabold text-[#F2C94C] tabular-nums">
-                          ₹{stats.revenueLakhs}L
+                          6
                         </strong>
                       </div>
                     </div>

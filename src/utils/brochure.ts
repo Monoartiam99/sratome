@@ -51,6 +51,7 @@ export function downloadAgencyBrochure() {
       <p style="margin:0 0 6px;font-size:14px;"><strong>Email:</strong> ${SITE_CONFIG.contact.email}</p>
       <p style="margin:0 0 6px;font-size:14px;"><strong>X / Twitter:</strong> <a href="https://x.com/Sratome" style="color:#0e1324;">@Sratome</a></p>
       <p style="margin:0 0 6px;font-size:14px;"><strong>Phone:</strong> ${SITE_CONFIG.contact.phone}</p>
+      <p style="margin:0 0 6px;font-size:14px;"><strong>Location:</strong> ${SITE_CONFIG.contact.location}</p>
       <p style="margin:0;font-size:13px;color:#555c6e;">Reach us directly for websites, apps, AI creative, and growth.</p>
     </div>
   </div>

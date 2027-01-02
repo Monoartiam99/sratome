@@ -10,11 +10,11 @@ export const SITE_CONFIG = {
   contact: {
     email: 'sratome27@gmail.com',
     emailLabel: 'sratome27@gmail.com',
-    phone: '+00 000 000 0000',
-    phoneLabel: 'Phone placeholder — update in siteConfig.ts',
-    location: 'Global Remote Studio — Location Placeholder',
+    phone: '+91 9775777851',
+    phoneLabel: '+91 9775777851',
+    location: 'Kolkata, India',
     responseNote: 'International collaboration across time zones',
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   // Configurable social profile URLs — replace empty hrefs with real profiles
   socials: [

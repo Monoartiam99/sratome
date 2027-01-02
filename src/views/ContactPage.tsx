@@ -24,7 +24,7 @@ const contactFormSchema = z.object({
       'Please enter a valid phone number or leave blank.',
     ),
   service: z.string().trim().min(1, 'Please select at least one service.').max(400),
-  budget: z.string().trim().min(1, 'Please select an estimated budget range.'),
+  budget: z.string().trim().min(1, 'Please enter your estimated budget.').max(100),
   description: z
     .string()
     .trim()
@@ -48,16 +48,6 @@ const SERVICE_OPTIONS = [
   'Multiple Services / Full Digital Partnership',
 ];
 
-const BUDGET_OPTIONS = [
-  'Under $2,500',
-  '$2,500 – $5,000',
-  '$5,000 – $10,000',
-  '$10,000 – $25,000',
-  '$25,000+',
-  'Monthly Retainer / Ongoing Support',
-  'To Be Discussed',
-];
-
 export function ContactPage() {
   const searchParams = useSearchParams();
   const initialServices = useMemo(() => {
@@ -67,6 +57,7 @@ export function ContactPage() {
   }, [searchParams]);
 
   const [selectedServices, setSelectedServices] = useState<string[]>(initialServices);
+  const [currency, setCurrency] = useState<'INR' | 'USD'>('INR');
 
   const [values, setValues] = useState<FormValues>({
     fullName: '',
@@ -135,7 +126,7 @@ export function ContactPage() {
       `Country: ${values.country}`,
       values.phone ? `Phone: ${values.phone}` : null,
       `Service: ${values.service}`,
-      `Estimated Budget: ${values.budget}`,
+      `Estimated Budget: ${values.budget ? `${currency === 'INR' ? '₹' : '$'}${values.budget} (${currency})` : ''}`,
       '',
       'Project Description:',
       values.description,
@@ -193,10 +184,14 @@ export function ContactPage() {
     setSubmitState({status: 'submitting'});
 
     try {
+      const payloadBody = {
+        ...parsed.data,
+        budget: `${currency === 'INR' ? '₹' : '$'}${parsed.data.budget} (${currency})`,
+      };
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify(parsed.data),
+        body: JSON.stringify(payloadBody),
       });
 
       const payload = (await res.json().catch(() => ({}))) as {
@@ -217,6 +212,7 @@ export function ContactPage() {
             'Your inquiry has been delivered to our team. We will respond with next steps shortly.',
         });
         setSelectedServices([]);
+        setCurrency('INR');
         setAgreed(false);
         setAgreedError('');
         setValues({
@@ -431,26 +427,56 @@ export function ContactPage() {
                     </div>
 
                     <div>
-                      <label htmlFor="budget" className="block text-[13.5px] font-medium text-[#141413] mb-2">
-                        Estimated budget <span className="text-[#EE5836]">*</span>
-                      </label>
-                      <select
-                        id="budget"
-                        name="budget"
-                        required
-                        aria-invalid={Boolean(errors.budget)}
-                        aria-describedby={errors.budget ? 'budget-error' : undefined}
-                        value={values.budget}
-                        onChange={(e) => updateField('budget', e.target.value)}
-                        className={`${inputBase} ${errors.budget ? 'border-red-600' : 'border-[#141413]/10'}`}
-                      >
-                        <option value="">Select a range</option>
-                        {BUDGET_OPTIONS.map((option) => (
-                          <option key={option} value={option}>
-                            {option}
-                          </option>
-                        ))}
-                      </select>
+                      <div className="flex items-center justify-between gap-2 mb-2">
+                        <label htmlFor="budget" className="block text-[13.5px] font-medium text-[#141413]">
+                          Estimated budget <span className="text-[#EE5836]">*</span>
+                        </label>
+                        <div
+                          role="group"
+                          aria-label="Budget currency"
+                          className="inline-flex items-center rounded-[6px] border border-[#141413]/12 bg-white p-0.5 text-[11.5px] font-medium"
+                        >
+                          {(['INR', 'USD'] as const).map((code) => {
+                            const active = currency === code;
+                            return (
+                              <button
+                                key={code}
+                                type="button"
+                                aria-pressed={active}
+                                onClick={() => setCurrency(code)}
+                                className={`px-2 py-0.5 rounded-[4px] transition-colors cursor-pointer ${
+                                  active
+                                    ? 'bg-[#141413] text-white'
+                                    : 'text-[#555C6E] hover:text-[#141413]'
+                                }`}
+                              >
+                                {code === 'INR' ? '₹ INR' : '$ USD'}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                      <div className="relative">
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[15px] font-medium text-[#555C6E]"
+                        >
+                          {currency === 'INR' ? '₹' : '$'}
+                        </span>
+                        <input
+                          id="budget"
+                          name="budget"
+                          type="text"
+                          inputMode="decimal"
+                          required
+                          aria-invalid={Boolean(errors.budget)}
+                          aria-describedby={errors.budget ? 'budget-error' : undefined}
+                          value={values.budget}
+                          onChange={(e) => updateField('budget', e.target.value)}
+                          placeholder={currency === 'INR' ? 'e.g. 50,000' : 'e.g. 2,500'}
+                          className={`${inputBase} pl-9 tabular-nums ${errors.budget ? 'border-red-600' : 'border-[#141413]/10'}`}
+                        />
+                      </div>
                       {errors.budget && (
                         <p id="budget-error" className="mt-1.5 text-[12.5px] text-red-700">
                           {errors.budget}
